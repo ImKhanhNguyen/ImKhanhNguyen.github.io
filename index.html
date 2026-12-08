@@ -5,6 +5,21 @@
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        /* Desktop: map in the left column, bottom aligned with "See more" */
+        .column-layout > .main-column { grid-column: 1; grid-row: 1; }
+        .column-layout > .sidebar-column { grid-column: 2; grid-row: 1; }
+        .visitor-map { grid-column: 1; grid-row: 1; align-self: end; justify-self: start; width: 220px; line-height: 0; }
+        .sidebar-column > p:last-child { margin-bottom: 0; }
+
+        /* Mobile (single column): map goes last, below the news */
+        @media (max-width: 1024px) {
+            .column-layout > .main-column,
+            .column-layout > .sidebar-column,
+            .visitor-map { grid-column: 1; grid-row: auto; }
+            .visitor-map { justify-self: center; margin-top: 30px; }
+        }
+    </style>
 </head>
 
 
@@ -108,8 +123,7 @@
         and is preparing an additional co-first-authored manuscript as co-corresponding author.</p>
         <p>Beyond research, Nguyen leads student groups at HCMUT focused on bioinspired locomotion. 
         He helps students explore motion principles in nature through simulation and apply them to unmanned vehicle systems, 
-        while welcoming collaboration in related fields.</p>       
-    </div>
+        while welcoming collaboration in related fields.</p>    </div>
 
   <aside class="sidebar-column">
     <h2>Recent News</h2>
@@ -174,6 +188,10 @@
     
     <p style="text-align: right;"><button class="btn inline-btn"><a style="margin-left: 0px; color: #DC0F31;" href="index_news.html">>> See more</a></button></p>
   </aside>
+
+  <div class="visitor-map">
+      <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=fUs7guW67dOK0naT1ik2-G2M6OArXA1NUcZeNYxjAOM&cl=ffffff&w=a"></script>
+  </div>
 </div>
 </section>
 
@@ -199,24 +217,8 @@
     <p>Seoul, Republic of Korea</p>
     </div>
     </div>
-    <p class="web-counter" aria-live="polite"># <span id="page-view-count">--</span></p>
     </div>
 
 </div>
-<script>
-    (() => {
-        const counterElement = document.getElementById('page-view-count');
-        if (!counterElement) return;
-
-        try {
-            const storageKey = 'narom-page-views';
-            const pageViews = Number.parseInt(localStorage.getItem(storageKey) || '0', 10) + 1;
-            localStorage.setItem(storageKey, String(pageViews));
-            counterElement.textContent = String(pageViews);
-        } catch (error) {
-            counterElement.textContent = 'unavailable';
-        }
-    })();
-</script>
 </body>
 </html>
