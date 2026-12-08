@@ -9,7 +9,8 @@
         /* Desktop: map in the left column, bottom aligned with "See more" */
         .column-layout > .main-column { grid-column: 1; grid-row: 1; }
         .column-layout > .sidebar-column { grid-column: 2; grid-row: 1; }
-        .visitor-map { grid-column: 1; grid-row: 1; align-self: end; justify-self: start; width: 220px; line-height: 0; }
+        .visitor-map { grid-column: 1; grid-row: 1; align-self: end; justify-self: start; width: 333px; max-width: 100%; line-height: 0; }
+        .visitor-map * { max-width: 100%; }
         .sidebar-column > p:last-child { margin-bottom: 0; }
 
         /* Mobile (single column): map goes last, below the news */
@@ -183,7 +184,7 @@
   </aside>
 
   <div class="visitor-map">
-      <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=fUs7guW67dOK0naT1ik2-G2M6OArXA1NUcZeNYxjAOM&cl=ffffff&w=a"></script>
+      <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=ffffff&w=333&t=tt&d=fUs7guW67dOK0naT1ik2-G2M6OArXA1NUcZeNYxjAOM"></script>
   </div>
 </div>
 </section>
