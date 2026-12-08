@@ -1,6 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
+
 /* Apply the font to the entire webpage  <img src="assets/images/F2_Gliding_fish.jpg" alt="Profile Photo" style="height: auto; max-height: 155px; border-radius: 0%;"> */
 h1, h2, h3, h4, h5, h6, p, a, li {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     text-align: left;
     margin: 0px;
     margin-bottom: 20px;
@@ -22,7 +24,7 @@ h1, h2, h3, h4, h5, h6, p, a, li {
 
 /* Container styling */
 .Sitename {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-size: calc(var(--sitename-size) * 0.5);
     font-style: normal;
     font-weight: normal;
@@ -46,7 +48,7 @@ h1, h2, h3, h4, h5, h6, p, a, li {
 }
 
 .narom {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-size: calc(var(--sitename-size) * 1.8);
     color: rgb(255, 255, 255);
     margin: 0;
@@ -63,7 +65,7 @@ h1, h2, h3, h4, h5, h6, p, a, li {
 }
 
 .subtitle p {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-size: calc(var(--sitename-size) * 0.5);
     color: rgb(255, 255, 255);
     margin: 0;
@@ -632,7 +634,7 @@ footer {
     text-align: left;
     margin-bottom: 4px;
     line-height: 1.35;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 .bottom-info p {
     color: rgb(250, 246, 246);
@@ -640,7 +642,7 @@ footer {
     margin-bottom: 4px;
     line-height: 1.35;
     font-size: 0.9em;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
 .web-counter {
@@ -976,3 +978,203 @@ hr {
     }
     
 }
+
+
+/* ===== Dark mode (toggled by assets/js/theme.js) ===== */
+
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="dark"] body { background-color: #1b2430; color: #e6e3e3; }
+html[data-theme="dark"] :where(h1, h2, h3, h4, h5, h6, p, a, li, strong, td, th, span) { color: #e6e3e3; }
+
+/* Reds become teal on black */
+html[data-theme="dark"] section h2,
+html[data-theme="dark"] footer,
+html[data-theme="dark"] .project-nav a,
+html[data-theme="dark"] .research-field-text strong,
+html[data-theme="dark"] .research-field-text:hover strong,
+html[data-theme="dark"] [style*="#dc0f31" i] { color: #5fd0c5 !important; }
+
+/* Grays */
+html[data-theme="dark"] p.italic,
+html[data-theme="dark"] .italic { color: #9c9c9c; }
+html[data-theme="dark"] [style*="#3b3b3b" i] { color: #cfcfcf !important; }
+
+/* Header, footer, active tab */
+html[data-theme="dark"] .custom-background { background-color: #3f0a10; }
+html[data-theme="dark"] .custom-background-end { background-color: #1f272d; }
+html[data-theme="dark"] [style*="background-color: white" i] { background-color: #1b2430 !important; }
+
+/* Buttons and hover highlights */
+html[data-theme="dark"] .btn { color: #e6e3e3 !important; }
+html[data-theme="dark"] .btn:hover { color: #5fd0c5 !important; background-color: rgba(255, 255, 255, 0.12); }
+html[data-theme="dark"] .inline-btn:hover,
+html[data-theme="dark"] .research-field-text:hover,
+html[data-theme="dark"] [style*="#ffdae0" i] { background-color: #17423e !important; }
+
+/* ===== Header buttons (language switch + theme toggle) ===== */
+/* Inside the main content frame, flush with its right edge. Outline only, no fill. */
+.header-tools { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.header-tools .lang-switch { display: flex; gap: 8px; order: 1; }
+.header-tools .theme-toggle { order: 2; }
+.header-tools button {
+    height: 30px;
+    min-width: 36px;
+    padding: 0 8px;
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+}
+.header-tools .theme-toggle { font-size: 17px; }
+.header-tools button:hover,
+.header-tools button:focus-visible { color: #ff8a9b; border-color: #ff8a9b; }
+@media (max-width: 600px) {
+    .custom-background .bottom-meta { flex-wrap: wrap; row-gap: 8px; }
+}
+
+/* Keep the language buttons right next to the theme button, packed at the right edge */
+.custom-background .bottom-meta > .header-tools {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: none;
+    justify-content: flex-end;
+    margin: 0 0 0 auto;
+}
+.header-tools > .lang-switch,
+.header-tools > .theme-toggle { flex: 0 0 auto; width: auto; max-width: none; margin: 0; }
+
+/* Button text matches the subtitle size, borders clear the hr line, moon/sun in yellow */
+.custom-background .bottom-meta > .header-tools { margin-bottom: 7px; }
+.header-tools .lang-switch button {
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: calc(var(--sitename-size) * 0.5);
+    height: 26px;
+}
+.header-tools button.theme-toggle { height: 26px; color: #ffd54a; }
+.header-tools button.theme-toggle:hover,
+.header-tools button.theme-toggle:focus-visible { color: #ffe89a; border-color: #ffd54a; }
+
+/* Smaller header buttons: capitals look larger than the lowercase subtitle at the same size */
+.header-tools .lang-switch button { font-size: calc(var(--sitename-size) * 0.4); height: 22px; min-width: 30px; padding: 0 6px; border-radius: 5px; }
+.header-tools button.theme-toggle { font-size: 13px; height: 22px; min-width: 30px; padding: 0 6px; border-radius: 5px; }
+
+/* Tighter spacing between header buttons */
+.custom-background .bottom-meta > .header-tools,
+.header-tools > .lang-switch { gap: 3px; }
+
+/* Profile photo: no frame, cropped at the shoulders (the photo's own width) */
+.profile-pic { border-radius: 0; border: 0; aspect-ratio: auto; height: auto; object-fit: contain; }
+
+/* Dark mode: header, footer and shaded zones use a deep teal */
+html[data-theme="dark"] .custom-background { background-color: #143c39; }
+html[data-theme="dark"] .custom-background-end { background-color: #112d2b; }
+html[data-theme="dark"] .project-background { background-color: rgba(95, 208, 197, 0.22); }
+html[data-theme="dark"] .research-field-text:hover { border-left-color: #5fd0c5; }
+html[data-theme="dark"] .header-tools button:hover,
+html[data-theme="dark"] .header-tools button:focus-visible { color: #5fd0c5; border-color: #5fd0c5; }
+
+/* Dark mode: pink divider under the research sub-menu */
+html[data-theme="dark"] [style*="#faa8b6" i] { border-top-color: #5fd0c5 !important; }
+
+/* Research divider: only the coloured border, no white strip underneath */
+hr[style*="#faa8b6" i] { height: 0; background-color: transparent; }
+
+/* Footer logos: Konkuk seal and NRF, on white so they read on the dark footer */
+.footer-logos { display: flex; align-items: center; gap: 14px; }
+.ku-seal-bottom { height: 80px; width: 80px; border-radius: 50%; background: #ffffff; }
+.nrf-logo-bottom { height: 34px; width: auto; background: #ffffff; padding: 6px 10px; border-radius: 6px; }
+@media (max-width: 600px) {
+    .ku-seal-bottom { height: 56px; width: 56px; }
+    .nrf-logo-bottom { height: 26px; padding: 4px 6px; }
+}
+
+/* Footer: funding sources, aligned with the main content frame */
+.funders { width: var(--layout-width); max-width: var(--layout-max-width); margin: 18px auto 0; }
+.custom-background-end .funders-title { color: #faf6f6; font-size: 0.85em; margin: 0 0 8px; }
+.funders-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.funder { display: inline-flex; align-items: center; background: #ffffff; border-radius: 6px; padding: 5px 8px; height: 44px; box-sizing: border-box; }
+.funder img { height: 30px; width: auto; display: block; }
+.funder-dark { background: #232333; }
+
+/* Eight funder logos on one line on desktop */
+.funders-row { gap: 6px; }
+.funder { height: 38px; padding: 4px 6px; }
+.funder img { height: 25px; }
+
+.custom-background-end a.funder { background-color: #ffffff; height: 38px; margin: 0; }
+
+/* Two rows of funder logos (Korea, then Vietnam); square marks drawn larger */
+.funders-row + .funders-row { margin-top: 8px; }
+.funders-row .funder,
+.custom-background-end .funders-row a.funder { height: 54px; padding: 4px 8px; }
+.funders-row .funder img { height: 30px; }
+.funders-row .funder-square img { height: 46px; }
+.funders-row .funder-square { padding: 4px 5px; }
+@media (max-width: 600px) {
+    .funders-row .funder,
+    .custom-background-end .funders-row a.funder { height: 40px; padding: 3px 5px; }
+    .funders-row .funder img { height: 22px; }
+    .funders-row .funder-square img { height: 34px; }
+}
+
+/* DAPA image has more padding than MSIT; 32px makes the two emblems the same size */
+.funders-row .funder img[src$="DAPA.png"] { height: 32px; }
+@media (max-width: 600px) {
+    .funders-row .funder img[src$="DAPA.png"] { height: 23.5px; }
+}
+
+/* Narrower tile padding so the six Korean logos stay on one line */
+.funders-row .funder:not(.funder-square) { padding-left: 5px; padding-right: 5px; }
+
+/* Desktop: 28px wide logos so all six Korean ones fit on one line (DAPA 30px matches the MSIT emblem) */
+@media (min-width: 601px) {
+    .funders-row .funder:not(.funder-square) img { height: 28px; }
+    .funders-row .funder img[src$="DAPA.png"] { height: 30px; }
+}
+
+/* Larger tiles so the small lettering in KRIT and ISAE-ENSMA can be read */
+@media (min-width: 601px) {
+    .funders-row .funder,
+    .custom-background-end .funders-row a.funder { height: 68px; padding: 4px 8px; }
+    .funders-row .funder:not(.funder-square) img { height: 34px; }
+    .funders-row .funder img[src$="DAPA.png"] { height: 36px; }
+    .funders-row .funder img[src$="KRIT.svg"] { height: 46px; }
+    .funders-row .funder-square img { height: 52px; }
+    .funders-row .funder-square img[src$="ISAE_ENSMA.png"] { height: 62px; }
+}
+@media (max-width: 600px) {
+    .funders-row .funder img[src$="KRIT.svg"] { height: 32px; }
+}
+
+/* Bottom row (Vietnam + France) is taller: the faculty seal has lettering around its ring */
+@media (min-width: 601px) {
+    .funders-row:last-child .funder,
+    .custom-background-end .funders-row:last-child a.funder { height: 96px; }
+    .funders-row:last-child .funder-square img { height: 72px; }
+    .funders-row:last-child .funder-square img[src$="HCMUT_FTE.png"] { height: 82px; }
+    .funders-row:last-child .funder-square img[src$="ISAE_ENSMA.png"] { height: 84px; }
+    .funders-row:last-child .funder:not(.funder-square) img { height: 38px; }
+}
+@media (max-width: 600px) {
+    .funders-row .funder-square img[src$="HCMUT_FTE.png"] { height: 38px; }
+}
+
+/* Larger Konkuk seal so its lettering is readable */
+@media (min-width: 601px) {
+    .footer-logos .ku-seal-bottom { height: 104px; width: 104px; }
+}
+@media (max-width: 600px) {
+    .footer-logos .ku-seal-bottom { height: 76px; width: 76px; }
+}
+
+/* KRIT English logo (three lines of text) */
+@media (min-width: 601px) { .funders-row .funder img[src$="KRIT.png"] { height: 44px; } }
+@media (max-width: 600px) { .funders-row .funder img[src$="KRIT.png"] { height: 30px; } }
+
+/* The R's tail hangs low in the KRIT logo; nudge it down so the lettering looks centred */
+.funders-row .funder img[src$="KRIT.png"] { position: relative; top: 5px; }
+@media (max-width: 600px) { .funders-row .funder img[src$="KRIT.png"] { top: 3px; } }
