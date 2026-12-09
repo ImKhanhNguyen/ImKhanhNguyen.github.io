@@ -10,15 +10,90 @@
         'RESEARCH': ['NGHIÊN CỨU', '연구'],
         'PUBLICATIONS': ['CÔNG BỐ', '논문'],
         'NEWS': ['TIN TỨC', '소식'],
+        '>>Back to Home': ['>> Về trang chủ', '>> 홈으로'],
+        'Nature-inspired Robotic Motion': ['Chuyển động Robot Lấy cảm hứng từ Tự nhiên', '자연 모사 로봇 운동'],
+        'Postdoc, Bioinspired System Laboratory': ['Nghiên cứu sau tiến sĩ, Phòng thí nghiệm Hệ thống Lấy cảm hứng Sinh học', '박사후연구원, 생체모방 시스템 연구실'],
+        'Konkuk University': ['Đại học Konkuk', '건국대학교'],
+        'Seoul, Republic of Korea': ['Seoul, Hàn Quốc', '대한민국 서울'],
+        'Supporters and partner institutions': ['Đơn vị tài trợ và đối tác', '후원 및 협력 기관'],
         '>> See more': ['>> Xem thêm', '>> 더보기'],
+        'Research': ['Nghiên cứu', '연구'],
+        'Latest news': ['Tin mới nhất', '최신 소식'],
+        'Visitors': ['Lượt truy cập', '방문자'],
+        'All research →': ['Tất cả nghiên cứu →', '전체 연구 →'],
+        'All news →': ['Tất cả tin tức →', '전체 소식 →'],
+        'Papers': ['Bài báo', '논문'],
+        'Awards': ['Giải thưởng', '수상'],
+        'Paper': ['Bài báo', '논문'],
+        'Award': ['Giải thưởng', '수상'],
+        'journal papers': ['bài báo tạp chí', '학술지 논문'],
+        'citations': ['trích dẫn', '피인용'],
+        'h-index': ['h-index', 'h-index'],
+        'i10-index': ['i10-index', 'i10-index'],
+        'Source: Google Scholar': ['Nguồn: Google Scholar', '출처: Google Scholar'],
+        'Aerial Robotics': ['Robot bay', '공중 로봇'],
+        'Aquatic Robotics': ['Robot dưới nước', '수중 로봇'],
+        'Multi-modal Robots': ['Robot đa phương thức', '다중 모드 로봇'],
+        'Scaling-based design of fish-inspired robots accepted in Ocean Engineering': ['Thiết kế dựa trên tỷ lệ cho robot lấy cảm hứng từ cá được chấp nhận đăng trên Ocean Engineering', '스케일링 기반 물고기 모사 로봇 설계 논문이 Ocean Engineering에 게재 승인'],
+        'Flapping wings at takeoff under low air density accepted in Acta Astronautica': ['Cánh vỗ khi cất cánh ở mật độ không khí thấp được chấp nhận đăng trên Acta Astronautica', '저밀도 공기에서의 날갯짓 이륙 논문이 Acta Astronautica에 게재 승인'],
+        'Hovering flight stability of an insect-like flapping-wing robot on Mars accepted in Aerospace Science and Technology': ['Ổn định bay lơ lửng của robot cánh vỗ giống côn trùng trên sao Hỏa được chấp nhận đăng trên Aerospace Science and Technology', '화성에서 곤충 모사 날갯짓 로봇의 정지비행 안정성 논문이 Aerospace Science and Technology에 게재 승인'],
+        'Tail-beating supported gliding flight of flying fish accepted in Ocean Engineering': ['Bay lượn có hỗ trợ bằng vẫy đuôi của cá chuồn được chấp nhận đăng trên Ocean Engineering', '꼬리 진동 보조 날치 활공 논문이 Ocean Engineering에 게재 승인'],
+        'Outstanding Dissertation Award, Korean Society of Mechanical Engineers (Bioengineering Division)': ['Giải Luận án Xuất sắc, Hội Kỹ sư Cơ khí Hàn Quốc (Phân ban Kỹ thuật Sinh học)', '대한기계학회(바이오공학부문) 우수 박사학위논문상'],
+        'KU Excellent Academic Award, Best PhD Graduate': ['Giải thưởng Học thuật Xuất sắc của Đại học Konkuk, Tân Tiến sĩ xuất sắc nhất', 'KU 우수 학술상, 최우수 박사 졸업생'],
+        'Best Conference Paper Award, ICIUS': ['Giải Bài báo Hội nghị Tốt nhất, Hội nghị Quốc tế về Hệ thống Không người lái Thông minh (ICIUS)', '우수 학술대회 논문상, 지능형 무인시스템 국제학술대회(ICIUS)'],
+        'Best Conference Paper Award, KSAS': ['Giải Bài báo Hội nghị Tốt nhất, Hội Khoa học Hàng không Vũ trụ Hàn Quốc (KSAS)', '우수 학술대회 논문상, 한국항공우주학회(KSAS)'],
+        'Journal articles per year': ['Số bài báo tạp chí theo năm', '연도별 학술지 논문 수'],
+        'Citations by publication year': ['Số trích dẫn theo năm xuất bản', '출판 연도별 피인용 수'],
+        'Source: Google Scholar, journal articles only (9 articles, 169 citations)': ['Nguồn: Google Scholar, chỉ tính bài báo tạp chí (9 bài, 169 trích dẫn)', '출처: Google Scholar, 학술지 논문만 포함 (9편, 피인용 169회)'],
+        'Journal articles and citations per year': ['Bài báo tạp chí và trích dẫn theo năm', '연도별 학술지 논문 및 피인용 수'],
+        'Journal articles': ['Bài báo tạp chí', '학술지 논문'],
+        'Citations': ['Trích dẫn', '피인용'],
+        '120 Neungdong-ro, Gwangjin-gu': ['120 Neungdong-ro, Gwangjin-gu', '서울특별시 광진구 능동로 120'],
+        'Seoul 05029, Republic of Korea': ['Seoul 05029, Hàn Quốc', '대한민국 서울 05029'],
+        'Journal quartile': ['Hạng tạp chí', '저널 등급'],
         'Biography': ['Tiểu sử', '약력'],
         'Recent News': ['Tin mới', '최근 소식']
     };
 
     const paragraphs = [
-        ['Postdoctoral Researcher,',
-            'Nghiên cứu viên sau tiến sĩ, {0|Kỹ thuật Cơ khí và Hàng không}',
-            '박사후연구원, {0|기계항공공학}'],
+        ['Bioinspired System Laboratory',
+            'Phòng thí nghiệm Hệ thống Lấy cảm hứng Sinh học<br>Kỹ thuật Hàng không và Di chuyển<br>Trung tâm Drone Tương lai, Đại học Konkuk<br>{0}',
+            '생체모방 시스템 연구실<br>항공·모빌리티공학<br>미래드론센터, 건국대학교<br>{0}'],
+        ['Aerodynamics and flight dynamics of insect-inspired',
+            'Khí động lực học và động lực học bay của robot cánh vỗ lấy cảm hứng từ côn trùng, bao gồm bay lơ lửng trên sao Hỏa. Chúng tôi so sánh độ ổn định của hai robot cánh vỗ và nghiên cứu ảnh hưởng của các gợn sóng trên cánh và cơ chế clap-and-fling lên hiệu suất khí động học.',
+            '곤충 모사 날갯짓 로봇의 공기역학과 비행 동역학을 연구하며, 화성에서의 정지비행도 포함합니다. 두 날갯짓 로봇의 안정성을 비교하고, 날개 주름과 클랩 앤 플링이 공기역학적 효율에 미치는 영향을 연구했습니다.'],
+        ['Scaling-based design of fast-swimming',
+            'Thiết kế dựa trên tỷ lệ cho robot cá bơi nhanh có thể phóng lên khỏi mặt nước. KUFish-II bơi với tốc độ 1,79 m/s (5,6 chiều dài thân mỗi giây) với chi phí vận chuyển thấp, còn KUFish đời trước phóng khỏi mặt nước với tốc độ 1,35 m/s. Chúng tôi cũng ước tính lực cản thân của robot cá bơi uốn sóng từ động học đo được, và đang chế tạo robot lớn hơn nhắm tới 2,5 m/s, nghiên cứu ảnh hưởng của cơ cấu bốn khâu bản lề lên tần số vẫy đuôi, cùng sự hình thành xoáy và lực do vây đuôi tạo ra. Cùng với sinh viên, chúng tôi còn nghiên cứu thủy động lực học của cánh vỗ trong nước và mô hình hóa, điều khiển robot cá.',
+            '물 밖으로 도약할 수 있는 고속 유영 로봇 물고기의 스케일링 기반 설계입니다. KUFish-II는 낮은 운송 비용으로 1.79 m/s(초당 몸길이 5.6배)로 유영하며, 이전 모델 KUFish는 1.35 m/s로 수면 위로 도약합니다. 또한 측정된 운동학으로 물결치듯 유영하는 로봇 물고기의 몸체 항력을 추정했고, 현재 2.5 m/s를 목표로 하는 더 큰 로봇을 제작하며 4절 링크가 꼬리 진동 주파수에 미치는 영향과 꼬리지느러미의 와류 생성 및 힘 발생을 연구하고 있습니다. 학생들과 함께 플래핑 포일의 수력학과 수중 로봇 물고기의 모델링 및 제어도 탐구합니다.'],
+        ['Flying-fish-inspired robots',
+            'Robot lấy cảm hứng từ cá chuồn, vừa bơi dưới nước vừa lượn trên không. Chúng tôi phân tích tính khả thi của việc lượn sau khi thoát khỏi nước, tận dụng gió ngược và lực từ chuyển động vẫy đuôi.',
+            '수중에서 헤엄치고 공중에서 활공하는 날치 모사 로봇입니다. 맞바람과 꼬리 진동으로 발생하는 힘을 이용해 수면 이탈 후 활공의 가능성을 분석했습니다.'],
+        ["Nguyen's first experimental study",
+            'Nghiên cứu thực nghiệm đầu tiên của Khánh về chuyển động dưới nước nhanh và hiệu quả. Tạp chí xếp hạng 1 ở cả JCR Marine và JCR Ocean Engineering.',
+            '빠르고 효율적인 수중 이동에 관한 Nguyen의 첫 실험 연구입니다. 이 저널은 JCR 해양 및 해양공학 분야 모두 1위입니다.'],
+        ['Congratulations to Giheon Ha. Nguyen contributed',
+            'Chúc mừng Giheon Ha. Khánh tham gia công trình này với vai trò tác giả thứ hai.',
+            '하기헌 연구원을 축하합니다. Nguyen은 제2저자로 참여했습니다.'],
+        ['Published in a top 10% journal',
+            'Công bố trên tạp chí thuộc top 10% JCR Aerospace Engineering.',
+            'JCR 항공우주공학 상위 10% 저널에 게재되었습니다.'],
+        ['On the dual locomotion of a flying fish robot.',
+            'Về khả năng di chuyển kép của robot cá chuồn. Tạp chí xếp hạng 2 ở cả JCR Marine và JCR Ocean Engineering.',
+            '날치 로봇의 이중 운동에 관한 연구입니다. 이 저널은 JCR 해양 및 해양공학 분야 모두 2위입니다.'],
+        ['Nguyen was the only international recipient',
+            'Khánh là người nước ngoài duy nhất trong năm tiến sĩ được trao giải, gồm cả các cơ sở KIST, KAIST và SNU.',
+            'KIST, KAIST, SNU 출신 등 박사 수상자 5명 중 Nguyen은 유일한 외국인 수상자였습니다.'],
+        ['Five first-authored journal papers',
+            'Năm bài báo tạp chí là tác giả chính trong 2021–2026 và chỉ số h là 5, cao nhất trong các tân tiến sĩ của Khoa Kỹ thuật.',
+            '2021년부터 2026년까지 제1저자 학술지 논문 5편, h-index 5로 공과대학 박사 졸업생 중 가장 높았습니다.'],
+        ['Awarded at Bali, Indonesia.',
+            'Trao tại Bali, Indonesia.',
+            '인도네시아 발리에서 수상했습니다.'],
+        ['As second author, at Gangwon',
+            'Với vai trò tác giả thứ hai, tại Gangwon, Hàn Quốc. Chúc mừng Giheon Ha với công trình và phần trình bày xuất sắc.',
+            '제2저자로 대한민국 강원에서 수상했습니다. 훌륭한 연구와 발표를 한 하기헌 연구원을 축하합니다.'],        ['Postdoctoral Researcher',
+            'Nghiên cứu viên sau tiến sĩ<br>{0|Kỹ thuật Cơ khí (Hàng không)}',
+            '박사후연구원<br>{0|기계공학(항공)}'],
         ['Research interests',
             '{0|Hướng nghiên cứu}',
             '{0|연구 분야}'],
@@ -29,13 +104,13 @@
             '{0|Lý lịch khoa học} | {1} | {2} | {3}.',
             '{0|이력서} | {1} | {2} | {3}.'],
         ['Dr. Nguyen earned',
-            'TS. Nguyễn Khánh nhận bằng kỹ sư ngành Kỹ thuật Cơ khí (Hàng không) tại {0|Trường Đại học Bách khoa TP. Hồ Chí Minh (HCMUT)}, Việt Nam, năm 2018, thuộc chương trình chọn lọc Việt–Pháp 5 năm ngành Cơ khí và Hàng không, {1}, phối hợp với {2} tại Poitiers, Pháp. Chương trình được {3} kiểm định và được công nhận nhãn {4} bậc Master. Anh xếp hạng 2 trên 15 sinh viên chuyên ngành Hàng không (học tại Việt Nam) và đủ điều kiện sang làm đồ án tốt nghiệp tại ISAE-ENSMA. Anh nhận bằng Tiến sĩ tại {5|Đại học Konkuk} dưới sự hướng dẫn của GS. {6} năm 2026.',
-            'Nguyen 박사는 2018년 베트남 {0|호치민시 공과대학교(HCMUT)}에서 기계공학(항공) 공학사 학위를 취득했습니다. 재학 중 프랑스 푸아티에의 {2}와 공동 운영하는 5년제 베트남–프랑스 기계항공공학 선발 과정인 {1}을 이수했습니다. 이 과정은 {3}의 인증을 받았으며 {4} 석사 라벨을 인정받았습니다. 항공 전공(베트남 과정) 15명 중 2위를 차지하여 ISAE-ENSMA 졸업논문 파견 자격을 얻었습니다. 2026년 {5|건국대학교}에서 {6|박훈철} 교수의 지도로 박사 학위를 취득했습니다.'],
+            'TS. Nguyễn Khánh nhận bằng kỹ sư ngành Kỹ thuật Cơ khí (Hàng không) tại {0|Trường Đại học Bách khoa TP. Hồ Chí Minh (HCMUT)}, Việt Nam, năm 2018, thuộc chương trình chọn lọc Việt–Pháp 5 năm ngành Cơ khí và Hàng không, {1|Chương trình Đào tạo Kỹ sư Chất lượng cao tại Việt Nam (PFIEV)}, phối hợp với {2|Trường Đại học Quốc gia Cơ khí Hàng không (ISAE-ENSMA)} tại Poitiers, Pháp. Chương trình được {3|Ủy ban Bằng Kỹ sư Pháp (CTI)} kiểm định và được công nhận nhãn {4|Kỹ sư được Kiểm định Châu Âu (EUR-ACE)} bậc Master. Anh xếp hạng 2 trên 15 sinh viên chuyên ngành Hàng không (học tại Việt Nam) và đủ điều kiện sang làm đồ án tốt nghiệp tại ISAE-ENSMA. Anh nhận bằng Tiến sĩ tại {5|Đại học Konkuk} dưới sự hướng dẫn của GS. {6} năm 2026.',
+            'Nguyen 박사는 2018년 베트남 {0|호치민시 공과대학교(HCMUT)}에서 기계공학(항공) 공학사 학위를 취득했습니다. 재학 중 프랑스 푸아티에의 {2|국립고등기계항공공학교(ISAE-ENSMA)}와 공동 운영하는 5년제 베트남–프랑스 기계항공공학 선발 과정인 {1|베트남 우수 엔지니어 양성 프로그램(PFIEV)}을 이수했습니다. 이 과정은 {3|프랑스 공학인증위원회(CTI)}의 인증을 받았으며 {4|유럽 인증 엔지니어(EUR-ACE)} 석사 라벨을 인정받았습니다. 항공 전공(베트남 과정) 15명 중 2위를 차지하여 국립고등기계항공공학교(ISAE-ENSMA) 졸업논문 파견 자격을 얻었습니다. 2026년 {5|건국대학교}에서 {6|박훈철} 교수의 지도로 박사 학위를 취득했습니다.'],
         ['He has been a',
-            'Từ năm 2026, anh là {0|nghiên cứu viên sau tiến sĩ BK21} tại Đại học Konkuk. Anh đã nhận nhiều giải thưởng, gồm {1|Giải Luận án Xuất sắc} của Hội Kỹ sư Cơ khí Hàn Quốc (2026), {2|Giải thưởng Học thuật Xuất sắc} (Tân Tiến sĩ xuất sắc nhất) của Khoa Kỹ thuật, Đại học Konkuk (2026), {3|Giải Bài báo Hội nghị Tốt nhất} tại International Conference on Intelligent Unmanned Systems (2025, 2022) và của Korean Society for Aeronautical and Space Sciences (2024), {4|danh hiệu Sinh viên Xuất sắc} của HCMUT (2018) và {5|danh hiệu Sinh viên Tiêu biểu} của HCMUT (2017, 2014). Anh thuộc top 1% toàn quốc (khoảng 500.000 thí sinh) trong kỳ thi tuyển sinh đại học năm 2013 và nhận {6|danh hiệu Học sinh Tiêu biểu} của Trường THPT Trần Phú (TP. Hồ Chí Minh), dành cho học sinh đỗ đại học xuất sắc nhất trường (top 0,2% trong khoảng 1.000 học sinh).',
-            '2026년부터 건국대학교 {0|BK21 박사후연구원}으로 재직 중입니다. 주요 수상 경력으로는 대한기계학회 {1|우수 박사학위논문상}(2026), 건국대학교 공과대학 {2|우수 학술상}(최우수 박사 졸업생, 2026), International Conference on Intelligent Unmanned Systems(2025, 2022) 및 한국항공우주학회(2024)의 {3|우수 학술대회 논문상}, HCMUT {4|우수 학생상}(2018)과 {5|모범 학생상}(2017, 2014)이 있습니다. 2013년 베트남 대학입학시험에서 전국 상위 1%(수험생 약 50만 명)를 기록하여, 호치민시 쩐푸 고등학교에서 가장 우수한 대학 합격생에게 수여하는 {6|모범 학생 표창}을 받았습니다(약 1,000명 중 상위 0.2%).'],
+            'Từ năm 2026, anh là {0|nghiên cứu viên sau tiến sĩ BK21} tại Đại học Konkuk. Anh đã nhận nhiều giải thưởng, gồm {1|Giải Luận án Xuất sắc} của Hội Kỹ sư Cơ khí Hàn Quốc (2026), {2|Giải thưởng Học thuật Xuất sắc} (Tân Tiến sĩ xuất sắc nhất) của Khoa Kỹ thuật, Đại học Konkuk (2026), {3|Giải Bài báo Hội nghị Tốt nhất} tại Hội nghị Quốc tế về Hệ thống Không người lái Thông minh (ICIUS) (2025, 2022) và của Hội Khoa học Hàng không Vũ trụ Hàn Quốc (KSAS) (2024), {4|danh hiệu Sinh viên Xuất sắc} của Trường Đại học Bách khoa TP. Hồ Chí Minh (2018) và {5|danh hiệu Sinh viên Tiêu biểu} của trường này (2017, 2014). Anh thuộc top 1% toàn quốc (khoảng 500.000 thí sinh) trong kỳ thi tuyển sinh đại học năm 2013 và nhận {6|danh hiệu Học sinh Tiêu biểu} của Trường THPT Trần Phú (TP. Hồ Chí Minh), dành cho học sinh đỗ đại học xuất sắc nhất trường (top 0,2% trong khoảng 1.000 học sinh).',
+            '2026년부터 건국대학교 {0|BK21 박사후연구원}으로 재직 중입니다. 주요 수상 경력으로는 대한기계학회 {1|우수 박사학위논문상}(2026), 건국대학교 공과대학 {2|우수 학술상}(최우수 박사 졸업생, 2026), 지능형 무인시스템 국제학술대회(ICIUS)(2025, 2022) 및 한국항공우주학회(KSAS)(2024)의 {3|우수 학술대회 논문상}, HCMUT {4|우수 학생상}(2018)과 {5|모범 학생상}(2017, 2014)이 있습니다. 2013년 베트남 대학입학시험에서 전국 상위 1%(수험생 약 50만 명)를 기록하여, 호치민시 쩐푸 고등학교에서 가장 우수한 대학 합격생에게 수여하는 {6|모범 학생 표창}을 받았습니다(약 1,000명 중 상위 0.2%).'],
         ['Beyond research,',
-            'Ngoài nghiên cứu, Khánh hướng dẫn các nhóm sinh viên tại HCMUT về di chuyển phỏng sinh học. Anh giúp sinh viên khám phá nguyên lý chuyển động trong tự nhiên qua mô phỏng và áp dụng vào các phương tiện không người lái, đồng thời hoan nghênh hợp tác trong các lĩnh vực liên quan. Anh cũng quan tâm đến thiết kế và phân tích tính toán xe cho các cuộc thi sinh viên Formula SAE (FSAE).',
+            'Ngoài nghiên cứu, Khánh hướng dẫn các nhóm sinh viên tại Trường Đại học Bách khoa TP. Hồ Chí Minh về di chuyển phỏng sinh học. Anh giúp sinh viên khám phá nguyên lý chuyển động trong tự nhiên qua mô phỏng và áp dụng vào các phương tiện không người lái, đồng thời hoan nghênh hợp tác trong các lĩnh vực liên quan. Anh cũng quan tâm đến thiết kế và phân tích tính toán xe cho các cuộc thi sinh viên Formula SAE (FSAE).',
             '연구 외에도 Nguyen은 HCMUT에서 생체모방 이동을 주제로 하는 학생 그룹을 이끌고 있습니다. 학생들이 시뮬레이션을 통해 자연의 운동 원리를 탐구하고 이를 무인 이동체에 적용하도록 돕고 있으며, 관련 분야의 협력을 환영합니다. 또한 Formula SAE(FSAE) 학생 대회 차량의 설계와 전산 해석에도 관심이 있습니다.'],
         ["Nguyen's first experimental",
             'Nghiên cứu thực nghiệm đầu tiên của Khánh về phát triển robot di chuyển dưới nước nhanh và hiệu quả, {0}, đã được chấp nhận đăng trên Ocean Engineering, tạp chí xếp hạng 1 ở cả hai lĩnh vực JCR Marine và JCR Ocean Engineering.',
@@ -44,31 +119,139 @@
             'Chúc mừng Giheon Ha có bài báo {0} được chấp nhận đăng trên {1}. Khánh tham gia công trình này với vai trò tác giả thứ hai.',
             '하기헌 연구원의 논문 {0}가 {1}에 게재 승인된 것을 축하합니다. Nguyen은 제2저자로 참여했습니다.'],
         ['Nguyen received the',
-            'Khánh nhận {0|Giải Luận án Xuất sắc} của Hội Kỹ sư Cơ khí Hàn Quốc (Phân ban Kỹ thuật Sinh học). Anh là {1|người nước ngoài duy nhất} trong năm tiến sĩ được trao giải đến từ các cơ sở hàng đầu như KIST, KAIST và SNU.',
-            'Nguyen은 대한기계학회(바이오공학부문) {0|우수 박사학위논문상}을 수상했습니다. KIST, KAIST, SNU 등 주요 기관 출신 박사 수상자 5명 중 {1|유일한 외국인 수상자}였습니다.'],
+            'Khánh nhận {0|Giải Luận án Xuất sắc} của Hội Kỹ sư Cơ khí Hàn Quốc (Phân ban Kỹ thuật Sinh học). Anh là {1|người nước ngoài duy nhất} trong năm tiến sĩ được trao giải đến từ các cơ sở hàng đầu như Viện Khoa học và Công nghệ Hàn Quốc (KIST), Viện Khoa học và Công nghệ Tiên tiến Hàn Quốc (KAIST) và Đại học Quốc gia Seoul (SNU).',
+            'Nguyen은 대한기계학회(바이오공학부문) {0|우수 박사학위논문상}을 수상했습니다. 한국과학기술연구원(KIST), 한국과학기술원(KAIST), 서울대학교(SNU) 등 주요 기관 출신 박사 수상자 5명 중 {1|유일한 외국인 수상자}였습니다.'],
         ['His award-winning dissertation,',
             'Luận án đoạt giải, {0}, đề xuất một khung thiết kế có thể mở rộng quy mô cho robot cá. Khung này kết hợp tốc độ bơi, tần số và mô-men động cơ cùng hiệu suất năng lượng để thay thế cách làm thử-sai truyền thống.',
             '수상 논문 {0}는 로봇 물고기를 위한 확장 가능한 설계 체계를 제시합니다. 유영 속도, 모터 주파수와 토크, 에너지 효율을 통합하여 기존의 시행착오 방식을 대체합니다.'],
         ['Nguyen continues his work',
-            'Khánh tiếp tục làm nghiên cứu sau tiến sĩ tại KU, với sự hỗ trợ của {0|Chương trình Brain Korea 21 (BK21)} do chính phủ tài trợ.',
+            'Khánh tiếp tục làm nghiên cứu sau tiến sĩ tại Đại học Konkuk, với sự hỗ trợ của {0|Chương trình Brain Korea 21 (BK21)} do chính phủ tài trợ.',
             'Nguyen은 KU에서 박사후연구원으로 연구를 이어가며, 정부 지원 {0|두뇌한국21(BK21) 사업}의 지원을 받습니다.'],
         ['Nguyen is the recipient',
-            'Khánh nhận {0|Giải thưởng Học thuật Xuất sắc của KU}. Giải này trao cho {1|Tân Tiến sĩ xuất sắc nhất}, người đã công bố nhiều bài báo trên các tạp chí {2|top 10%} {3|với vai trò tác giả chính} và có số trích dẫn cao trong năm năm qua tại KU. Từ 2021 đến 2026, anh công bố {4|năm bài báo tạp chí là tác giả chính}. Tính đến tháng 2/2026, anh có hơn {5} trích dẫn theo {6}, chỉ số h là 5, cao nhất trong số các tân tiến sĩ của Khoa Kỹ thuật, KU.',
+            'Khánh nhận {0|Giải thưởng Học thuật Xuất sắc của Đại học Konkuk}. Giải này trao cho {1|Tân Tiến sĩ xuất sắc nhất}, người đã công bố nhiều bài báo trên các tạp chí {2|top 10%} {3|với vai trò tác giả chính} và có số trích dẫn cao trong năm năm qua tại Đại học Konkuk. Từ 2021 đến 2026, anh công bố {4|năm bài báo tạp chí là tác giả chính}. Tính đến tháng 2/2026, anh có hơn {5} trích dẫn theo {6}, chỉ số h là 5, cao nhất trong số các tân tiến sĩ của Khoa Kỹ thuật, Đại học Konkuk.',
             'Nguyen은 {0|KU 우수 학술상}을 수상했습니다. 이 상은 {2|상위 10%} 저널에 {3|제1저자로} 다수의 논문을 게재하고 최근 5년간 KU에서 높은 피인용 수를 기록한 {1|최우수 박사 졸업생}에게 수여됩니다. 2021년부터 2026년까지 {4|제1저자 저널 논문 5편}을 발표했습니다. 2026년 2월 기준 {6} 피인용 {5}회 이상, h-index 5로 KU 공과대학 박사 졸업생 중 가장 높았습니다.'],
         ["Nguyen's new preprint",
             'Bản preprint mới của Khánh được công bố trên SSRN: {0}.',
             'Nguyen의 새 프리프린트가 SSRN에 공개되었습니다: {0}.'],
         ['Nguyen receives the',
-            'Khánh nhận {0|Giải Bài báo Hội nghị Tốt nhất} tại International Conference on Intelligent Unmanned Systems.',
-            'Nguyen이 International Conference on Intelligent Unmanned Systems에서 {0|우수 학술대회 논문상}을 수상했습니다.'],
+            'Khánh nhận {0|Giải Bài báo Hội nghị Tốt nhất} tại Hội nghị Quốc tế về Hệ thống Không người lái Thông minh (ICIUS).',
+            'Nguyen이 지능형 무인시스템 국제학술대회(ICIUS)에서 {0|우수 학술대회 논문상}을 수상했습니다.'],
         ['As second author, Nguyen receives',
-            'Với vai trò tác giả thứ hai, Khánh nhận {0|Giải Bài báo Hội nghị Tốt nhất} tại Hội nghị 2024 của Korean Society for Aeronautical and Space Sciences. Chúc mừng Giheon Ha với công trình và phần trình bày xuất sắc.',
-            'Nguyen이 제2저자로 2024 한국항공우주학회 학술대회에서 {0|우수 학술대회 논문상}을 수상했습니다. 훌륭한 연구와 발표를 한 하기헌 연구원을 축하합니다.']
+            'Với vai trò tác giả thứ hai, Khánh nhận {0|Giải Bài báo Hội nghị Tốt nhất} tại Hội nghị 2024 của Hội Khoa học Hàng không Vũ trụ Hàn Quốc (KSAS). Chúc mừng Giheon Ha với công trình và phần trình bày xuất sắc.',
+            'Nguyen이 제2저자로 2024 한국항공우주학회(KSAS) 학술대회에서 {0|우수 학술대회 논문상}을 수상했습니다. 훌륭한 연구와 발표를 한 하기헌 연구원을 축하합니다.']
     ];
 
+    // News page (index_news.html): one entry per item, matched by the start of the English text.
+    const newsParagraphs = [
+        ["Nguyen's paper,",
+            'Bài báo của Khánh, {0}, đã được chấp nhận đăng trên {1}. (Top 10% JCR Aerospace Engineering)',
+            'Nguyen의 논문 {0}가 {1}에 게재 승인되었습니다. (JCR 항공우주공학 상위 10%)'],
+        ["Nguyen's paper on the dual locomotion",
+            'Bài báo của Khánh về khả năng di chuyển kép của robot cá chuồn đã được chấp nhận đăng trên {1}: {0}. (Xếp hạng 2 ở cả JCR Marine Engineering và JCR Ocean Engineering).',
+            '날치 로봇의 이중 운동에 관한 Nguyen의 논문 {0}가 {1}에 게재 승인되었습니다. (JCR 해양공학 및 JCR 해양공학(Ocean) 2위).'],
+        ['Congratulations to Tan-Hanh Pham',
+            'Chúc mừng Tan-Hanh Pham có bản thảo {0} được chấp nhận đăng trên {1}. (Xếp hạng 2 ở cả JCR Marine Engineering và JCR Ocean Engineering). Khánh tham gia công trình này với vai trò tác giả thứ hai.',
+            'Tan-Hanh Pham 연구원의 논문 {0}가 {1}에 게재 승인된 것을 축하합니다. (JCR 해양공학 및 JCR 해양공학(Ocean) 2위). Nguyen은 제2저자로 참여했습니다.'],
+        ['As second author, Nguyen receives the Best Conference Paper Award at the International Conference',
+            'Với vai trò tác giả thứ hai, Khánh nhận {0|Giải Bài báo Hội nghị Tốt nhất} tại Hội nghị Quốc tế về Hệ thống Không người lái Thông minh (ICIUS). Chúc mừng Tan Hanh Pham với công trình và phần trình bày xuất sắc.',
+            'Nguyen이 제2저자로 지능형 무인시스템 국제학술대회(ICIUS)에서 {0|우수 학술대회 논문상}을 수상했습니다. 훌륭한 연구와 발표를 한 Tan Hanh Pham 연구원을 축하합니다.'],
+        ["Nguyen's second paper",
+            'Bài báo thứ hai của Khánh đã được chấp nhận đăng trên {0}: {1}, tạp chí xếp hạng 2 trong JCR Aerospace Engineering.',
+            'Nguyen의 두 번째 논문 {1}가 {0}에 게재 승인되었습니다. 이 저널은 JCR 항공우주공학 2위입니다.'],
+        ['Effects of wing kinematics',
+            '{0}, bài báo đầu tiên của Khánh tại KU, đã được chấp nhận đăng trên {1}, tạp chí xếp hạng 2 trong JCR Aerospace Engineering.',
+            '{0}, KU에서의 Nguyen의 첫 논문이 {1}에 게재 승인되었습니다. 이 저널은 JCR 항공우주공학 2위입니다.']
+    ];
+    // Text pieces on the Research pages (matched by the start of each text node, whitespace ignored).
+    const texts = [
+        ['Our research fields:', 'Các lĩnh vực nghiên cứu của chúng tôi:', '우리의 연구 분야:'],
+        ['Aerial Robotics', 'Robot bay', '공중 로봇'],
+        ['Aquatic Robotics', 'Robot dưới nước', '수중 로봇'],
+        ['Multi-modal Robots', 'Robot đa phương thức', '다중 모드 로봇'],
+        ['Abstract:', 'Tóm tắt:', '초록:'],
+        ['View at publisher', 'Xem tại nhà xuất bản', '출판사에서 보기'],
+        [': Inspired by the flight capabilities of birds and insects',
+            ': Lấy cảm hứng từ khả năng bay của chim và côn trùng, chúng tôi nghiên cứu khí động lực học và động lực học bay để phát triển các robot bay tiên tiến có khả năng bay linh hoạt và hiệu quả. (Xem các công bố)',
+            ': 새와 곤충의 비행 능력에서 영감을 받아 공기역학과 비행 동역학을 연구하고, 민첩하고 효율적인 비행이 가능한 첨단 공중 로봇을 개발합니다. (논문 보기)'],
+        [': Inspired by the fast-swimming capabilities',
+            ': Lấy cảm hứng từ khả năng bơi nhanh của các loài thủy sinh như cá ngừ, chúng tôi phát triển các mô hình robot cá có thể bơi tốc độ cao và phóng lên khỏi mặt nước, đồng thời duy trì chi phí thấp. (Xem các công bố)',
+            ': 참치와 같은 수생 동물의 빠른 유영 능력에서 영감을 받아, 저비용을 유지하면서 고속 유영과 수면 위로 도약이 가능한 로봇 물고기 모델을 개발했습니다. (논문 보기)'],
+        [': Inspired by the dual aerial and aquatic locomotion',
+            ': Lấy cảm hứng từ khả năng di chuyển kép trên không và dưới nước của cá chuồn, chúng tôi đề xuất thiết kế robot lấy cảm hứng sinh học kết hợp lực đẩy tuần hoàn bằng vây đuôi dưới nước với cánh có thể bung ra để lượn trên không mà không có mô-men chúi. (Xem các công bố)',
+            ': 날치의 공중과 수중 이중 운동에서 영감을 받아, 수중에서는 꼬리지느러미의 주기적 추진을, 공중에서는 피칭 모멘트 없는 활공을 위한 전개형 날개를 결합한 생체모방 로봇 설계를 제안합니다. (논문 보기)'],
+        ['Flapping-wing flight offers a simpler control',
+            'Bay bằng cánh vỗ cho phép chiến lược điều khiển đơn giản hơn và cơ cấu điều khiển gọn hơn so với hệ thống cánh quay và cánh cố định, lại có khả năng thích nghi lấy cảm hứng sinh học, nên là một lựa chọn đầy hứa hẹn cho việc thám hiểm trên không ở sao Hỏa. Ở đây, chúng tôi khảo sát bằng thực nghiệm tính khả thi của bay bằng cánh vỗ ở mật độ không khí rất thấp và trọng lực giảm. Một robot cánh vỗ không đuôi lấy cảm hứng từ côn trùng nặng 16,8 g đã bay có điều khiển, không dây, ở mật độ không khí 50% dưới trọng lực Trái Đất; một mô hình phái sinh nặng 9,5 g, không có hệ thống điều khiển và pin, có thể cất cánh dưới trọng lực sao Hỏa mô phỏng với mật độ không khí thấp đến 8%. Một phương trình tỷ lệ đơn giản dự đoán khá tốt tần số vỗ cánh cần thiết khi cất cánh ở các mật độ không khí khác nhau. Dù động học cánh có thay đổi nhẹ khi cất cánh ở mật độ không khí 10% với trọng lực sao Hỏa, mô hình phái sinh vẫn tạo đủ lực nâng để cất cánh, chủ yếu vì hệ số lực nâng trung bình theo chu kỳ lúc cất cánh không giảm trên các điều kiện mật độ không khí và trọng lực. Những kết quả này cung cấp hiểu biết cho việc thiết kế các robot bay lấy cảm hứng sinh học trong tương lai để thám hiểm hành tinh.',
+            '날갯짓 비행은 회전익 및 고정익 시스템에 비해 더 단순한 제어 전략과 더 소형의 제어 기구를 제공하고 생체모방적 적응성도 갖추고 있어, 화성 공중 탐사의 유망한 대안입니다. 본 연구에서는 매우 낮은 공기 밀도와 감소된 중력에서 날갯짓 비행의 가능성을 실험적으로 조사했습니다. 무게 16.8 g의 꼬리 없는 곤충 모사 날갯짓 로봇은 지구 중력에서 공기 밀도 50%로 무선 제어 비행에 성공했고, 제어 시스템과 배터리를 제거한 9.5 g 파생 모델은 모사된 화성 중력과 최저 8%의 공기 밀도에서 이륙할 수 있었습니다. 간단한 스케일링 식은 다양한 공기 밀도에서 필요한 이륙 날갯짓 주파수를 합리적으로 예측했습니다. 화성 중력과 공기 밀도 10%에서 이륙 시 날개 운동학에 약간의 변화가 있었음에도 파생 모델은 이륙에 충분한 양력을 발생시켰으며, 이는 이륙 시 주기 평균 양력 계수가 공기 밀도와 중력 조건에 따라 감소하지 않았기 때문입니다. 이러한 결과는 행성 탐사를 위한 향후 생체모방 비행 로봇 설계에 시사점을 제공합니다.'],
+        ['In efforts to search for life-form',
+            'Trong nỗ lực tìm kiếm sự sống trên các hành tinh khác ngoài Trái Đất, nhiều dự án đã được triển khai để đo và phân tích điều kiện bề mặt và khí quyển của sao Hỏa. Để mở rộng việc thám hiểm sao Hỏa, các nhà khoa học đã thử bay trong môi trường không khí cực loãng của hành tinh này. Lấy cảm hứng từ chuyến bay có điều khiển thành công của trực thăng NASA trên sao Hỏa, trong nghiên cứu này chúng tôi khảo sát động lực học bay lơ lửng sáu bậc tự do của một robot cánh vỗ giống côn trùng, gọi là KUBeetle. Để KUBeetle bay lơ lửng trên sao Hỏa, dựa trên tỷ lệ mật độ không khí và trọng lực giữa Trái Đất và sao Hỏa, chúng tôi thấy tần số vỗ cánh cần khoảng 113,48 Hz, nhanh gấp 4,93 lần so với trên Trái Đất, còn lực nâng cần thiết trên sao Hỏa khoảng 38% so với Trái Đất. Phân tích động lực học chất lưu tính toán (CFD) cho thấy lực nâng do cánh vỗ tạo ra ở tần số trên sao Hỏa gần với giá trị dự đoán theo tỷ lệ. Một loạt mô phỏng được dùng để tính các đạo hàm ổn định nhằm hoàn thiện hệ phương trình chuyển động. Phân tích trị riêng và vectơ riêng xác định một mode tắt dần nhanh, một mode tắt dần chậm và một mode dao động phân kỳ trong chuyển động dọc và ngang trên sao Hỏa, giống như trên Trái Đất. Đáp ứng động của robot dưới ba nhiễu loạn ban đầu về vận tốc tịnh tiến cho thấy, do phần thực của nghiệm phức trong các mode dao động phân kỳ của chuyển động dọc và ngang trên sao Hỏa nhỏ hơn 94%, nhiễu loạn bay phát triển chậm hơn nhiều so với trên Trái Đất. Do đó KUBeetle có thể bay lơ lửng trên sao Hỏa vì có đủ thời gian để dùng điều khiển phản hồi ổn định hệ thống. Công trình này có thể hỗ trợ các nghiên cứu điều khiển bay của robot cánh vỗ trong điều kiện khí quyển sao Hỏa và mở rộng cho các ứng dụng phi trái đất khác trong khí quyển của các hành tinh và/hoặc vệ tinh của chúng.',
+            '지구 밖 행성에서 생명체를 찾기 위해 화성의 표면과 대기 조건을 측정·분석하는 많은 프로젝트가 진행되어 왔습니다. 화성 탐사를 확장하기 위해 과학자들은 화성의 극히 희박한 대기에서의 비행을 시도해 왔습니다. NASA 화성 헬리콥터의 성공적인 제어 비행에서 영감을 받아, 본 연구에서는 KUBeetle이라 불리는 곤충 모사 날갯짓 로봇의 6자유도 정지비행 동역학을 조사합니다. 지구와 화성의 공기 밀도 및 중력 스케일링 비율을 이용해 KUBeetle을 화성에서 정지비행시키려면 날갯짓 주파수가 약 113.48 Hz로 지구보다 4.93배 빨라야 하고, 필요한 양력은 지구의 약 38%임을 확인했습니다. 전산유체역학(CFD) 해석 결과, 화성에서의 주파수로 날갯짓할 때 발생하는 양력은 스케일링 비율로 예측한 값에 가깝습니다. 일련의 시뮬레이션으로 안정성 미계수를 계산해 운동 방정식을 완성했습니다. 고유값 및 고유벡터 분석으로 화성의 종방향·횡방향 운동에서 지구와 동일한 빠른 감쇠 모드 1개, 느린 감쇠 모드 1개, 발산 진동 모드 1개를 확인했습니다. 병진 속도에 대한 세 가지 초기 외란에서의 동적 응답은, 화성에서 종·횡방향 발산 진동 모드의 복소근 실수부가 94% 작기 때문에 비행 외란의 성장이 지구보다 훨씬 느림을 보여줍니다. 따라서 KUBeetle은 피드백 제어로 시스템을 안정화할 시간이 충분하므로 화성에서 정지비행이 가능합니다. 이 연구는 화성 대기 조건에서의 날갯짓 로봇 비행 제어 연구를 지원하고, 다른 행성 및 위성 대기에서의 비지구 응용으로 확장하는 데 활용될 수 있습니다.'],
+        ['In this paper, we compare the characteristics',
+            'Trong bài báo này, chúng tôi so sánh đặc tính ổn định khi bay lơ lửng của hai phương tiện bay siêu nhỏ cánh vỗ (FW-MAV) lấy cảm hứng từ côn trùng, với các chiến lược khác nhau để tạo mô-men điều khiển cho điều khiển tư thế dọc và ngang. Hai robot được đặt tên theo cơ cấu điều khiển: Thay đổi mặt phẳng vỗ (SPC) và Thay đổi mép sau (TEC). Lực và mô-men do cánh vỗ tạo ra được tính bằng phương pháp động lực học chất lưu tính toán (CFD). Đặc tính bay dọc và ngang được xác định gồm một mode tắt dần nhanh, một mode tắt dần chậm và một mode dao động phân kỳ. Kết quả cho thấy các mode tắt dần nhanh và chậm trong chuyển động dọc và ngang của SPC ổn định nhanh hơn của TEC, trong khi cả hai mode phân kỳ dọc và ngang của SPC kém ổn định hơn của TEC. Ngoài ra, ảnh hưởng của các đạo hàm dọc và ngang lên các cực của hệ thống SPC cũng được khảo sát. Nguồn mất ổn định chính trong chuyển động dọc là đạo hàm chúi theo vận tốc ngang, M_u, còn trong chuyển động ngang là đạo hàm lăn theo vận tốc ngang bên, L_v. Nhìn chung, đáp ứng theo thời gian của SPC khi thân bị lực ngoài làm nhiễu nhanh hơn của TEC. Vì vậy, cơ cấu SPC có thể giúp FW-MAV linh hoạt hơn khi hoạt động trong không gian hỗn độn nhiều chướng ngại vật.',
+            '본 논문에서는 종방향 및 횡방향 자세 제어를 위한 제어 모멘트 생성 전략이 서로 다른 두 곤충 모사 날갯짓 초소형 비행체(FW-MAV)의 정지비행 안정성 특성을 비교합니다. 두 로봇은 제어 기구에 따라 스트로크 평면 변경(SPC)과 뒷전 변경(TEC)으로 명명되었습니다. 날갯짓으로 발생하는 힘과 모멘트는 전산유체역학(CFD)으로 계산했습니다. 종·횡방향 비행 특성은 빠른 감쇠 모드 1개, 느린 감쇠 모드 1개, 발산 진동 모드 1개로 확인되었습니다. 결과는 SPC의 종·횡방향 빠른/느린 감쇠 모드가 TEC보다 빠르게 안정화되는 반면, SPC의 종·횡방향 발산 모드는 TEC보다 더 불안정함을 보여줍니다. 또한 종·횡방향 미계수가 SPC 시스템 극점에 미치는 영향을 조사했습니다. 종방향 운동의 주된 불안정 요인은 수평 속도에 대한 피칭 미계수 M_u였고, 횡방향 운동에서는 수평 측방 속도에 대한 롤링 미계수 L_v였습니다. 전반적으로 외력으로 몸체가 교란될 때 SPC의 시간 응답은 TEC보다 비교적 빨랐습니다. 따라서 SPC 기구는 장애물이 많은 복잡한 공간에서 FW-MAV가 운용될 때 더 높은 민첩성을 제공할 수 있습니다.'],
+        ['A flapping-wing micro air vehicle (FW-MAV) operating',
+            'Một phương tiện bay siêu nhỏ cánh vỗ (FW-MAV) hoạt động với cấu hình và động học cánh tối ưu khí động học có thể tiết kiệm năng lượng và kéo dài thời gian bay. Trong nghiên cứu này, chúng tôi dùng phương pháp động lực học chất lưu tính toán để khảo sát ảnh hưởng của động học cánh, cấu trúc gợn sóng và cơ chế clap-and-fling lên hiệu suất khí động học của FW-MAV hai cánh bay lơ lửng (KUBeetle). Từ động học cánh tham chiếu đo được, chúng tôi tạo ra nhiều động học cánh khác nhau, xét đến ảnh hưởng của độ xoắn theo sải và độ cong theo dây cung tạo ra tỷ số lực nâng trên lực cản (L/D) cao. Trong các trường hợp khảo sát, động học cánh cải tiến phiên bản 3, gồm cả độ cong và độ xoắn với góc tấn trung bình khoảng 37°, được chọn vì cải thiện L/D khoảng 24% trong khi giữ lực nâng tương đương động học tham chiếu. Kết quả cũng cho thấy độ cong cải thiện cả lực nâng và L/D, lần lượt khoảng (16,7 và 10,6)%. Sau đó chúng tôi dùng động học cánh phiên bản 3 để khảo sát các cấu trúc gợn sóng ở mép trước. Dựa trên lực nâng và L/D, chúng tôi đề xuất cánh có các gợn sóng phân bố dọc sải cánh, tăng nhẹ L/D thêm 2%. Ngoài ra, để xem clap-and-fling đóng góp thế nào vào hiệu suất khí động học, chúng tôi khảo sát ảnh hưởng của nó lên lực nâng và lực cản. Clap-and-fling tăng lực nâng 5% nhưng tăng lực cản 9%, làm L/D giảm 4% cho cả động học đo được và động học cải tiến. Do đó clap-and-fling tăng cường lực nâng là kém hiệu quả đối với FW-MAV. Cuối cùng, nghiên cứu khẳng định cánh có gợn sóng phân bố dùng động học cánh phiên bản 3 và không có clap-and-fling ở các điểm đảo hành trình là lựa chọn tốt cho hiệu suất khí động học cao của robot KUBeetle, với L/D cải thiện 31%.',
+            '공기역학적으로 최적인 날개 형상과 운동학으로 작동하는 날갯짓 초소형 비행체(FW-MAV)는 에너지를 절약하여 비행 시간을 늘릴 수 있습니다. 본 연구에서는 전산유체역학 기법을 사용하여 날개 운동학, 주름 구조, 그리고 클랩 앤 플링(clap-and-fling)이 정지비행하는 쌍날개 FW-MAV(KUBeetle)의 공기역학적 효율에 미치는 영향을 조사했습니다. 측정된 기준 날개 운동학으로부터, 높은 양항비(L/D)를 만드는 스팬 방향 비틀림과 시위 방향 캠버의 효과를 고려하여 여러 날개 운동학을 생성했습니다. 조사한 경우 중 캠버와 비틀림을 모두 포함하고 평균 받음각이 약 37°인 개선 운동학 3이 기준 운동학과 비슷한 양력을 유지하면서 L/D가 약 24% 향상되어 선정되었습니다. 또한 캠버가 양력과 L/D를 모두 향상시키며, 향상 폭은 각각 약 (16.7 및 10.6)%임을 확인했습니다. 이어서 운동학 3으로 다양한 앞전 주름 구조의 영향을 조사했고, 양력과 L/D 결과를 바탕으로 날개 길이 방향으로 주름을 분산 배치한 날개를 제안했으며 L/D가 2% 소폭 증가했습니다. 클랩 앤 플링이 공기역학적 효율에 기여하는 방식을 확인하기 위해 양력과 항력 발생에 미치는 영향도 조사했습니다. 클랩 앤 플링은 양력을 5% 높였지만 항력을 9% 증가시켜, 측정 및 개선 운동학 모두에서 L/D가 4% 감소했습니다. 따라서 양력을 증대시키는 클랩 앤 플링은 FW-MAV에 비효율적입니다. 결론적으로, 운동학 3에 분산 주름 날개를 적용하고 스트로크 반전 시 클랩 앤 플링을 쓰지 않는 구성이 KUBeetle 로봇의 높은 공기역학적 효율에 바람직하며 L/D가 31% 향상됩니다.'],
+        ['The synchronous integration of multiple parameters',
+            'Việc tích hợp đồng bộ nhiều tham số khi phát triển robot cá tốc độ cao vẫn là một thách thức. Do đó, hầu hết robot giống cá hiện nay được tạo ra bằng phương pháp thử-sai. Bài báo này trình bày phương pháp thiết kế toàn diện dựa trên tỷ lệ để phát triển robot dài 0,32 m, KUFish-II, có thể đạt tốc độ mục tiêu 1,75 m/s hay 5,5 chiều dài thân mỗi giây (BL/s). Tốc độ này được dự đoán dựa trên ba tham số vật lý: số Froude, số Strouhal và tần số rút gọn. Để thiết kế robot đạt tốc độ đó, định luật tỷ lệ đề xuất xác định biên độ hành trình, diện tích vây, tần số vẫy đuôi và mô-men cần thiết để tạo lực đẩy yêu cầu và hiệu suất bơi cao. Các thí nghiệm sau đó cho thấy lực đẩy, tần số và tốc độ bơi đo được phù hợp tốt với dự đoán. Bơi với tốc độ tối đa 1,79 m/s (5,6 BL/s), với số Strouhal thấp và biên độ đỉnh-đỉnh của đuôi hẹp, KUFish-II có thể xem là một trong số ít robot bơi nhanh đạt được chuyển động hiệu quả với chi phí vận chuyển thấp. Những kết quả này khẳng định độ tin cậy của phương pháp đề xuất và nêu bật tiềm năng ứng dụng để thiết kế robot cá bơi nhanh, hiệu quả, cỡ lớn.',
+            '고속 로봇 물고기를 개발할 때 여러 매개변수를 동시에 통합하는 일은 여전히 어려운 과제입니다. 그 결과 대부분의 기존 물고기형 로봇은 시행착오 방식으로 만들어져 왔습니다. 본 논문은 목표 속도 1.75 m/s, 즉 초당 몸길이 5.5배(BL/s)를 달성할 수 있는 길이 0.32 m의 로봇 KUFish-II를 개발하기 위한 종합적인 스케일링 기반 설계 접근법을 제시합니다. 이 속도는 프루드 수, 스트로할 수, 무차원 주파수의 세 가지 물리 매개변수를 바탕으로 예측되었습니다. 해당 속도를 낼 수 있는 로봇을 설계하기 위해, 제안한 스케일링 법칙은 필요한 추력 발생과 높은 유영 효율에 필요한 스트로크 진폭, 지느러미 면적, 꼬리 진동 주파수, 토크를 규정했습니다. 이후 실험에서 측정된 추력, 주파수, 유영 속도는 예측과 잘 일치했습니다. 낮은 스트로할 수와 좁은 꼬리 피크-투-피크 진폭으로 최대 1.79 m/s(5.6 BL/s)로 유영한 KUFish-II는 낮은 운송 비용으로 효율적인 운동을 달성한 몇 안 되는 고속 유영 로봇이라 할 수 있습니다. 이 결과는 제안한 접근법의 신뢰성을 확인하며, 효율적이고 대형인 고속 로봇 물고기 설계에 활용될 가능성을 보여줍니다.'],
+        ['Natural underwater species outperform',
+            'Các loài thủy sinh tự nhiên vượt trội các phương tiện dưới nước nhân tạo ở nhiều khía cạnh. Trong nghiên cứu này, như nỗ lực đầu tiên hướng tới mô phỏng cá chuồn, một robot cá có thể bơi nhanh và phóng lên khỏi mặt nước đã được phát triển, tên là KUFish. Lực đẩy của KUFish được tạo ra bởi cơ cấu vẫy đuôi dẫn động bằng động cơ DC kết hợp bánh răng giảm tốc, cơ cấu bốn khâu bản lề và cơ cấu ròng rọc-dây. Ổn định động thụ động được thực hiện nhờ phân bố khối lượng đối xứng, lực nổi dương và trọng tâm thấp. Một loạt thí nghiệm bơi cho thấy KUFish có thể bơi 0,68 m và phóng khỏi mặt nước với tốc độ 1,35 m/s (6,1 BL/s) tại thời điểm 0,68 s sau khi thả. Ngoài thực nghiệm, một mô hình động lực học hai chiều đã được xây dựng để dự đoán hành vi bơi của robot, và mô hình này nắm bắt khá tốt hiệu suất bơi đo được trước khi phóng khỏi nước. Khả năng phóng khỏi nước của KUFish được hỗ trợ tốt bởi số Froude tính được là (1,08 hoặc 0,92) tương ứng theo chiều dài thân khí động hoặc chiều dài robot. Kết quả của nghiên cứu này có thể hữu ích cho việc phát triển robot bơi giống cá chuồn trong tương lai.',
+            '자연의 수중 생물은 여러 면에서 인공 수중 이동체를 능가합니다. 본 연구에서는 궁극적으로 날치를 모사하기 위한 첫걸음으로, 빠르게 유영하고 수면 위로 도약할 수 있는 로봇 물고기 KUFish를 개발했습니다. KUFish의 추력은 DC 모터, 감속기어, 4절 링크, 풀리-스트링 기구와 결합된 꼬리 진동 기구로 만들어집니다. 수동 동적 안정성은 대칭 질량 분포, 양의 부력, 낮은 무게중심으로 구현했습니다. 일련의 유영 실험에서 KUFish는 0.68 m를 유영하고 방출 후 0.68 s 시점에 1.35 m/s(6.1 BL/s)의 속도로 수면 위로 도약할 수 있음을 보였습니다. 실험과 더불어 로봇의 유영 거동을 예측하는 2차원 동역학 모델을 개발했으며, 이 모델은 도약 전 측정된 유영 성능을 합리적으로 재현했습니다. KUFish의 수면 도약 능력은 유선형 몸체 길이 또는 로봇 길이 기준으로 각각 계산된 프루드 수 (1.08 또는 0.92)로 잘 뒷받침됩니다. 본 연구 결과는 향후 날치형 유영 로봇 개발에 유용할 수 있습니다.'],
+        ['Mimicking the unpowered gliding capabilities',
+            'Việc mô phỏng khả năng lượn không động cơ của cá chuồn là một thách thức do nhiều hạn chế kỹ thuật khi tạo ra robot lưỡng dụng vừa bơi dưới nước vừa bay trên không. Trong nghiên cứu này, chúng tôi đề xuất thiết kế KUFish cải tiến được trang bị một cặp cánh gập để lượn trên không. Dù tốc độ phóng khỏi nước hiện tại của KUFish thấp hơn cá chuồn, robot vẫn có thể cất cánh bằng cách tận dụng gió ngược và lực sinh ra từ chuyển động vẫy đuôi để bù trọng lượng và thắng lực cản. Loạt mô phỏng động lực học chất lưu tính toán của chúng tôi cho thấy với cánh mở và đuôi vẫy chìm hoàn toàn, khi góc cánh và góc thân được giữ trong các khoảng nhất định dưới tốc độ gió ngược (9,5 và 6,5) m/s, robot cá sau khi phóng khỏi nước có thể lượn hiệu quả mà không sinh mô-men chúi. Công trình này cũng có thể dùng để giải thích cách cá chuồn lượn nhờ chuyển động vẫy đuôi và để phát triển mô hình thực của robot lưỡng dụng mô phỏng cá chuồn trong tương lai.',
+            '날치의 무동력 활공 능력을 모사하는 것은 수중에서 헤엄치고 공중에서 비행할 수 있는 이중 모드 로봇을 만드는 데 따르는 여러 기술적 한계 때문에 어렵습니다. 본 연구에서는 공중 활공을 위한 접이식 날개 한 쌍을 장착한 개량형 KUFish 설계를 제안합니다. 현재 KUFish의 수면 도약 속도는 날치보다 낮지만, 맞바람과 꼬리 진동 운동으로 발생하는 힘을 이용해 무게를 상쇄하고 항력을 극복하면 이륙할 수 있습니다. 일련의 전산유체역학 시뮬레이션 결과, 날개를 펼치고 꼬리를 완전히 물에 잠기게 진동시킨 상태에서 날개각과 몸체각을 특정 범위로 유지하면 (9.5 및 6.5) m/s의 맞바람 속도에서 수면 도약 후 로봇 물고기가 피칭 모멘트 없이 효율적으로 활공할 수 있음을 확인했습니다. 이 연구는 날치가 꼬리 진동으로 활공하는 방식을 설명하고, 향후 날치를 모사하는 이중 모드 로봇의 실제 모델을 개발하는 데에도 활용될 수 있습니다.']
+    ];
+    // Headings that the Publications page builds with JavaScript.
+    const pubHeadings = {
+        'Journal Publications': ['Công bố trên tạp chí', '학술지 논문'],
+        'Conference Publications': ['Công bố hội nghị', '학회 논문'],
+        'In Review': ['Đang thẩm định', '심사 중']
+    };
+    // Journal and conference names (VIE and KOR). "journals" apply everywhere; "conferences" only in the Publications list
+    // (the other texts already spell the conference names out by hand).
+    const journals = [
+        ['Journal of Advanced Research in Fluid Mechanics and Thermal Sciences', 'Tạp chí Nghiên cứu Tiên tiến về Cơ học Chất lưu và Khoa học Nhiệt', '유체역학 및 열과학 첨단연구 저널'],
+        ['Journal of Aeronautics, Astronautics and Aviation', 'Tạp chí Hàng không, Vũ trụ và Vận tải Hàng không', '항공·우주·항공운송 저널'],
+        ['Aerospace Science and Technology', 'Khoa học và Công nghệ Hàng không Vũ trụ', '항공우주 과학기술'],
+        ['Ocean Engineering', 'Kỹ thuật Đại dương', '해양공학']
+    ];
+    const conferences = [
+        ['Proceedings of the Korean Society of Mechanical Engineers Annual Meeting', 'Kỷ yếu Hội nghị thường niên Hội Kỹ sư Cơ khí Hàn Quốc', '대한기계학회 연차학술대회 논문집'],
+        ['Proceedings of KSAS', 'Kỷ yếu Hội Khoa học Hàng không Vũ trụ Hàn Quốc (KSAS)', '한국항공우주학회(KSAS) 학술대회 논문집'],
+        ['ICIUS', 'Hội nghị Quốc tế về Hệ thống Không người lái Thông minh (ICIUS)', '지능형 무인시스템 국제학술대회(ICIUS)']
+    ];
+    const renameVenues = (text, lang, list) => {
+        if (lang === 'en') return text;
+        let result = text.replace(/JCR Ocean Engineering/g, 'JCR Ocean\u0001Engineering');
+        list.forEach(([english, vi, ko]) => { result = result.split(english).join(lang === 'vi' ? vi : ko); });
+        return result.replace(/\u0001/g, ' ');
+    };
     const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    const places = { 'South Korea': ['Hàn Quốc', '대한민국'] };
+    const places = { 'South Korea': ['Hàn Quốc', '대한민국'], 'Tokushima, Japan': ['Tokushima, Nhật Bản', '일본 도쿠시마'] };
 
+
+    // Paper titles shown in Vietnamese on the Home and News pages (VIE only). Key = English title, case ignored.
+    const titles = {
+        'Scaling-Based Design Approach for Tailbeat Fish-Inspired Robots Swimming at High Speed and Propulsive Efficiency':
+            'Phương pháp thiết kế dựa trên tỷ lệ cho robot lấy cảm hứng từ cá bơi bằng vẫy đuôi với tốc độ cao và hiệu suất đẩy cao',
+        'Scaling-based Approach for Designing Fish-inspired Robots Swimming at High Speed and Propulsive Efficiency':
+            'Phương pháp tiếp cận dựa trên tỷ lệ để thiết kế robot lấy cảm hứng từ cá bơi với tốc độ cao và hiệu suất đẩy cao',
+        'Aerodynamic characteristics of flapping wings at takeoff under very low air density and low gravity':
+            'Đặc tính khí động lực học của cánh vỗ khi cất cánh trong điều kiện mật độ không khí rất thấp và trọng lực thấp',
+        'Analysis of hovering flight stability of an insect-like flapping-wing robot in Martian condition':
+            'Phân tích ổn định bay lơ lửng của robot cánh vỗ giống côn trùng trong điều kiện sao Hỏa',
+        'Feasibility study on mimicking the tail-beating supported gliding flight of flying fish':
+            'Nghiên cứu khả thi về việc mô phỏng chuyến bay lượn có hỗ trợ bằng vẫy đuôi của cá chuồn',
+        'A robotic fish capable of fast underwater swimming and water leaping with high Froude number':
+            'Robot cá có khả năng bơi nhanh dưới nước và nhảy vọt khỏi mặt nước ở số Froude cao',
+        'Comparative dynamic flight stability of insect-inspired flapping-wing micro air vehicles in hover: Longitudinal and lateral motions':
+            'So sánh ổn định động học bay của phương tiện bay siêu nhỏ cánh vỗ lấy cảm hứng từ côn trùng ở chế độ bay lơ lửng: chuyển động dọc và ngang',
+        'Effects of wing kinematics, corrugation, and clap-and-fling on aerodynamic efficiency of a hovering insect-inspired flapping-wing micro air vehicle':
+            'Ảnh hưởng của động học cánh, độ gấp nếp và cơ chế vỗ–tách đến hiệu suất khí động của phương tiện bay siêu nhỏ cánh vỗ lấy cảm hứng từ côn trùng ở chế độ bay lơ lửng',
+        'Best Conference Paper Award': 'Giải Bài báo Hội nghị Tốt nhất'
+    };
+    const titleKey = (text) => text.replace(/\s+/g, ' ').trim().toLowerCase();
+    const titleMap = new Map(Object.entries(titles).map(([english, vi]) => [titleKey(english), vi]));
     const clean = (element) => element.textContent.replace(/\s+/g, ' ').trim();
 
     const translateDate = (text, lang) => {
@@ -82,24 +265,27 @@
         return result;
     };
 
-    const fill = (template, links) => template.replace(/\{(\d+)(?:\|([^}]*))?\}/g, (match, index, text) => {
+    const fill = (template, links, i) => template.replace(/\{(\d+)(?:\|([^}]*))?\}/g, (match, index, text) => {
         const link = links[Number(index)];
         if (!link) return text || '';
         const copy = link.cloneNode(true);
         if (text) copy.textContent = text;
+        else if (i === 0 && titleMap.has(titleKey(copy.textContent))) copy.textContent = titleMap.get(titleKey(copy.textContent));
         return copy.outerHTML;
     });
 
     document.addEventListener('DOMContentLoaded', () => {
         // Remember the English version of everything that can change.
         const items = [];
-        document.querySelectorAll('nav a, main h2, .sidebar-column p a[href="index_news.html"]').forEach((element) => {
+        document.querySelectorAll('nav a, #pvq0, #pvl1, #pvl2, .pv-chart-title, .pv-metrics-src, .pv-all, .pv-sub, .pv-tag, .pv-stats span, .pv-src, .pv-card h3, .subtitle p, .bottom-info p, .funders-title, main h2, .inline-btn a[href="index.html"], .sidebar-column p a[href="index_news.html"]').forEach((element) => {
             const entry = labels[clean(element)];
             if (entry) items.push({ element, english: element.innerHTML, translate: (i) => entry[i] });
         });
         // Paragraph translations are written for the home page only (it is the page with the visitor map).
-        const isHome = document.querySelector('.visitor-map') !== null;
-        document.querySelectorAll(isHome ? 'main p' : 'main p.no-translation').forEach((element) => {
+        const isHome = document.querySelector('.visitor-map, .pv') !== null;
+        const isNews = window.location.pathname.toLowerCase().endsWith('index_news.html');
+        const entries = isNews ? newsParagraphs : paragraphs;
+        document.querySelectorAll(isHome || isNews ? 'main p' : 'main p.no-translation').forEach((element) => {
             if (element.querySelector('button')) return;
             const english = element.innerHTML;
             const text = clean(element);
@@ -107,30 +293,128 @@
                 items.push({ element, english, translate: (i, lang) => translateDate(english, lang) });
                 return;
             }
-            const entry = paragraphs.find(([start]) => text.startsWith(start));
+            const entry = entries.find(([start]) => text.startsWith(start));
             if (!entry) return;
             const links = Array.from(element.querySelectorAll('a')).map((a) => a.cloneNode(true));
-            items.push({ element, english, translate: (i) => fill(entry[i + 1], links) });
+            items.push({ element, english, translate: (i) => fill(entry[i + 1], links, i) });
         });
 
+        // Titles in links outside translated paragraphs: Home and News pages only.
+        const pageName = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+        {
+            document.querySelectorAll('main a, .sidebar-column a').forEach((link) => {
+                const vi = titleMap.get(titleKey(link.textContent));
+                if (!vi || items.some((item) => item.element.contains(link))) return;
+                const english = link.innerHTML;
+                items.push({ element: link, english, translate: (i) => (i === 0 ? vi : english) });
+            });
+        }
         // Full name: Vietnamese order and accents in VI, unchanged in KR (every page, header block and footer).
-        document.querySelectorAll('main p, .bottom-info p').forEach((element) => {
+        document.querySelectorAll('main h1, main p, .bottom-info p').forEach((element) => {
             if (clean(element) !== 'Khanh Nguyen') return;
             const english = element.innerHTML;
             items.push({ element, english, translate: (i) => (i === 0 ? 'Nguyễn Khánh' : english) });
         });
 
+        // Plain text pieces (Research pages): replace the text node itself, so the links around it stay intact.
+        const textItems = [];
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+            const text = node.nodeValue.replace(/\s+/g, ' ').trim();
+            if (!text) continue;
+            const entry = texts.find(([start]) => text.startsWith(start)) || journals.find(([name]) => text === name);
+            if (!entry) continue;
+            textItems.push({ node, english: node.nodeValue, entry, open: text.endsWith('(') });
+        }
+        // Headings the Publications page adds after loading.
+        let currentLang = 'en';
+        const pubOriginal = new WeakMap();
+        const translatePublications = () => {
+            document.querySelectorAll('#journal-publications-list h2, #conference-publications-list h2, #journal-publications-list h3, #conference-publications-list h3').forEach((heading) => {
+                if (!heading.dataset.en) heading.dataset.en = heading.textContent.trim();
+                const entry = pubHeadings[heading.dataset.en];
+                if (entry) heading.textContent = currentLang === 'en' ? heading.dataset.en : entry[currentLang === 'vi' ? 0 : 1];
+            });
+            // Journal and conference names inside the citations.
+            const pubNodes = [];
+            ['journal-publications-list', 'conference-publications-list'].forEach((id) => {
+                const box = document.getElementById(id);
+                if (!box) return;
+                const w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+                let n;
+                while ((n = w.nextNode())) pubNodes.push(n);
+            });
+            pubNodes.forEach((n) => {
+                if (n.parentNode.tagName === 'U') return;
+                if (!pubOriginal.has(n)) pubOriginal.set(n, n.nodeValue);
+                const original = pubOriginal.get(n);
+                n.nodeValue = renameVenues(original, currentLang, journals.concat(conferences));
+            });
+            // Paper titles in the list (Vietnamese only).
+            document.querySelectorAll('#journal-publications-list a u, #conference-publications-list a u').forEach((u) => {
+                if (!u.dataset.en) u.dataset.en = u.innerHTML;
+                const tail = /\.\s*$/.test(u.dataset.en) ? '.' : '';
+                const vi = titleMap.get(titleKey(u.dataset.en.replace(/\.\s*$/, '')));
+                u.innerHTML = currentLang === 'vi' && vi ? vi + tail : u.dataset.en;
+            });
+        };
+        // Home cards: abbreviated dates ("Sep 2026") and the Read more / Show less button.
+        const shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        document.querySelectorAll('.pv-date').forEach((element) => {
+            const english = element.innerHTML;
+            items.push({ element, english, translate: (i) => english.replace(/([A-Z][a-z]{2}) (\d{4})/, (m, mon, year) => {
+                const number = shortMonths.indexOf(mon) + 1;
+                return number ? (i === 0 ? `Tháng ${number}/${year}` : `${year}년 ${number}월`) : m;
+            }) });
+        });
+        const moreButton = document.getElementById('pvbtn');
+        if (moreButton) {
+            const original = { more: moreButton.dataset.more, less: moreButton.dataset.less };
+            const texts2 = { vi: { more: 'Đọc thêm &#9662;', less: 'Thu gọn &#9652;' }, ko: { more: '더 보기 &#9662;', less: '접기 &#9652;' } };
+            items.push({ element: moreButton, english: moreButton.innerHTML, translate: (i, lang) => {
+                const set = texts2[lang === 'ko' ? 'ko' : 'vi'];
+                moreButton.dataset.more = set.more; moreButton.dataset.less = set.less;
+                const collapsed = document.getElementById('pvbio') && document.getElementById('pvbio').classList.contains('pv-collapsed');
+                return collapsed ? set.more : set.less;
+            } });
+            moreButton.dataset.original = JSON.stringify(original);
+        }
         const switcher = document.createElement('div');
         switcher.className = 'lang-switch';
 
         const apply = (lang) => {
             items.forEach(({ element, english, translate }) => {
-                element.innerHTML = lang === 'en' ? english : translate(lang === 'vi' ? 0 : 1, lang);
+                element.innerHTML = lang === 'en' ? english : renameVenues(translate(lang === 'vi' ? 0 : 1, lang), lang, journals);
             });
+            if (lang === 'en' && moreButton && moreButton.dataset.original) {
+                const o = JSON.parse(moreButton.dataset.original);
+                moreButton.dataset.more = o.more; moreButton.dataset.less = o.less;
+                const col = document.getElementById('pvbio') && document.getElementById('pvbio').classList.contains('pv-collapsed');
+                moreButton.innerHTML = col ? o.more : o.less;
+            }
+            // Biography: collapsed by default, except in Vietnamese where it opens in full (the button can still collapse it).
+            const bioBox = document.getElementById('pvbio');
+            if (bioBox && moreButton) {
+                bioBox.classList.toggle('pv-collapsed', lang !== 'vi');
+                moreButton.innerHTML = bioBox.classList.contains('pv-collapsed') ? moreButton.dataset.more : moreButton.dataset.less;
+            }
+            textItems.forEach(({ node, english, entry, open }) => {
+                const lead = english.match(/^\s*/)[0];
+                const trail = english.match(/\s*$/)[0];
+                node.nodeValue = lang === 'en' ? english : lead + entry[lang === 'vi' ? 1 : 2] + (open ? ' (' : '') + trail;
+            });
+            currentLang = lang;
+            translatePublications();
             document.documentElement.lang = lang;
             // Only offer the languages that are not currently shown.
             switcher.querySelectorAll('button').forEach((b) => { b.hidden = b.dataset.lang === lang; });
         };
+
+        ['journal-publications-list', 'conference-publications-list'].forEach((id) => {
+            const box = document.getElementById(id);
+            if (box) new MutationObserver(() => translatePublications()).observe(box, { childList: true });
+        });
 
         [['en', 'ENG'], ['vi', 'VIE'], ['ko', 'KOR']].forEach(([lang, name]) => {
             const button = document.createElement('button');
@@ -146,7 +430,7 @@
         (document.querySelector('.header-tools') || (() => {
             const box = document.createElement('div');
             box.className = 'header-tools';
-            (document.querySelector('.custom-background .bottom-meta') || document.body).appendChild(box);
+            (document.querySelector('.custom-background > nav') || document.querySelector('.custom-background .bottom-meta') || document.body).appendChild(box);
             return box;
         })()).appendChild(switcher);
 

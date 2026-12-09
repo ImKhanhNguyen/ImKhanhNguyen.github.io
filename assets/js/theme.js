@@ -31,7 +31,7 @@
         (document.querySelector('.header-tools') || (() => {
             const box = document.createElement('div');
             box.className = 'header-tools';
-            (document.querySelector('.custom-background .bottom-meta') || document.body).appendChild(box);
+            (document.querySelector('.custom-background > nav') || document.querySelector('.custom-background .bottom-meta') || document.body).appendChild(box);
             return box;
         })()).appendChild(button);
     });
@@ -47,3 +47,13 @@
         link.setAttribute('download', 'CV_Khanh_Nguyen.pdf');                           // same name every time
     }, true);
 })();
+
+// Mark the current page in every menu bar (used for the underline).
+document.addEventListener('DOMContentLoaded', () => {
+    const page = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    document.querySelectorAll('nav .btn').forEach((button) => {
+        const link = button.querySelector('a');
+        const href = link && link.getAttribute('href');
+        if (!link || !href || href.toLowerCase() === page || (page.startsWith('index_research') && href.toLowerCase() === 'index_research.html')) button.classList.add('is-current');
+    });
+});
