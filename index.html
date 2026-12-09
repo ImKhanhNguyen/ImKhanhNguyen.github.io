@@ -57,46 +57,396 @@
 
 </header>
 
+<style>
+.pv { width: calc(var(--layout-width) * 1.0); max-width: var(--layout-max-width); margin: 0 auto; }
+.pv a { color: #dc0f31; }
+.pv-hero { display: grid; grid-template-columns: 125px 1fr; gap: 28px; align-items: start; padding: 28px 0 14px; }
+.pv-hero img { width: 150px; height: auto; object-fit: contain; border-radius: 6px; }
+.pv-hero h1 { margin: -4px 0 4px; font-size: 2.1em; font-weight: 700; line-height: 1.1; color: #111; }
+.pv-role { margin: 0 0 2px; font-size: 1.1em; color: #444; }
+.pv-aff { margin: 0 0 10px; color: #666; font-size: 0.92em; line-height: 1.5; }
+.pv-lead { margin: 0 0 10px; max-width: 650px; line-height: 1.5; font-size: 0.93em; }
+.pv-links a { margin-right: 18px; font-weight: 600; text-decoration: none; border-bottom: 2px solid #dc0f31; }
+.pv-stats { margin: 0 0 6px; padding: 8px 0; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; font-size: 0.85em; color: #666; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.pv-stats b { color: #650000; font-size: 1.15em; margin-right: 4px; }
+.pv h2 { font-size: 1.3em; margin: 26px 0 12px; padding-bottom: 6px; border-bottom: 3px solid #650000; display: flex; justify-content: space-between; align-items: baseline; }
+.pv h2 a { font-size: 0.65em; font-weight: 600; text-decoration: none; }
+.pv-bio p { margin: 0 0 12px; line-height: 1.55; font-size: 0.95em; }
+.pv-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.pv-news { grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.pv-card { display: block; text-decoration: none; color: #222 !important; border-top: 3px solid transparent; transition: border-color .15s; }
+.pv-card:hover { border-top-color: #650000; }
+.pv-card img { width: 100%; height: 150px; object-fit: contain; display: block; background: #f2f2f2; padding: 10px; box-sizing: border-box; }
+.pv-card video { width: 100%; height: 150px; object-fit: contain; display: block; background: #f2f2f2; padding: 10px; box-sizing: border-box; }
+.pv-news .pv-card img { height: 100px; padding: 6px; }
+.pv-card h3 { margin: 8px 0 4px; font-size: 1.02em; color: #111; }
+.pv-news .pv-card h3 { font-size: 0.85em; line-height: 1.3; margin-top: 4px; }
+.pv-card p { margin: 0; font-size: 0.88em; line-height: 1.45; color: #444; }
+.pv-tag { display: inline-block; font-size: 0.66em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #dc0f31; margin-top: 8px; }
+.pv-date { font-size: 0.72em; color: #888; margin-left: 6px; }
+@media (max-width: 700px) {
+  .pv-hero { grid-template-columns: 1fr; }
+  .pv-hero img { width: 130px; height: 130px; }
+  .pv-cards, .pv-news { grid-template-columns: 1fr 1fr; }
+}
+html[data-theme="dark"] .pv a { color: #5fd0c5; }
+html[data-theme="dark"] .pv-hero h1,
+html[data-theme="dark"] .pv-card h3 { color: #f1f1f1; }
+html[data-theme="dark"] .pv-role,
+html[data-theme="dark"] .pv-card p,
+html[data-theme="dark"] .pv-lead,
+html[data-theme="dark"] .pv-bio p { color: #d6d6d6; }
+html[data-theme="dark"] .pv-aff,
+html[data-theme="dark"] .pv-stats,
+html[data-theme="dark"] .pv-date { color: #9aa5b1; }
+html[data-theme="dark"] .pv-links a { border-bottom-color: #5fd0c5; }
+html[data-theme="dark"] .pv-stats { border-color: #3a4756; }
+html[data-theme="dark"] .pv-stats b { color: #5fd0c5; }
+html[data-theme="dark"] .pv h2 { color: #f1f1f1; border-bottom-color: #5fd0c5; }
+html[data-theme="dark"] .pv-card { color: #d6d6d6 !important; }
+html[data-theme="dark"] .pv-card:hover { border-top-color: #5fd0c5; }
+html[data-theme="dark"] .pv-card img, html[data-theme="dark"] .pv-card video { background: #243040; }
+html[data-theme="dark"] .pv-tag { color: #5fd0c5; }
+.pv-research { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 22px 22px; }
+.pv-research .pv-card:nth-child(1) { grid-column: 1; grid-row: 1; }
+.pv-research .pv-card:nth-child(3) { grid-column: 1; grid-row: 2; }
+.pv-research .pv-card:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; }
+.pv-research .pv-card:nth-child(2) img { height: 330px; }
+@media (max-width: 700px) {
+  .pv-research { grid-template-columns: 1fr; }
+  .pv-research .pv-card:nth-child(n) { grid-column: 1; grid-row: auto; }
+  .pv-research .pv-card:nth-child(2) img { height: 220px; }
+}
+.pv-research .pv-card img,
+.pv-research .pv-card video { height: auto !important; padding: 0 !important; background: transparent !important; object-fit: fill; }
+.pv-card { border-top: 0 !important; }
+.pv-card h3 { transition: color .15s; }
+.pv-card:hover h3 { color: #dc0f31 !important; text-decoration: none; }
+html[data-theme="dark"] .pv-card:hover h3 { color: #5fd0c5 !important; }
+.pv-news .pv-card img { height: 135px !important; padding: 0 !important; background: transparent !important; object-fit: cover; object-position: top center; }
+.pv-sub { margin: 14px 0 8px; font-size: 0.8em; letter-spacing: 0.1em; text-transform: uppercase; color: #650000; }
+html[data-theme="dark"] .pv-sub { color: #5fd0c5; }
+.pv-news3 { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.pv-news3 .pv-card img { height: 150px !important; }
+.pv-news3 .pv-card h3 { font-size: 0.95em; }
+@media (max-width: 700px) { .pv-news3 { grid-template-columns: 1fr 1fr; } }
+.pv-news3 { grid-template-columns: repeat(4, 1fr) !important; gap: 14px !important; }
+.pv-news3 .pv-card img, .pv-news3 .pv-card video { height: 120px !important; padding: 0 !important; background: transparent !important; width: 100%; object-fit: cover; object-position: top center; display: block; }
+.pv-news3 .pv-card h3 { font-size: 0.85em; line-height: 1.3; }
+@media (max-width: 700px) { .pv-news3 { grid-template-columns: 1fr 1fr !important; } }
+.pv-news3 .pv-card video { object-fit: contain !important; background: #ffffff !important; }
+.pv-news3 { align-items: start; }
+.pv-news3 .pv-card img, .pv-news3 .pv-card video { height: auto !important; max-height: 190px; object-fit: contain !important; background: transparent !important; }
+.pv-crop { display: block; overflow: hidden; width: 100%; position: relative; }
+.pv-crop video { position: absolute !important; height: auto !important; max-height: none !important; transform: none !important; object-fit: fill !important; }
+/* fish video: keep the 3D box, drop the title and the outer margins */
+.pv-crop-fish { aspect-ratio: 730 / 580; }
+.pv-news3 .pv-card .pv-crop-fish video { width: 109.59% !important; left: -2.74% !important; top: -3.45% !important; }
+/* flapping-wing video: keep the Mars plot only */
+.pv-crop-wing { aspect-ratio: 399 / 343; background: #fff; clip-path: inset(0 1px); }
+.pv-news3 .pv-card .pv-crop-wing video { width: 200.5% !important; left: -99.75% !important; top: -12.83% !important; }.pv-hero { align-items: start; }
+.pv-photo { width: 125px; }
+.pv-photo img { width: 125px; height: auto; display: block; }
+ul.pv-stats { list-style: none; margin: 10px 0 0; padding: 0; border: 0; display: block; font-size: 0.8em; line-height: 1.55; color: #666; }
+ul.pv-stats b { color: #650000; font-size: 1.1em; margin-right: 3px; }
+html[data-theme="dark"] ul.pv-stats b { color: #5fd0c5; }
+.pv-collapsed { max-height: 6.3em; overflow: hidden; position: relative; }
+.pv-collapsed::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.6em; background: linear-gradient(rgba(255,255,255,0), #fff); }
+html[data-theme="dark"] .pv-collapsed::after { background: linear-gradient(rgba(27,36,48,0), #1b2430); }
+.pv-more { margin: 4px 0 0; }
+.pv-more button { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: #dc0f31; cursor: pointer; }
+html[data-theme="dark"] .pv-more button { color: #5fd0c5; }
+.pv-more button:hover { text-decoration: underline; }
+ul.pv-stats li { margin: 0 !important; padding: 0 !important; line-height: 1.5 !important; }
+.pv-split { display: block; }
+.pv-split .pv-news3 { grid-template-columns: repeat(4, 1fr) !important; }
+@media (max-width: 700px) { .pv-split { grid-template-columns: 1fr; } }
+ul.pv-stats { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px 10px; margin-top: 12px; }
+ul.pv-stats li { border-top: 1px solid #ddd; padding-top: 4px !important; line-height: 1.2 !important; }
+ul.pv-stats li b { display: block; font-size: 1.5em; margin: 0; line-height: 1.1; }
+ul.pv-stats li span { display: block; font-size: 0.85em; color: #666; }
+html[data-theme="dark"] ul.pv-stats li { border-top-color: #3a4756; }
+html[data-theme="dark"] ul.pv-stats li span { color: #9aa5b1; }
+.pv-src { margin: 6px 0 0; font-size: 0.7em; color: #888; }
+html[data-theme="dark"] .pv-src { color: #9aa5b1; }
+.pv-hero { align-items: stretch !important; }
+.pv-photo { display: flex; flex-direction: column; }
+.pv-photo .pv-stats { margin-top: auto !important; }
+.pv-photo .pv-src { margin-bottom: 0; }
+.pv-info { display: flex; flex-direction: column; }
+.pv-info .pv-links { margin-top: auto; margin-bottom: 0; }
+.pv-info .pv-lead { margin-bottom: 12px; }
+.pv-photo img { flex: 0 0 auto; }
+.pv-visit { line-height: 0; max-width: 333px; margin-bottom: 10px; }
+.pv-visit * { max-width: 100%; }
+.pv-head { display: flex; justify-content: space-between; align-items: baseline; margin: 26px 0 12px; padding-bottom: 6px; border-bottom: 3px solid #650000; }
+.pv-head h2 { margin: 0 !important; padding: 0 !important; border: 0 !important; display: block !important; }
+.pv-head .pv-all { font-size: 0.85em; font-weight: 600; text-decoration: none; }
+html[data-theme="dark"] .pv-head { border-bottom-color: #5fd0c5; }
+.pv-card .pv-note { margin: 4px 0 0; font-size: 0.78em; line-height: 1.4; color: #555; }
+html[data-theme="dark"] .pv-card .pv-note { color: #b7c0cb; }
+@media (max-width: 700px) {
+  .pv-hero { grid-template-columns: 110px 1fr; gap: 6px 16px; align-items: center !important; padding-top: 18px; }
+  .pv-photo { display: contents; }
+  .pv-photo img { width: 110px; grid-column: 1; grid-row: 1 / span 2; }
+  .pv-photo ul.pv-stats { grid-column: 2; grid-row: 1; margin: 0 !important; align-self: end; }
+  .pv-photo .pv-src { grid-column: 2; grid-row: 2; margin: 0; align-self: start; }
+  .pv-info { grid-column: 1 / -1; grid-row: 3; margin-top: 8px; }
+  .pv-split .pv-news3 { grid-template-columns: 1fr 1fr !important; }
+  .pv-cards { grid-template-columns: 1fr; }
+}
+.pv-hero { grid-template-columns: 160px 1fr !important; align-items: start !important; }
+.pv-photo { width: 160px !important; }
+.pv-photo .pv-stats { margin-top: 12px !important; gap: 6px 14px !important; }
+ul.pv-stats li span { font-size: 0.78em !important; white-space: nowrap; }
+.pv-photo .pv-src { margin-top: 6px !important; font-size: 0.68em; white-space: nowrap; }
+@media (max-width: 700px) {
+  .pv-hero { grid-template-columns: 110px 1fr !important; align-items: center !important; }
+  .pv-photo { width: auto !important; }
+  .pv-photo .pv-stats { margin-top: 0 !important; }
+}
+.pv-hero { grid-template-columns: 125px 1fr !important; }
+.pv-photo { width: 125px !important; }
+.pv-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; margin: 4px 0 6px; padding: 12px 0 6px; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; }
+.pv-chart-title { margin: 0 0 2px; font-size: 0.85em; font-weight: 600; color: #333; }
+.pv-chart svg { width: 100%; height: auto; display: block; font-family: inherit; }
+.pv-chart svg text { font-family: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif !important; }
+.pv-bar { fill: #650000; }
+.pv-axis { stroke: #bbb; stroke-width: 1; }
+.pv-val { font-size: 11px; font-weight: 700; fill: #650000; }
+.pv-yr { font-size: 10px; fill: #777; }
+.pv-metrics .pv-metrics-src { grid-column: 1 / -1; margin: 0 0 4px !important; font-size: 0.72em; }
+html[data-theme="dark"] .pv-metrics { border-color: #3a4756; }
+html[data-theme="dark"] .pv-chart-title { color: #d6d6d6; }
+html[data-theme="dark"] .pv-bar { fill: #5fd0c5; }
+html[data-theme="dark"] .pv-val { fill: #5fd0c5; }
+html[data-theme="dark"] .pv-yr { fill: #9aa5b1; }
+html[data-theme="dark"] .pv-axis { stroke: #3a4756; }
+@media (max-width: 700px) { .pv-metrics { grid-template-columns: 1fr; } .pv-hero { grid-template-columns: 110px 1fr !important; } }
+.pv-metrics { display: none !important; }
+.pv-hero { grid-template-columns: 125px minmax(0, 1fr) 290px !important; gap: 22px !important; }
+.pv-chartbox { align-self: start; padding-top: 6px; }
+.pv-chartbox .pv-chart-title { margin: 0 0 2px; font-size: 0.82em; font-weight: 600; color: #333; }
+.pv-chartbox svg { width: 100%; height: auto; display: block; }
+.pv-chartbox svg text { font-family: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif !important; }
+.pv-grid { stroke: #e4e4e4; stroke-width: 1; }
+.pv-tick { font-size: 9px; fill: #777; }
+.pv-tick-r { text-anchor: start; fill: #dc0f31; }
+.pv-line { fill: none; stroke: #dc0f31; stroke-width: 2; }
+.pv-dot { fill: #dc0f31; }
+.pv-legend { margin: 2px 0 0; font-size: 0.7em; color: #555; display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; }
+.pv-lg-bar { display: inline-block; width: 10px; height: 10px; background: #650000; border-radius: 2px; margin-right: 4px; }
+.pv-lg-line { display: inline-block; width: 14px; height: 0; border-top: 2px solid #dc0f31; margin-right: 4px; vertical-align: middle; }
+.pv-chartbox .pv-metrics-src { margin: 2px 0 0 !important; font-size: 0.66em; }
+html[data-theme="dark"] .pv-chartbox .pv-chart-title { color: #d6d6d6; }
+html[data-theme="dark"] .pv-grid { stroke: #2d3a4a; }
+html[data-theme="dark"] .pv-tick { fill: #9aa5b1; }
+html[data-theme="dark"] .pv-tick-r, html[data-theme="dark"] .pv-line { fill: none; }
+html[data-theme="dark"] .pv-tick-r { fill: #ffd54a; }
+html[data-theme="dark"] .pv-line { stroke: #ffd54a; }
+html[data-theme="dark"] .pv-dot { fill: #ffd54a; }
+html[data-theme="dark"] .pv-lg-line { border-top-color: #ffd54a; }
+html[data-theme="dark"] .pv-lg-bar { background: #5fd0c5; }
+html[data-theme="dark"] .pv-legend { color: #b7c0cb; }
+@media (max-width: 900px) { .pv-hero { grid-template-columns: 125px minmax(0, 1fr) !important; } .pv-chartbox { grid-column: 1 / -1; } }
+@media (max-width: 700px) { .pv-hero { grid-template-columns: 110px 1fr !important; } .pv-chartbox { grid-row: 4; } }
+.pv-hero > .pv-lead { grid-column: 1 / -1; max-width: none !important; margin: 4px 0 0 !important; }
+.pv-hero > .pv-links { grid-column: 1 / -1; margin: 6px 0 0 !important; }
+.pv-hero { align-items: start !important; row-gap: 8px !important; }
+@media (max-width: 700px) {
+  .pv-hero > .pv-lead, .pv-hero > .pv-links { grid-row: auto !important; }
+  .pv-hero .pv-info { grid-row: 2 !important; margin-top: 8px; }
+  .pv-chartbox { grid-row: auto !important; }
+}
+@media (max-width: 700px) {
+  .pv-hero { grid-template-columns: 1fr !important; }
+  .pv-photo { display: block !important; width: auto !important; }
+  .pv-photo img { grid-column: auto !important; grid-row: auto !important; width: 110px !important; }
+  .pv-hero .pv-info, .pv-hero .pv-chartbox, .pv-hero > .pv-lead, .pv-hero > .pv-links { grid-column: 1 / -1 !important; grid-row: auto !important; margin-top: 6px !important; }
+}
+.pv-hit { fill: transparent; cursor: pointer; }
+.pv-hit:hover { fill: rgba(101, 0, 0, 0.08); }
+.pv-tip { font-family: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif; position: absolute; z-index: 5; pointer-events: none; padding: 5px 8px; font-size: 0.72em; line-height: 1.35; color: #fff; background: rgba(40, 40, 40, 0.92); border-radius: 5px; white-space: nowrap; }
+.pv-tip[hidden] { display: none; }
+html[data-theme="dark"] .pv-hit:hover { fill: rgba(95, 208, 197, 0.12); }
+html[data-theme="dark"] .pv-tip { color: #111; background: rgba(230, 235, 240, 0.95); }
+.pv-hero { column-gap: 40px !important; }
+.pv-bar { fill: #e8909b; }
+.pv-lg-bar { background: #e8909b; }
+html[data-theme="dark"] .pv-bar { fill: #5fd0c5; }
+html[data-theme="dark"] .pv-lg-bar { background: #5fd0c5; }
+.pv-hit:hover { fill: rgba(220, 15, 49, 0.07); }
+html[data-theme="dark"] .pv-hit:hover { fill: rgba(95, 208, 197, 0.12); }
+@media (max-width: 700px) { .pv-hero { column-gap: 16px !important; } }
+.pv-hero { grid-template-columns: 148px minmax(0, 1fr) 290px !important; column-gap: 30px !important; align-items: start !important; }
+.pv-photo { width: 148px !important; }
+.pv-photo img { width: 148px !important; height: auto; }
+.pv-chartbox { padding-top: 0 !important; }
+.pv-chartbox .pv-chart-title { margin: 0 0 2px !important; line-height: 1.3; }
+.pv-info h1 { margin: -2px 0 4px !important; }
+@media (max-width: 900px) { .pv-hero { grid-template-columns: 148px minmax(0, 1fr) !important; } }
+@media (max-width: 700px) { .pv-hero { grid-template-columns: 1fr !important; } .pv-photo img { width: 110px !important; } }
+.pv-aff { line-height: 1.7 !important; margin-bottom: 0 !important; }
+.pv-role { line-height: 1.5; }
+.pv-bar { fill: #f2c4ca; }
+.pv-bar.pv-q0 { fill: #f4d3d7; }
+.pv-bar.pv-q1 { fill: #e58a96; }
+.pv-bar.pv-q2 { fill: #b8001f; }
+.pv-lg-bar { width: 22px !important; background: linear-gradient(90deg, #f4d3d7, #e58a96, #b8001f) !important; }
+html[data-theme="dark"] .pv-bar.pv-q0 { fill: #2b5b58; }
+html[data-theme="dark"] .pv-bar.pv-q1 { fill: #3fa59c; }
+html[data-theme="dark"] .pv-bar.pv-q2 { fill: #7fe6dc; }
+html[data-theme="dark"] .pv-lg-bar { background: linear-gradient(90deg, #2b5b58, #3fa59c, #7fe6dc) !important; }
+.pv-bar { stroke: #fff; stroke-width: 1; }
+.pv-bar.pv-q1 { fill: #b8001f; }
+.pv-bar.pv-q2 { fill: #dd5a6c; }
+.pv-bar.pv-q3 { fill: #efa3ad; }
+.pv-bar.pv-q4 { fill: #f8d6da; }
+.pv-bar.pv-na { fill: #ffffff; stroke: #c9a0a6; }
+.pv-lg-bar { display: none !important; }
+.pv-qleg { margin: 3px 0 0; display: flex; align-items: center; gap: 4px; font-size: 0.66em; color: #555; }
+.pv-qleg #pvq0 { margin-right: 4px; }
+.pv-sw { font-style: normal; display: inline-block; min-width: 24px; padding: 1px 4px; text-align: center; border-radius: 3px; color: #fff; line-height: 1.3; }
+.pv-sw.pv-q1 { background: #b8001f; }
+.pv-sw.pv-q2 { background: #dd5a6c; }
+.pv-sw.pv-q3 { background: #efa3ad; color: #5a1a22; }
+.pv-sw.pv-q4 { background: #f8d6da; color: #7a3a42; }
+.pv-sw.pv-na { background: #fff; color: #7a3a42; box-shadow: inset 0 0 0 1px #c9a0a6; }
+html[data-theme="dark"] .pv-bar { stroke: #1b2430; }
+html[data-theme="dark"] .pv-bar.pv-q1 { fill: #7fe6dc; }
+html[data-theme="dark"] .pv-bar.pv-q2 { fill: #4fbfb5; }
+html[data-theme="dark"] .pv-bar.pv-q3 { fill: #2f8a83; }
+html[data-theme="dark"] .pv-bar.pv-q4 { fill: #1f5753; }
+html[data-theme="dark"] .pv-bar.pv-na { fill: #ffffff; stroke: #9aa5b1; }
+html[data-theme="dark"] .pv-qleg { color: #b7c0cb; }
+html[data-theme="dark"] .pv-sw.pv-q1 { background: #7fe6dc; color: #0d2b28; }
+html[data-theme="dark"] .pv-sw.pv-q2 { background: #4fbfb5; color: #0d2b28; }
+html[data-theme="dark"] .pv-sw.pv-q3 { background: #2f8a83; color: #fff; }
+html[data-theme="dark"] .pv-sw.pv-q4 { background: #1f5753; color: #d6d6d6; }
+html[data-theme="dark"] .pv-sw.pv-na { background: #fff; color: #333; box-shadow: inset 0 0 0 1px #9aa5b1; }
+.pv-hero { align-items: stretch !important; }
+.pv-hero > .pv-lead, .pv-hero > .pv-links { align-self: start; }
+.pv-info, .pv-chartbox { display: flex; flex-direction: column; justify-content: space-between; }
+.pv-info .pv-aff { margin-bottom: 0 !important; }
+.pv-photo img { align-self: flex-start; }
+@media (max-width: 700px) { .pv-hero { align-items: start !important; } .pv-info, .pv-chartbox { display: block; } }
+.pv-grid-v { display: none; }
+.pv-bar { stroke: none; }
+.pv-bar.pv-na { stroke: #c9a0a6; stroke-width: 1; }
+html[data-theme="dark"] .pv-bar { stroke: none; }
+html[data-theme="dark"] .pv-bar.pv-na { stroke: #9aa5b1; }
+.pv-line { stroke: #1565c0; stroke-width: 2.2; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff); }
+.pv-dot { fill: #1565c0; stroke: #fff; stroke-width: 1.2; }
+.pv-tick-r { fill: #1565c0; }
+.pv-lg-line { border-top-color: #1565c0 !important; }
+html[data-theme="dark"] .pv-line { stroke: #ffd54a; filter: none; }
+html[data-theme="dark"] .pv-dot { fill: #ffd54a; stroke: #1b2430; }
+html[data-theme="dark"] .pv-tick-r { fill: #ffd54a; }
+html[data-theme="dark"] .pv-lg-line { border-top-color: #ffd54a !important; }
+.pv-line { stroke: #0097b2; }
+.pv-dot { fill: #0097b2; }
+.pv-tick-r { fill: #00829a; }
+.pv-lg-line { border-top-color: #0097b2 !important; }
+html[data-theme="dark"] .pv-line { stroke: #ffd54a; }
+html[data-theme="dark"] .pv-dot { fill: #ffd54a; }
+html[data-theme="dark"] .pv-tick-r { fill: #ffd54a; }
+html[data-theme="dark"] .pv-lg-line { border-top-color: #ffd54a !important; }
+.pv-line { stroke: #f5a000; stroke-width: 2.4; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff); }
+.pv-dot { fill: #f5a000; stroke: #fff; stroke-width: 1.2; }
+.pv-tick-r { fill: #d98200; }
+.pv-lg-line { border-top-color: #f5a000 !important; }
+.pv-line { stroke: #00b8d9; }
+.pv-dot { fill: #00b8d9; }
+.pv-tick-r { fill: #0099b8; }
+.pv-lg-line { border-top-color: #00b8d9 !important; }
+.footer-logos { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.pv-visit-footer { line-height: 0; max-width: 220px; margin: 0; }
+.pv-visit-footer * { max-width: 100%; }
+@media (max-width: 700px) { .footer-logos { align-items: flex-start; } .pv-visit-footer { width: 100%; } }
+@media (min-width: 701px) { .custom-background-end .footer-logos { flex: 1 1 auto; flex-wrap: nowrap; width: auto; max-width: none; } .custom-background-end .footer-logos .pv-visit-footer { flex: 0 0 auto; width: 220px; } }
+</style>
 <main>
-
-    <section>
-    <div class="column-layout-profile-pic">
-
-    <div class="main-column-pic">
-    
-    <img class="profile-pic" src="assets/images/profile_photo.png">
-
+<div class="pv">
+  <section class="pv-hero">
+    <div class="pv-photo"><img src="assets/images/profile_photo.png" alt="Khanh Nguyen"></div>
+    <div class="pv-info">
+      <h1>Khanh Nguyen</h1>
+      <p class="pv-role">Postdoctoral Researcher<br>Mechanical Engineering (Aeronautics)</p>
+      <p class="pv-aff">Bioinspired System Laboratory<br>Aerospace and Mobility Engineering<br>Future Drone Center, Konkuk University<br><a href="mailto:nkhanh1895@gmail.com">nkhanh1895 (at) gmail (dot) com</a></p>
+      
+      
     </div>
-
-     <aside class="sidebar-column-pic">
-     <p style="margin-top: 10px; color: #DC0F31; font-weight: normal; font-size: 1.5em;">Khanh Nguyen</p>
-     <p style="margin-top: -15px; font-style: italic;">Postdoctoral Researcher,
-     <a style="color: #DC0F31; font-style: normal;">Mechanical and Aerospace Engineering</a></p>
-     <p style="margin-top: -20px;">National Research Laboratory for Bioinspired Systems</p>
-     <p style="margin-top: -20px;">Aerospace and Mobility Engineering</p>
-     <p style="margin-top: -20px;">Future Drone Center, Konkuk University</p>
-     <p style="margin-top: -20px;"><a style="color: #DC0F31;" href="mailto:nkhanh1895@gmail.com">nkhanh1895 (at) gmail (dot) com</a></p>
-     <p style="margin-top: -20px;">120 Neungdong-ro, Gwangjin-gu<br>Seoul 05029, Republic of Korea</p>
-     <p style="margin-top: -5px;"> <a style="color: #DC0F31;">Research interests</a></p>
-     <p style="margin-top: -20px; margin-left: 0px;">My expertise spans <strong>numerical simulation</strong>, <strong>experimental testing</strong>, <strong>flight dynamics</strong>, and <strong>aerodynamics</strong> of aerial vehicles with fixed, flapping, and rotating wings, as well as the <strong>design</strong> and <strong>fabrication</strong> of underwater robotic fish. I currently focus on the intersection of <strong>AI</strong>, <strong>machine learning</strong>, and <strong>optimization</strong> for the <strong>design</strong>, <strong>stability analysis</strong>, and <strong>control</strong> of bioinspired robotic vehicles. In the long term, my research aims at efficient locomotion in bioinspired robotic systems, particularly in multimodal robotic vehicles.</p>
-    <p>
-    <a href="assets/docs/CV_Nguyen_Full.pdf" style="text-decoration: underline; color: #DC0F31; border: none; cursor: pointer;">Curriculum Vitae</a> |
-    <a href="https://scholar.google.com/citations?user=eLWqA6QAAAAJ&hl=en" target="_blank" style="text-decoration: underline; color: #DC0F31;">Google Scholar</a> |
-    <a href="https://kr.linkedin.com/in/khanh-nguyen-11b0a919b" target="_blank" style="text-decoration: underline; color: #DC0F31;">LinkedIn</a> |
-    <a href="https://www.researchgate.net/profile/Khanh-Nguyen-259?ev=hdr_xprf" target="_blank" style="text-decoration: underline; color: #DC0F31;">ResearchGate</a>.
-
-   
-    </aside>
-
-
+    <div class="pv-chartbox">
+      <h3 class="pv-chart-title" id="pvct">Journal articles and citations per year</h3>
+      <div id="pvc"></div>
+      <p class="pv-legend"><span class="pv-lg-bar"></span><span id="pvl1">Journal articles</span> <span class="pv-lg-line"></span><span id="pvl2">Citations</span></p>
+      <p class="pv-qleg"><span id="pvq0">Journal quartile</span><i class="pv-sw pv-q1">Q1</i><i class="pv-sw pv-q2">Q2</i><i class="pv-sw pv-q3">Q3</i><i class="pv-sw pv-q4">Q4</i><i class="pv-sw pv-na">N/A</i></p>
+      <p class="pv-src pv-metrics-src">Source: Google Scholar</p>
     </div>
-    </section>
+    <script>
+    (function () {
+      // Update these numbers by hand. Articles: journal papers per year. Citations: Google Scholar "Cited by" per year (all works).
+      var years = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
+      // Journal quartile of each article, per year (Q1-Q4, or NA when unknown). Edit by hand.
+      var arts = [['Q3'], ['Q1', 'Q1'], [], ['Q1', 'Q1'], ['Q1', 'Q3'], [], ['Q1', 'Q1']];
+      var docs = arts.map(function (a) { return a.length; });
+      var cites = [0, 2, 16, 24, 26, 44, 60];
+      var W = 300, H = 126, L = 26, R = 30, T = 12, B = 22, n = years.length;
+      var pw = W - L - R, ph = H - T - B, step = pw / n, bw = Math.min(20, step * 0.55);
+      var dMax = 2, cMax = 60, s = '';
+      function yD(v) { return T + ph - ph * v / dMax; }
+      function yC(v) { return T + ph - ph * v / cMax; }
+      [0, 1, 2].forEach(function (v) {
+        s += '<line class="pv-grid' + (v > 0 ? ' pv-grid-v' : '') + '" x1="' + L + '" x2="' + (W - R) + '" y1="' + yD(v) + '" y2="' + yD(v) + '"/>';
+        s += '<text class="pv-tick" x="' + (L - 5) + '" y="' + (yD(v) + 3) + '" text-anchor="end">' + v + '</text>';
+      });
+      [0, 30, 60].forEach(function (v) { s += '<text class="pv-tick pv-tick-r" x="' + (W - R + 5) + '" y="' + (yC(v) + 3) + '">' + v + '</text>'; });
+      var pts = [];
+      for (var i = 0; i < n; i++) {
+        var cx = L + step * i + step / 2;
+        for (var q = 0; q < arts[i].length; q++) s += '<rect class="pv-bar pv-' + arts[i][q].toLowerCase() + '" x="' + (cx - bw / 2) + '" y="' + yD(q + 1) + '" width="' + bw + '" height="' + (yD(q) - yD(q + 1)) + '"/>';
+        s += '<text class="pv-yr" x="' + cx + '" y="' + (H - 7) + '" text-anchor="middle">' + years[i] + '</text>';
+        pts.push(cx + ',' + yC(cites[i]));
+      }
+      s += '<polyline class="pv-line" points="' + pts.join(' ') + '"/>';
+      for (var j = 0; j < n; j++) s += '<circle class="pv-dot" cx="' + (L + step * j + step / 2) + '" cy="' + yC(cites[j]) + '" r="3"/>';
+      // Invisible hit areas so a number box appears when hovering (or tapping) a year.
+      for (var k = 0; k < n; k++) s += '<rect class="pv-hit" data-i="' + k + '" x="' + (L + step * k) + '" y="' + T + '" width="' + step + '" height="' + (H - T) + '"/>';
+      var box = document.getElementById('pvc');
+      box.style.position = 'relative';
+      box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Journal articles and citations per year">' + s + '</svg><div class="pv-tip" hidden></div>';
+      var tip = box.querySelector('.pv-tip'), svg = box.querySelector('svg');
+      var words = { en: ['journal articles', 'citations'], vi: ['bài báo tạp chí', 'trích dẫn'], ko: ['학술지 논문', '피인용'] };
+      function show(i) {
+        var w = words[document.documentElement.lang] || words.en;
+        tip.innerHTML = '<b>' + years[i] + '</b><br>' + docs[i] + ' ' + w[0] + (arts[i].length ? ' (' + arts[i].join(', ') + ')' : '') + '<br>' + cites[i] + ' ' + w[1];
+        var sx = svg.getBoundingClientRect().width / W, cx = (L + step * i + step / 2) * sx;
+        tip.hidden = false;
+        var left = Math.min(Math.max(cx - tip.offsetWidth / 2, 0), svg.getBoundingClientRect().width - tip.offsetWidth);
+        tip.style.left = left + 'px';
+        tip.style.top = Math.max(Math.min(yD(docs[i]), yC(cites[i])) * sx - tip.offsetHeight - 6, 0) + 'px';
+      }
+      var hits = box.querySelectorAll('.pv-hit');
+      for (var m = 0; m < hits.length; m++) {
+        (function (el) {
+          var i = +el.getAttribute('data-i');
+          el.addEventListener('mouseenter', function () { show(i); });
+          el.addEventListener('click', function () { show(i); });
+          el.addEventListener('mouseleave', function () { tip.hidden = true; });
+        })(hits[m]);
+      }
+      box.addEventListener('mouseleave', function () { tip.hidden = true; });
+    })();
+    </script>
+    <p class="pv-lead">My expertise spans <strong>numerical simulation</strong>, <strong>experimental testing</strong>, <strong>flight dynamics</strong>, and <strong>aerodynamics</strong> of aerial vehicles with fixed, flapping, and rotating wings, as well as the <strong>design</strong> and <strong>fabrication</strong> of underwater robotic fish. I currently focus on the intersection of <strong>AI</strong>, <strong>machine learning</strong>, and <strong>optimization</strong> for the <strong>design</strong>, <strong>stability analysis</strong>, and <strong>control</strong> of bioinspired robotic vehicles. In the long term, my research aims at efficient locomotion in bioinspired robotic systems, particularly in multimodal robotic vehicles.</p>
+    <p class="pv-links"><a href="assets/docs/CV_Nguyen_Full.pdf">Curriculum Vitae</a><a href="https://scholar.google.com/citations?user=eLWqA6QAAAAJ&hl=en">Google Scholar</a><a href="https://kr.linkedin.com/in/khanh-nguyen-11b0a919b">LinkedIn</a><a href="https://www.researchgate.net/profile/Khanh-Nguyen-259">ResearchGate</a></p>
+  </section>
+  
+  
 
-    <section>
-    <div class="column-layout">
-     <div class="main-column">
-     <h2>Biography</h2>
-        <p style="margin-top: 30px;">
+  <h2>Biography</h2>
+  <div class="pv-bio pv-collapsed" id="pvbio">
+        <p >
         Dr. Nguyen earned his B.E. degree in Mechanical Engineering (Aeronautics) from <a href="https://hcmut.edu.vn/en" target="_blank" style="text-decoration: underline; color: #DC0F31;">Ho Chi Minh City University of Technology (HCMUT)</a>, Vietnam, in 2018,
         where he completed the selective five-year French–Vietnamese Mechanical and Aerospace Engineering program,
         <a href="https://www.ensma.fr/lisae-ensma-au-vietnam/" target="_blank" style="text-decoration: underline; color: #DC0F31;">
@@ -118,78 +468,33 @@
         <p>Beyond research, Nguyen leads student groups at HCMUT focused on bioinspired locomotion. 
         He helps students explore motion principles in nature through simulation and apply them to unmanned vehicle systems, 
         while welcoming collaboration in related fields. He is also interested in the design and computational analysis of vehicles for Formula SAE (FSAE) student competitions.</p>    </div>
+  <p class="pv-more"><button type="button" id="pvbtn" data-more="Read more &#9662;" data-less="Show less &#9652;" onclick="var b=document.getElementById('pvbio');var c=b.classList.toggle('pv-collapsed');this.innerHTML=c?this.dataset.more:this.dataset.less;">Read more &#9662;</button></p>
 
-  <aside class="sidebar-column">
-    <h2>Recent News</h2>
-
-    <p class="italic">September 2026</p>
-        <p> Nguyen's first experimental research on a development of fast and efficient underwater robotic locomotion, <a style="text-decoration: underline; color: #DC0F31;" 
-        href="assets/docs/Paper/1st_OE_2026_KUFish_II.pdf" target="_blank">Scaling-Based Design Approach for Tailbeat Fish-Inspired Robots Swimming at High Speed and Propulsive Efficiency</a>, 
-        has been accepted for publication in Ocean Engineering, which ranks #1 in both JCR Marine and JCR Ocean Engineering.
-    </p>
-    <video controls autoplay muted loop preload="metadata" style="display: block; 
-    width: 100%; height: auto; margin-bottom: 10px; margin-top: 20px; clip-path: inset(0 2px 0 0);">
-        <source src="assets/videos/underwater_robotic_fish.mp4" type="video/mp4">
-        Your browser does not support the video element.
-    </video>
-
-
-    <p class="italic">August 2026</p>
-    <p> Congratulations to Giheon Ha on the acceptance of a manuscript <a style="text-decoration: underline; color: #DC0F31;" 
-        href="assets/docs/Paper/2nd_AT_2026.pdf" target="_blank">Aerodynamic characteristics of flapping wings at takeoff under very low air density and low gravity</a> for publication in <a>Acta Astronautica</a>. Nguyen has contributed to this work as a second author.
-    </p>
-
-    <p class="italic">April 2026 | Yeosu, South Korea</p>
-    <p>Nguyen received the <a style="text-decoration: underline; color: #DC0F31;" 
-        href="assets/images/000_KSME_Award.jpg" target="_blank">Outstanding Dissertation Award</a> 
-        from the Korean Society of Mechanical Engineers (Bioengineering Division). He was the 
-        <a style="color: #DC0F31;">only international recipient</a> among five doctoral awardees from leading institutions, 
-        including KIST, KAIST, and SNU.</p>
-    <p style="margin-top: -10px;">His award-winning dissertation, <a style="font-style:italic; color: #DC0F31;">Scaling-based Approach for Designing Fish-inspired Robots Swimming at High Speed and Propulsive Efficiency</a>, 
-        introduces a scalable design framework for robotic fish. It integrates swimming speed, motor frequency and torque, 
-        and energy efficiency to replace conventional trial-and-error approaches.</p>
-
-    <p class="italic">March 2026 | Seoul, South Korea</p>
-    <p> Nguyen continues his work as a postdoc at KU,
-         where his research is supported by the government-funded <a style=" color: #DC0F31;">Brain Korea 21 Program (BK21)</a>.</p>
-    <p class="italic">February 2026 | Seoul, South Korea</p>
-    <p> Nguyen is the recipient of the <a style="text-decoration: underline; color: #DC0F31;" 
-        href="assets/images/KU_academic_award_Ko.jpg" target="_blank">KU Excellent Academic Award</a>. 
-        This prize is granted to the <a style=" color: #DC0F31;">Best PhD Graduate</a> 
-        who has published multiple research articles in <a style=" color: #DC0F31;">top 10%</a> journals <a style=" color: #DC0F31;">as first author</a>
-        and achieved a high number of citations over the past five years at KU.
-        From 2021 to 2026, he published <a style=" color: #DC0F31;">five first-authored journals</a>. 
-        He has accumulated over <a style=" color: #DC0F31;">100</a> citations as of February 2026 by <a style=" color: #DC0F31;">Scopus</a>, with an h-index of 5, which is the highest among all PhD graduates in the Engineering College at KU.
-    </p>
-
-    <p class="italic">December 2025</p>
-    <p> Nguyen's new preprint released on SSRN <a style="text-decoration: underline; color: #DC0F31;" 
-        href="assets/docs/Paper/1st_OE_2026_KUFish_II.pdf" target="_blank">Scaling-Based Design Approach for Tailbeat Fish-Inspired Robots Swimming at High Speed and Propulsive Efficiency</a>.
-    </p>
-
-    <p class="italic">July 2025 | Bali, Indonesia</p>
-    <p> Nguyen receives the <a style="text-decoration: underline; color: #DC0F31;" 
-        href="assets/images/Award_for_Selected_Best_Paper_2025.jpg" target="_blank">Best Conference Paper Award</a> at the International Conference on Intelligent Unmanned Systems.
-    </p>
-
-
-
-    <p class="italic">November 2024 | Gangwon, South Korea</p>
-    <p> As second author, Nguyen receives the <a style="text-decoration: underline; color: #DC0F31;" 
-        href="assets/images/Award_for_Selected_Best_Paper_2024_2.jpg" target="_blank">Best Conference Paper Award</a> 
-        at the 2024 Korean Society for Aeronautical and Space Sciences Conference.
-        Congratulations to Giheon Ha on his outstanding work and presentation.</p>
-    
-    <p style="text-align: right;"><button class="btn inline-btn"><a style="margin-left: 0px; color: #DC0F31;" href="index_news.html">>> See more</a></button></p>
-  </aside>
-
-  <div class="visitor-map">
-      <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=ffffff&w=333&t=tt&d=fUs7guW67dOK0naT1ik2-G2M6OArXA1NUcZeNYxjAOM"></script>
+  <div class="pv-head"><h2>Research</h2><a class="pv-all" href="index_research.html">All research &rarr;</a></div>
+  <div class="pv-cards pv-research">
+    <a class="pv-card" href="index_research_aerial_robotics.html"><video src="assets/videos/longitudinal_disturbed_motion.mp4" autoplay muted loop playsinline preload="metadata"></video><h3>Aerial Robotics</h3><p>Aerodynamics and flight dynamics of insect-inspired flapping-wing robots, including hovering on Mars. We compared the stability of two flapping-wing robots and studied how wing corrugation and clap-and-fling affect aerodynamic efficiency.</p></a>
+    <a class="pv-card" href="index_research_aquatic_robotics.html"><video src="assets/videos/underwater_robotic_fish.mp4" autoplay muted loop playsinline preload="metadata"></video><h3>Aquatic Robotics</h3><p>Scaling-based design of fast-swimming robotic fish that can leap out of the water. Our KUFish-II swims at 1.79 m/s (5.6 body lengths per second) with a low cost of transport, and its predecessor KUFish leaps out of the water at 1.35 m/s. We also estimated the body drag of undulatory robotic fish from measured kinematics, and are now building a larger robot that targets 2.5 m/s, studying how a four-bar linkage changes the tailbeat frequency, and examining vortex generation and force production by the caudal fin. With students, we also explore flapping-foil hydrodynamics and the modeling and control of underwater robotic fish.</p></a>
+    <a class="pv-card" href="index_research_multilocomotion.html"><img src="assets/images/F2_Gliding_fish.jpg" alt=""><h3>Multi-modal Robots</h3><p>Flying-fish-inspired robots that swim underwater and glide through the air. We analysed the feasibility of gliding after water exit, using headwind and tail-beating forces.</p></a>
   </div>
-</div>
-</section>
 
-    </main>
+  <div class="pv-head"><h2>Latest news</h2><a class="pv-all" href="index_news.html">All news &rarr;</a></div>
+  <div class="pv-split"><div class="pv-group"><h4 class="pv-sub">Papers</h4>
+  <div class="pv-cards pv-news pv-news3">
+    <a class="pv-card" href="assets/docs/Paper/1st_OE_2026_KUFish_II.pdf"><img src="assets/images/Fig_KUFish_II_a.jpg" alt=""><span class="pv-tag">Paper</span><span class="pv-date">Sep 2026</span><h3>Scaling-based design of fish-inspired robots accepted in Ocean Engineering</h3><p class="pv-note">Nguyen's first experimental study on fast and efficient underwater locomotion. The journal ranks #1 in both JCR Marine and JCR Ocean Engineering.</p></a>
+    <a class="pv-card" href="assets/docs/Paper/2nd_AT_2026.pdf"><img src="assets/images/Fig_low_density.jpg" alt=""><span class="pv-tag">Paper</span><span class="pv-date">Aug 2026</span><h3>Flapping wings at takeoff under low air density accepted in Acta Astronautica</h3><p class="pv-note">Congratulations to Giheon Ha. Nguyen contributed to this work as second author.</p></a>
+    <a class="pv-card" href="assets/docs/Paper/1st_AST_2024_Stability.pdf"><span class="pv-crop pv-crop-wing"><video src="assets/videos/longitudinal_disturbed_motion.mp4" autoplay muted loop playsinline preload="metadata"></video></span><span class="pv-tag">Paper</span><span class="pv-date">Sep 2024</span><h3>Hovering flight stability of an insect-like flapping-wing robot on Mars accepted in Aerospace Science and Technology</h3><p class="pv-note">Published in a top 10% journal in JCR Aerospace Engineering.</p></a>
+    <a class="pv-card" href="assets/docs/Paper/1st_OE_2023_Gliding.pdf"><span class="pv-crop pv-crop-fish"><video src="assets/videos/Video-Body%20angle%20=%2030deg.mp4" autoplay muted loop playsinline preload="metadata"></video></span><span class="pv-tag">Paper</span><span class="pv-date">Nov 2023</span><h3>Tail-beating supported gliding flight of flying fish accepted in Ocean Engineering</h3><p class="pv-note">On the dual locomotion of a flying fish robot. The journal ranks #2 in both JCR Marine and JCR Ocean Engineering.</p></a>
+  </div>
+  </div><div class="pv-group"><h4 class="pv-sub">Awards</h4>
+  <div class="pv-cards pv-news pv-news3">
+    <a class="pv-card" href="assets/images/000_KSME_Award.jpg"><img src="assets/images/KSME_Award_1.png" alt=""><span class="pv-tag">Award</span><span class="pv-date">Apr 2026</span><h3>Outstanding Dissertation Award, Korean Society of Mechanical Engineers (Bioengineering Division)</h3><p class="pv-note">Nguyen was the only international recipient among five doctoral awardees, including those from KIST, KAIST, and SNU.</p></a>
+    <a class="pv-card" href="assets/images/KU_academic_award_Ko.jpg"><img src="assets/images/KU_academic_award.jpg" alt=""><span class="pv-tag">Award</span><span class="pv-date">Feb 2026</span><h3>KU Excellent Academic Award, Best PhD Graduate</h3><p class="pv-note">Five first-authored journal papers from 2021 to 2026 and an h-index of 5, the highest among PhD graduates of the College of Engineering.</p></a>
+    <a class="pv-card" href="assets/images/Award_for_Selected_Best_Paper_2025.jpg"><img src="assets/images/Award_for_Selected_Best_Paper_2025.jpg" alt=""><span class="pv-tag">Award</span><span class="pv-date">Jul 2025</span><h3>Best Conference Paper Award, ICIUS</h3><p class="pv-note">Awarded at Bali, Indonesia.</p></a>
+    <a class="pv-card" href="assets/images/Award_for_Selected_Best_Paper_2024_2.jpg"><img src="assets/images/Award_for_Selected_Best_Paper_2024_2.jpg" alt=""><span class="pv-tag">Award</span><span class="pv-date">Nov 2024</span><h3>Best Conference Paper Award, KSAS</h3><p class="pv-note">As second author, at Gangwon, South Korea. Congratulations to Giheon Ha on his outstanding work and presentation.</p></a>
+  </div></div>
+
+</div>
+</main>
     <div class="custom-background-end">
 
     <nav>
@@ -202,13 +507,15 @@
 
     <hr style="margin-top: 0px;margin-bottom: 20px;">
     <div class="bottom-meta">
-    <div class="footer-logos"><img class="ku-seal-bottom" src="assets/images/Konkuk_University_seal.png" alt="Konkuk University seal"></div>
+    <div class="footer-logos"><img class="ku-seal-bottom" src="assets/images/Konkuk_University_seal.png" alt="Konkuk University seal">
+    <div class="pv-visit pv-visit-footer"><script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=ffffff&w=220&t=tt&d=fUs7guW67dOK0naT1ik2-G2M6OArXA1NUcZeNYxjAOM"></script></div></div>
     
     <div class="bottom-info" >
     <p>Khanh Nguyen</p>
     <p>Postdoc, Bioinspired System Laboratory</p>
     <p>Konkuk University</p>
-    <p>Seoul, Republic of Korea</p>
+    <p>120 Neungdong-ro, Gwangjin-gu</p>
+    <p>Seoul 05029, Republic of Korea</p>
     </div>
     </div>
     <div class="funders">
@@ -219,11 +526,9 @@
         <span class="funder"><img src="assets/images/funders/BK21_FOUR.png" alt="Brain Korea 21 FOUR (BK21)" title="Brain Korea 21 FOUR (BK21)"></span>
         <span class="funder"><img src="assets/images/funders/DAPA.png" alt="Defense Acquisition Program Administration (DAPA)" title="Defense Acquisition Program Administration (DAPA)"></span>
         <span class="funder"><img src="assets/images/funders/ADD.png" alt="Agency for Defense Development (ADD)" title="Agency for Defense Development (ADD)"></span>
-        </div>
-        <div class="funders-row">
+        
         <span class="funder"><img src="assets/images/funders/KRIT.png" alt="Korea Research Institute for Defense Technology Planning and Advancement (KRIT)" title="Korea Research Institute for Defense Technology Planning and Advancement (KRIT)"></span>
-        </div>
-        <div class="funders-row">
+        
         <span class="funder funder-square"><img src="assets/images/funders/HCMUT.png" alt="Ho Chi Minh City University of Technology (HCMUT)" title="Ho Chi Minh City University of Technology (HCMUT)"></span>
         <span class="funder"><img src="assets/images/funders/HPCC.png" alt="High Performance Computing Center (HPCC), HCMUT" title="High Performance Computing Center (HPCC), HCMUT"></span>
         <a class="funder funder-square" href="https://fte.hcmut.edu.vn" target="_blank" rel="noopener"><img src="assets/images/funders/HCMUT_FTE.png" alt="Faculty of Transportation Engineering, HCMUT" title="Faculty of Transportation Engineering, HCMUT"></a>
