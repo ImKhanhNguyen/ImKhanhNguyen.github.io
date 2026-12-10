@@ -1337,3 +1337,10 @@ html[data-theme="dark"] .custom-background-end > nav .btn:hover a { color: #5fd0
 .custom-background-end > nav .btn.is-current:hover a { color: #dc0f31 !important; }
 html[data-theme="dark"] .custom-background > nav .btn.is-current a,
 html[data-theme="dark"] .custom-background-end > nav .btn.is-current a { color: #ffffff !important; }
+/* Desktop: whole page 20% wider (screens above 1024px; tablets and phones are unchanged) */
+@media (min-width: 1025px) {
+    :root {
+        --layout-width: calc(var(--content-width) * 0.9 * 1.2);
+        --layout-max-width: calc(var(--content-max-width) * 0.9 * 1.2);
+    }
+}
