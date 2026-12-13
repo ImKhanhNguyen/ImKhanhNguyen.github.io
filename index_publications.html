@@ -5,10 +5,11 @@
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Nature-Informed Robotic Motion (NaRoM) Research Hub</title>
-    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261216k">
+    <link rel="stylesheet" href="assets/css/home.css?v=20261216k">
     <script src="https://kit.fontawesome.com/a49fc1e5bf.js" crossorigin="anonymous"></script>
-    <script src="assets/js/theme.js"></script>
-    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/theme.js?v=20261216k"></script>
+    <script src="assets/js/i18n.js?v=20261216k"></script>
 </head>
 
 
@@ -48,6 +49,7 @@
 
 
 
+<div class="pv-jump"><a href="#journal-publications-list">Journals</a><a href="#conference-publications-list">Conferences</a></div>
 </header>
 
 <main>
@@ -83,6 +85,27 @@
                     : [];
             }
 
+            const paperDois = {
+                '1st_AST_2021_Aerodynamics': '10.1016/j.ast.2021.106990',
+                '1st_AST_2021_Stability': '10.1016/j.ast.2021.107085',
+                '1st_AST_2024_Stability': '10.1016/j.ast.2024.109371',
+                '1st_OE_2023_Gliding': '10.1016/j.oceaneng.2023.115745',
+                '1st_OE_2026_KUFish_II': '10.1016/j.oceaneng.2026.128377',
+                '2nd_AT_2026': '10.1016/j.actaastro.2026.08.007',
+                '2nd_JAAA_2024_Forward': '10.6125/JoAAA.202412_56(6S).06',
+                '2nd_JARFMTS_2020_tricopter': '10.37934/arfmts.67.1.132',
+                '2nd_OE_2023_KUFish': '10.1016/j.oceaneng.2022.113512',
+            };
+            // After each journal paper: the PDF and the publisher's page, at the right end.
+            const paperLinks = (pdf) => {
+                if (!pdf) return '';
+                const name = pdf.split('/').pop().replace(/\.pdf$/i, '');
+                const doi = paperDois[name];
+                return ` <span class="pv-paper-links"><a class="pv-pdf" href="${pdf}" target="_blank" rel="noopener">PDF</a>`
+                    + (doi ? `<a class="pv-pub" href="https://doi.org/${doi}" target="_blank" rel="noopener">DOI</a>` : '')
+                    + `</span>`;
+            };
+
             const formatManuscriptTitle = (text, useEtAlRule = false, manuscriptUrl = '') => {
                 const firstSentenceEnd = text.indexOf('. ');
                 if (firstSentenceEnd === -1) return text;
@@ -108,7 +131,7 @@
                 const remaining = rest.slice(manuscriptTitle.length);
                 const linkedTitle = manuscriptUrl
                     ? `<a href="${manuscriptUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;"><u style="color: #dc0f31;">${manuscriptTitle}</u></a>`
-                    : manuscriptTitle;
+                    : `<u class="pv-conf" style="color: #dc0f31;">${manuscriptTitle}</u>`;
 
                 return `${formattedAuthorsPart}${linkedTitle}${remaining}`;
             };
@@ -135,7 +158,7 @@
                 if (!showYearSections) {
                     const flatItems = items
                         .map((item, index) => {
-                            const formattedText = formatManuscriptTitle(item.text, useEtAlRule, item.pdf);
+                            const formattedText = formatManuscriptTitle(item.text, useEtAlRule) + paperLinks(item.pdf);
 
                             return `<p style="margin-bottom: -0px;">${index + 1}. ${formattedText}</p>`;
                         })
@@ -155,7 +178,7 @@
                     .map((year) => {
                         const yearItems = groupedPublications[year]
                             .map((item, index) => {
-                                const formattedText = formatManuscriptTitle(item.text, useEtAlRule, item.pdf);
+                                const formattedText = formatManuscriptTitle(item.text, useEtAlRule) + paperLinks(item.pdf);
 
                                 return `<p style="margin-bottom: -12px;"><span style="color: #dc0f31;">[${index + 1}]</span> ${formattedText}</p>`;
                             })

@@ -5,9 +5,10 @@
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Nature-Informed Robotic Motion (NaRoM) Research Hub</title>
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <script src="assets/js/theme.js"></script>
-    <script src="assets/js/i18n.js"></script>
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261216k">
+    <link rel="stylesheet" href="assets/css/home.css?v=20261216k">
+    <script src="assets/js/theme.js?v=20261216k"></script>
+    <script src="assets/js/i18n.js?v=20261216k"></script>
 </head>
 
 
@@ -37,100 +38,28 @@
 <button class="btn"><a style="color: rgb(250, 246, 246);" href="index_news.html">NEWS</a></button>
 </nav>
 </div>
+<div class="pv-jump"><a href="index_research_aerial_robotics.html">Aerial Robotics</a><a href="index_research_aquatic_robotics.html">Aquatic Robotics</a><a class="on" aria-current="page" href="index_research_multilocomotion.html">Multi-modal Robots</a></div>
 </header>
 
-<nav class="project-links" style="margin-top: -30px;"> 
- 
-<p class="project-background" style="background-color: rgba(255, 255, 255, 0);">
-<a class="inline-btn" href="index_research_aerial_robotics.html" style="text-decoration: none;">  Aerial Robotics  </a>
-</p>
-<p class="project-background" style="background-color: rgba(255, 255, 255, 0)">
-<a class="inline-btn" href="index_research_aquatic_robotics.html" style="text-decoration: none;">  Aquatic Robotics  </a>
-</p>
-<p class="project-background" style="background-color: rgba(255, 255, 255, 0)">
-<a class="inline-btn" href="index_research_multilocomotion.html" style="background-color: #ffdae0; color: #3b3b3b; text-decoration: none;">  Multi-modal Robots  </a>
-</p>
-</a></p></nav>
 <main>
-
-   <hr style="width: calc(var(--layout-width) * 1.0); max-width: var(--layout-max-width);
-     border: 0; border-top: 5px solid #faa8b6; margin: 0px auto;">
-
-<section>
-
-        <p class="project-background" style="background-color:  rgba(255, 255, 255, 0)"><a style="color: #dc0f31;font-weight: normal; font-size: 1.4em; text-decoration: underline;" href="assets/docs/Paper/1st_OE_2023_Gliding.pdf" target="_blank">
-         Feasibility Study on Mimicking the Tail-beating Supported Gliding Flight of Flying Fish</a> </p>
-
-        <p class="project-background" style="background-color: #ffffff00; margin-top: 5px;"><a style="font-weight: normal;" href="#">
-        <a style="color: #dc0f31">K Nguyen</a>, HC Park</a></p>
-
-        <p class="project-background" style="background-color: #ffffff00; margin-top: 5px;">
-        <a style="font-style: italic;">Ocean Engineering</a> 287 (<strong>2023</strong>): 115745</a> </p>
-
-        <p class="project-background" style="background-color: #ffffff00"><a class="project-background">
-        <a style="font-weight: bold;" href="#">Abstract:</a> Mimicking the unpowered gliding capabilities of flying fish is challenging, due to the various technical limitations that are involved in creating a dual-modal robot that can both swim underwater and fly in the air. 
+<div class="pv-acc">
+  <details class="pv-acc-item">
+    <summary><img src="assets/images/Fig_2023_Gliding_pressure.png" alt=""><div><h3>Feasibility Study on Mimicking the Tail-beating Supported Gliding Flight of Flying Fish</h3><p class="pv-acc-meta"><a style="color: #dc0f31">K Nguyen</a>, HC Park</p><p class="pv-acc-meta"><i>Ocean Engineering</i> 287 (<strong>2023</strong>): 115745</p></div></summary>
+    <div class="pv-acc-body">
+      <div class="pv-acc-abs"><b>Abstract:</b> Mimicking the unpowered gliding capabilities of flying fish is challenging, due to the various technical limitations that are involved in creating a dual-modal robot that can both swim underwater and fly in the air. 
          In this work, we suggest a modified KUFish design equipped with a pair of foldable wings for gliding flight in the air. 
          Although the current water-leaping speed of the KUFish is lower than that of flying fish, the robot may be able to lift off by taking advantage of a head wind and forces produced by tail-beating motion, compensating for its weight, and overcoming the drag. Our series of computational fluid dynamics simulations has shown that with the unfolded wings and fully submerged tail-beating motion, when the wing and body angles are maintained in specific ranges under the head wind speeds of (9.5 and 6.5) m/s, the robotic fish after water-leaping can perform efficient gliding flight without generating pitching moment.
          This work can also be used to explain how flying fish perform gliding flight under tail-beating motion, and to develop an actual model of the dual-modal robot that mimics flying fish in the future. 
          (<a href="https://doi.org/10.1016/j.oceaneng.2023.115745" target="_blank" 
-         style="text-decoration: underline;color: #dc0f31">View at publisher</a>) </p>
-
-
-         <img class="research-hero-image" src="assets/images/Fig_Gliding_fish_results.jpg" 
-         alt="Profile Photo" style="border-radius: 0%;  margin-top: 30px; max-width: calc(var(--layout-max-width) * 0.7);">
-                 
-
-                <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
-                        <video id="video1" controls autoplay muted loop width="380" height="310" style="clip-path: inset(0 0 10px 0);">
-                            <source src="assets/videos/Video-Body angle = 30deg.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                        <video id="video2" controls autoplay muted loop width="380" height="310" style="clip-path: inset(0 0 10px 0);">
-                            <source src="assets/videos/Video-Body angle = 60deg.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                </div> 
-    </section>
-
-
-
-
-
-    
-                            <script>
-                                 // Add an event listener to the button for user interaction
-                                document.addEventListener('click', () => {
-                                    // Play the videos when the button is clicked
-                                setTimeout(() => {
-                                    document.getElementById('video1').play();
-                                    document.getElementById('video2').play();
-                                    document.getElementById('video3').play();
-                                    document.getElementById('video4').play();
-                                    document.getElementById('video5').play();
-                                },1000);
-                            }, { once: true }); // Ensure the event listener runs only once
-                            </script>
-        </section>
-
-</section> 
-       <hr style="width: calc(var(--layout-width) * 1.0); max-width: var(--layout-max-width);
-     border: 0; border-top: 5px solid #faa8b6; margin: 30px auto;">
- <section>
-
-<nav style="margin-top: -20px;">   
-
-<p class="project-background" style="background-color: rgba(255, 255, 255, 0);">
-<a class="btn inline-btn" href="index_research_aerial_robotics.html" style="text-decoration: none;">  Aerial Robotics  </a>
-</p>
-<p class="project-background" style="background-color: rgba(255, 255, 255, 0)">
-<a class="btn inline-btn" href="index_research_aquatic_robotics.html" style="text-decoration: none;">  Aquatic Robotics  </a>
-</p>
-<p class="project-background" style="background-color: rgba(255, 255, 255, 0)">
-<a class="inline-btn" href="index_research_multilocomotion.html" style="background-color: #ffdae0; color: #3b3b3b; text-decoration: none;">  Multi-modal Robots  </a>
-</p>
-    </a></p></nav>
-
-
+         style="text-decoration: underline;color: #dc0f31">View at publisher</a>) <a class="pv-acc-pdf" href="assets/docs/Paper/1st_OE_2023_Gliding.pdf">PDF &rarr;</a></div>
+      <img class="pv-acc-fig" src="assets/images/Fig_Gliding_fish_results.jpg" alt="">
+      <div class="pv-acc-pair">
+      <video class="pv-acc-fig" src="assets/videos/Video-Body angle = 30deg.mp4" controls autoplay muted loop playsinline preload="metadata"></video>
+      <video class="pv-acc-fig" src="assets/videos/Video-Body angle = 60deg.mp4" controls autoplay muted loop playsinline preload="metadata"></video>
+      </div>
+    </div>
+  </details>
+</div>
 </main>
 
 <div class="custom-background-end">

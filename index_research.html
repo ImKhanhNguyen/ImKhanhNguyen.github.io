@@ -4,9 +4,10 @@
 <head>
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <script src="assets/js/theme.js"></script>
-    <script src="assets/js/i18n.js"></script>
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261216k">
+    <link rel="stylesheet" href="assets/css/home.css?v=20261216k">
+    <script src="assets/js/theme.js?v=20261216k"></script>
+    <script src="assets/js/i18n.js?v=20261216k"></script>
 </head>
 
 <body>
@@ -30,70 +31,48 @@
 <button class="btn"><a style="color: rgb(250, 246, 246);" href="index_news.html">NEWS</a></button>
 </nav>
 </div>
+<div class="pv-jump"><a href="#aerial">Aerial Robotics</a><a href="#aquatic">Aquatic Robotics</a><a href="#multimodal">Multi-modal Robots</a></div>
 </header>
 
 <main>
-
-    <p class="project-background"  style="background-color: rgba(255, 255, 255, 0); margin-top: -20px;margin-bottom: 20px;">
-    <a style="font-weight: bold;"
-    >Our research fields:</a></p>
-
-
-    <div class="research-field-cards">
-      <article class="research-field-card">
-        <a class="research-field-text" href="index_research_aerial_robotics.html">
-          <p>
-          <strong>Aerial Robotics</strong>: Inspired by the flight capabilities of birds and insects, we investigate aerodynamics and flight dynamics to develop advanced aerial robots with agile and efficient flight capabilities. (See publications)
-          </p>
-        </a>
-        <figure class="research-field-figure">
-          <video controls autoplay muted loop playsinline>
-            <source src="assets/videos/longitudinal_disturbed_motion.mp4" type="video/mp4">
-            Your browser does not support the video element.
-          </video>
-        </figure>
-      </article>
-
-      <article class="research-field-card aquatic-research-card">
-        <a class="research-field-text" href="index_research_aquatic_robotics.html">
-          <p>
-            <strong>Aquatic Robotics</strong>: Inspired by the fast-swimming capabilities of aquatic animals such as tuna, we developed robotic fish models capable of high-speed swimming and leaping out of the water while maintaining low-cost performance. (See publications)
-          </p>
-        </a>
-        <figure class="research-field-figure">
-          <img src="assets/images/Fig_KUFish_II_a.jpg" alt="Fish-inspired robot swimming underwater">
-        </figure>
-      </article>
-
-      <article class="research-field-card">
-        <a class="research-field-text" href="index_research_multilocomotion.html">
-          <p>
-            <strong>Multi-modal Robots</strong>: Inspired by the dual aerial and aquatic locomotion of flyingfish, we propose a bioinspired robotic design that integrates periodic caudal-fin propulsion underwater with deployable wings for zero-pitching aerial gliding. (See publications)
-          </p>
-        </a>
-        <figure class="research-field-figure">
-          <img src="assets/images/F2_Gliding_fish.jpg" alt="Flying fish-inspired robot transitioning between swimming and gliding">
-        </figure>
-      </article>
+<link rel="stylesheet" href="assets/css/home.css?v=20261216k">
+<div class="pv">
+  <section class="pv-field" id="aerial">
+  <a class="pv-feature" href="index_research_aerial_robotics.html">
+    <video src="assets/videos/longitudinal_disturbed_motion.mp4" autoplay muted loop playsinline preload="metadata"></video>
+    <div class="pv-feature-text"><h3>Aerial Robotics</h3><p>Aerodynamics and flight dynamics of insect-inspired flapping-wing robots, including hovering on Mars. We compared the stability of two flapping-wing robots and studied how wing corrugation and clap-and-fling affect aerodynamic efficiency.</p><span class="pv-chips"><span class="pv-chip">Flapping wings</span><span class="pv-chip">Flight on Mars</span><span class="pv-chip">Flight dynamics</span><span class="pv-chip">CFD</span></span><span class="pv-feature-btn">See more</span></div>
+  </a>
+    <h4 class="pv-sub">Related papers</h4>
+    <div class="pv-minis">
+      <a class="pv-mini" href="assets/docs/Paper/1st_AST_2024_Stability.pdf"><img src="assets/images/Fig_2024_Mars.png" alt=""><div><h4>Hovering flight stability of an insect-like flapping-wing robot on Mars accepted in Aerospace Science and Technology</h4><div class="pv-meta"><span class="pv-date">Sep 2024</span><span class="pv-rk">Q1 · Rank 6/55 · Aerospace Engineering</span></div></div></a>
+      <a class="pv-mini" href="assets/docs/Paper/2nd_AT_2026.pdf"><img src="assets/images/Fig_low_density.jpg" alt=""><div><h4>Flapping wings at takeoff under low air density accepted in Acta Astronautica</h4><div class="pv-meta"><span class="pv-date">Aug 2026</span><span class="pv-rk">Q1 · Rank 10/59 · Aerospace Engineering</span></div></div></a>
+      <a class="pv-mini" href="assets/docs/Paper/2nd_JAAA_2024_Forward.pdf"><img src="assets/images/Fig_UAV_2024.png" alt=""><div><h4>UAV aerodynamics in forward flight published in J. Aeronaut. Astronaut. Aviat.</h4><div class="pv-meta"><span class="pv-date">2024</span><span class="pv-rk">Q3 · Rank 40/55 · Aerospace Engineering</span></div></div></a>
+      <a class="pv-mini" href="assets/docs/Paper/1st_AST_2021_Stability.pdf"><img src="assets/images/Fig_2021_stability.jpg" alt=""><div><h4>Flight stability of two insect-inspired flapping-wing robots accepted in Aerospace Science and Technology</h4><div class="pv-meta"><span class="pv-date">Sep 2021</span><span class="pv-rk">Q1 · Rank 2/34 · Aerospace Engineering</span></div></div></a>
+      <a class="pv-mini" href="assets/docs/Paper/1st_AST_2021_Aerodynamics.pdf"><img src="assets/images/Fig_2021_aerodynamics.jpg" alt=""><div><h4>Aerodynamic efficiency of a flapping-wing robot accepted in Aerospace Science and Technology</h4><div class="pv-meta"><span class="pv-date">Aug 2021</span><span class="pv-rk">Q1 · Rank 2/34 · Aerospace Engineering</span></div></div></a>
     </div>
-                            <script>
-                                 // Add an event listener to the button for user interaction
-                                document.addEventListener('click', () => {
-                                    // Play the videos when the button is clicked
-                                setTimeout(() => {
-                                    document.getElementById('video1').play();
-                                    document.getElementById('video2').play();
-                                    document.getElementById('video3').play();
-                                    document.getElementById('video4').play();
-                                    document.getElementById('video5').play();
-                                },1000);
-                            }, { once: true }); // Ensure the event listener runs only once
-                            </script>
-        </section>
-
-
-
-
+  </section>
+  <section class="pv-field" id="aquatic">
+  <a class="pv-feature pv-flip" href="index_research_aquatic_robotics.html">
+    <span class="pv-speedcrop"><video src="assets/videos/underwater_robotic_fish.mp4" autoplay muted loop playsinline preload="metadata"></video></span>
+    <div class="pv-feature-text"><h3>Aquatic Robotics</h3><p>Scaling-based design of fast-swimming robotic fish that can leap out of the water. Our KUFish-II swims at 1.79 m/s (5.6 body lengths per second) with a low cost of transport, and its predecessor KUFish leaps out of the water at 1.35 m/s. We also estimated the body drag of undulatory robotic fish from measured kinematics, and are now building a larger robot that targets 2.5 m/s, studying how a four-bar linkage changes the tailbeat frequency, and examining vortex generation and force production by the caudal fin. With students, we also explore flapping-foil hydrodynamics and the modeling and control of underwater robotic fish.</p><span class="pv-chips"><span class="pv-chip">High-speed swimming</span><span class="pv-chip">Water leaping</span><span class="pv-chip">Scaling-based design</span><span class="pv-chip">Caudal fin</span></span><span class="pv-feature-actions"><span class="pv-feature-btn">See more</span><span class="pv-feature-note">Video at 0.1× speed</span></span></div>
+  </a>
+    <h4 class="pv-sub">Related papers</h4>
+    <div class="pv-minis">
+      <a class="pv-mini" href="assets/docs/Paper/1st_OE_2026_KUFish_II.pdf"><img src="assets/images/Fig_KUFish_II_a.jpg" alt=""><div><h4>Scaling-based design of fish-inspired robots accepted in Ocean Engineering</h4><div class="pv-meta"><span class="pv-date">Sep 2026</span><span class="pv-rk">Q1 · Rank 1/26 · Marine Engineering</span></div></div></a>
+      <a class="pv-mini" href="assets/docs/Paper/2nd_OE_2023_KUFish.pdf"><img src="assets/images/Fig_2023_leaping_fish.jpg" alt=""><div><h4>A fast robotic fish that leaps out of the water, published in Ocean Engineering</h4><div class="pv-meta"><span class="pv-date">Jan 2023</span><span class="pv-rk">Q1 · Rank 2/25 · Marine Engineering</span></div></div></a>
+    </div>
+  </section>
+  <section class="pv-field" id="multimodal">
+  <a class="pv-feature" href="index_research_multilocomotion.html">
+    <img src="assets/images/F2_Gliding_fish.jpg" alt="">
+    <div class="pv-feature-text"><h3>Multi-modal Robots</h3><p>Flying-fish-inspired robots that swim underwater and glide through the air. We analysed the feasibility of gliding after water exit, using headwind and tail-beating forces.</p><span class="pv-chips"><span class="pv-chip">Flying fish</span><span class="pv-chip">Gliding</span><span class="pv-chip">Tail-beating</span><span class="pv-chip">Water exit</span></span><span class="pv-feature-btn">See more</span></div>
+  </a>
+    <h4 class="pv-sub">Related papers</h4>
+    <div class="pv-minis">
+      <a class="pv-mini" href="assets/docs/Paper/1st_OE_2023_Gliding.pdf"><img src="assets/images/Fig_2023_Gliding_pressure.png" alt=""><div><h4>Tail-beating supported gliding flight of flying fish accepted in Ocean Engineering</h4><div class="pv-meta"><span class="pv-date">Nov 2023</span><span class="pv-rk">Q1 · Rank 2/25 · Marine Engineering</span></div></div></a>
+    </div>
+  </section>
+</div>
 </main>
 <div class="custom-background-end">
 <nav>
