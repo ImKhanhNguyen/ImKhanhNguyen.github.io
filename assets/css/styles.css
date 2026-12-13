@@ -1344,3 +1344,9 @@ html[data-theme="dark"] .custom-background-end > nav .btn.is-current a { color: 
         --layout-max-width: calc(var(--content-max-width) * 0.9 * 1.2);
     }
 }
+
+/* Sticky header: banner always visible; the menu row is clipped away when scrolling down (see theme.js) */
+header.site-header { position: sticky; top: 0; z-index: 1000; background-color: #ffffff; clip-path: inset(0 0 0 0); transition: clip-path 0.25s ease; }
+header.site-header.nav-hidden { clip-path: inset(0 0 var(--nav-h, 40px) 0); }
+html[data-theme="dark"] header.site-header { background-color: #1b2430; }
+header.site-header:focus-within { clip-path: inset(0 0 0 0); }
