@@ -6,8 +6,8 @@
     const KEY = 'narom-lang';
 
     const labels = {
-        '1st author': ['Tác giả 1', '제1저자'],
-        '2nd author': ['Tác giả 2', '제2저자'],
+        'First author': ['Tác giả 1', '제1저자'],
+        'Second author': ['Tác giả 2', '제2저자'],
         'JCR rank': ['Hạng JCR', 'JCR 순위'],
         'Publication statistics': ['Thống kê công bố', '논문 통계'],
         'Papers by publisher': ['Số bài theo nhà xuất bản', '출판사별 논문 수'],
@@ -230,8 +230,8 @@
             'Khánh Nguyễn là nghiên cứu viên sau tiến sĩ BK21 tại Đại học Konkuk, nghiên cứu robot phỏng sinh học bay, bơi và đa phương thức. Anh nhận bằng Tiến sĩ tại Đại học Konkuk năm 2026 và bằng Kỹ sư ngành Kỹ thuật Cơ khí (Hàng không Vũ trụ) tại Trường Đại học Bách khoa TP. Hồ Chí Minh năm 2018. Các giải thưởng của anh gồm Giải Luận án Xuất sắc của Hội Kỹ sư Cơ khí Hàn Quốc (2026).',
             'Khanh Nguyen은 건국대학교 BK21 박사후연구원으로, 생체모방 비행·수중·다중 이동 로봇을 연구하고 있습니다. 2026년 건국대학교에서 박사 학위를, 2018년 호치민시 공과대학교에서 기계공학(항공우주) 공학사 학위를 취득했습니다. 주요 수상 경력으로는 대한기계학회 우수 박사학위논문상(2026)이 있습니다.'],
         ['Bioinspired System Laboratory',
-            'Phòng thí nghiệm Hệ thống Lấy cảm hứng Sinh học<br>Kỹ thuật Hàng không và Di chuyển<br>Trung tâm Drone Tương lai, Đại học Konkuk<br>{0}<br>{1}',
-            '생체모방 시스템 연구실<br>항공·모빌리티공학<br>미래드론센터, 건국대학교<br>{0}<br>{1}'],
+            'Phòng thí nghiệm Hệ thống Lấy cảm hứng Sinh học<br>Kỹ thuật Hàng không và Di chuyển<br>Trung tâm Drone Tương lai, Đại học Konkuk<br>120 Neungdong-ro, Gwangjin-gu<br>Seoul 05029, Hàn Quốc<br>{0}<br>{1}',
+            '생체모방 시스템 연구실<br>항공·모빌리티공학<br>미래드론센터, 건국대학교<br>서울특별시 광진구 능동로 120<br>05029, 대한민국<br>{0}<br>{1}'],
         ['Aerodynamics and flight dynamics of insect-inspired',
             'Khí động lực học và động lực học bay của robot cánh vỗ lấy cảm hứng từ côn trùng, bao gồm bay lơ lửng trên sao Hỏa. Chúng tôi so sánh độ ổn định của hai robot cánh vỗ và nghiên cứu ảnh hưởng của các gợn sóng trên cánh và cơ chế clap-and-fling lên hiệu suất khí động học.',
             '곤충 모사 날갯짓 로봇의 공기역학과 비행 동역학을 연구하며, 화성에서의 정지비행도 포함합니다. 두 날갯짓 로봇의 안정성을 비교하고, 날개 주름과 클랩 앤 플링이 공기역학적 효율에 미치는 영향을 연구했습니다.'],
@@ -271,8 +271,8 @@
             '{0|Hướng nghiên cứu}',
             '{0|연구 분야}'],
         ['My expertise spans numerical',
-            'Chuyên môn của tôi gồm <strong>mô phỏng số</strong>, <strong>thực nghiệm</strong>, <strong>động lực học bay</strong> và <strong>khí động lực học</strong> của phương tiện bay cánh cố định, cánh vỗ và cánh quay, cũng như <strong>thiết kế</strong> và <strong>chế tạo</strong> robot cá dưới nước. Hiện tôi tập trung vào hướng giao thoa giữa <strong>AI</strong>, <strong>học máy</strong> và <strong>tối ưu hóa</strong> cho <strong>thiết kế</strong>, <strong>phân tích ổn định</strong> và <strong>điều khiển</strong> robot phỏng sinh học. Về lâu dài, nghiên cứu của tôi hướng đến khả năng di chuyển hiệu quả của các hệ robot phỏng sinh học, đặc biệt là robot đa phương thức di chuyển.',
-            '전문 분야는 <strong>수치 시뮬레이션</strong>, <strong>실험</strong>, 고정익·플래핑익·회전익 비행체의 <strong>비행 동역학</strong> 및 <strong>공기역학</strong>, 그리고 수중 로봇 물고기의 <strong>설계</strong> 및 <strong>제작</strong>입니다. 현재는 <strong>AI</strong>, <strong>머신러닝</strong> 및 <strong>최적화</strong>의 융합을 통한 생체모방 로봇의 <strong>설계</strong>, <strong>안정성 해석</strong> 및 <strong>제어</strong>에 집중하고 있습니다. 장기적으로는 생체모방 로봇 시스템, 특히 다중 이동 방식 로봇의 효율적인 이동을 목표로 합니다.'],
+            'Chuyên môn của tôi gồm <strong>mô phỏng số</strong>, <strong>thực nghiệm</strong>, <strong>động lực học bay</strong> và <strong>khí động lực học</strong> của phương tiện bay cánh cố định, cánh vỗ và cánh quay, cũng như <strong>thiết kế</strong> và <strong>chế tạo</strong> robot cá dưới nước. Hiện tôi tập trung vào hướng giao thoa giữa <strong>AI</strong>, <strong>học máy</strong> và <strong>tối ưu hóa</strong> cho <strong>thiết kế</strong>, <strong>phân tích ổn định</strong> và <strong>điều khiển</strong> robot phỏng sinh học. Về lâu dài, nghiên cứu của tôi hướng đến khả năng di chuyển hiệu quả của các hệ robot phỏng sinh học, đặc biệt là robot đa phương thức di chuyển. Gần đây tôi nghiên cứu <strong>bay treo trên Sao Hỏa</strong>, <strong>robot cá tốc độ cao</strong> và <strong>cánh dao động (foil)</strong>.',
+            '전문 분야는 <strong>수치 시뮬레이션</strong>, <strong>실험</strong>, 고정익·플래핑익·회전익 비행체의 <strong>비행 동역학</strong> 및 <strong>공기역학</strong>, 그리고 수중 로봇 물고기의 <strong>설계</strong> 및 <strong>제작</strong>입니다. 현재는 <strong>AI</strong>, <strong>머신러닝</strong> 및 <strong>최적화</strong>의 융합을 통한 생체모방 로봇의 <strong>설계</strong>, <strong>안정성 해석</strong> 및 <strong>제어</strong>에 집중하고 있습니다. 장기적으로는 생체모방 로봇 시스템, 특히 다중 이동 방식 로봇의 효율적인 이동을 목표로 합니다. 최근에는 <strong>화성 정지비행</strong>, <strong>고속 로봇 물고기</strong>, <strong>진동 포일</strong>을 연구하고 있습니다.'],
         ['Curriculum Vitae |',
             '{0|Lý lịch khoa học} | {1} | {2} | {3}.',
             '{0|이력서} | {1} | {2} | {3}.'],

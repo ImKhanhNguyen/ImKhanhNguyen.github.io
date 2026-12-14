@@ -133,11 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const lines = mail.getClientRects();
         const bottom = lines[lines.length - 1].bottom - size(mail) * 0.18;       // just under the last e-mail line
         photo.style.marginTop = (top - photo.parentElement.getBoundingClientRect().top) + 'px';
-        photo.style.height = (bottom - top) + 'px';
-        const style = getComputedStyle(lead);
-        const count = Math.round(lead.getBoundingClientRect().height / parseFloat(style.lineHeight || 22));
-        const room = bottom - lead.getBoundingClientRect().top + 3;
-        if (count > 0) lead.style.lineHeight = Math.min(30, Math.max(20, room / count)) + 'px';
+        // the photo keeps its own size (set in home.css); only its top is aligned with the name
     };
     window.addEventListener('load', () => {
         const info = document.querySelector('.pv-info');
@@ -148,3 +144,31 @@ document.addEventListener('DOMContentLoaded', () => {
         if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(fit)).observe(info); // language change
     });
 })();
+// Home full biography: share the width of the first two columns so that both end at the same height.
+document.addEventListener('DOMContentLoaded', () => {
+    const bio = document.getElementById('pvbio');
+    if (!bio) return;
+    let lastWidth = -1;
+    const balance = () => {
+        const paragraphs = bio.querySelectorAll(':scope > p');
+        bio.style.gridTemplateColumns = '';
+        if (window.innerWidth <= 900 || paragraphs.length < 3 || !bio.offsetWidth) return;
+        let first = 1, second = 1, best = null;
+        for (let i = 0; i < 14; i++) {
+            const columns = `minmax(0, ${first}fr) minmax(0, ${second}fr) minmax(0, 1fr)`;
+            bio.style.gridTemplateColumns = columns;
+            const a = paragraphs[0].offsetHeight, b = paragraphs[1].offsetHeight;
+            if (!best || Math.abs(a - b) < best.gap) best = { gap: Math.abs(a - b), columns };
+            if (a === b) break;
+            const step = Math.pow(b / a, 0.35);
+            first /= step;
+            second *= step;
+        }
+        bio.style.gridTemplateColumns = best.columns;
+    };
+    const later = () => setTimeout(balance, 60);
+    window.addEventListener('load', later);
+    if (document.fonts) document.fonts.ready.then(later);
+    if (window.ResizeObserver) new ResizeObserver(() => { if (bio.offsetWidth !== lastWidth) { lastWidth = bio.offsetWidth; later(); } }).observe(bio);
+    new MutationObserver(later).observe(bio, { childList: true, subtree: true }); // language change
+});

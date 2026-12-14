@@ -863,3 +863,68 @@ html[data-theme="dark"] .pv-proj-top .pv-grant-logo { justify-content: center; j
 .pv-st-two .pv-st-stack .pv-st:first-child .pv-st-row { grid-template-columns: 22px calc(100% - 88px) 12px !important; }  /* bar next to its label, same length as the author bars */
 section#projects .pv-head h2 { color: #2c2b2b !important; font-size: 1.3em !important; font-weight: 700 !important; }
 html[data-theme="dark"] section#projects .pv-head h2 { color: #f1f1f1 !important; }
+/* Citations chart with a value axis on the right */
+.pv-gs-bars { gap: 6px !important; }
+.pv-gs-plot { position: relative; flex: 1; display: flex; align-items: flex-end; gap: 8px; min-width: 0; }
+.pv-gs-plot .pv-gs-col { position: relative; z-index: 1; }
+.pv-gs-plot .pv-gs-col small { height: 13px; margin: 0 !important; line-height: 13px; }
+.pv-gs-grid { position: absolute; left: 0; right: 0; border-top: 1px solid #ececec; }
+.pv-gs-axis { position: relative; align-self: stretch; width: 22px; flex: 0 0 22px; }
+.pv-gs-axis span { position: absolute; left: 0; transform: translateY(50%); font-size: 9px; line-height: 1; color: #888; }
+html[data-theme="dark"] .pv-gs-grid { border-top-color: #34404f; }
+html[data-theme="dark"] .pv-gs-axis span { color: #b7c0cb; }
+.pv-st-scholar .pv-gs-plot .pv-gs-col em { visibility: hidden !important; }  /* the axis gives the scale; a bar's count shows on hover */
+.pv-st-scholar .pv-gs-plot .pv-gs-col:hover em { visibility: visible !important; }
+/* Narrower left column, wider space before the journal table; only the quartile bars remain under the chart */
+@media (min-width: 901px) { .pv-st-two { grid-template-columns: 240px minmax(0, 1fr) !important; column-gap: 72px !important; } }
+.pv-st-two .pv-st-stack { grid-template-columns: minmax(0, 1fr) !important; }
+.pv-st-two .pv-st-stack .pv-st:first-child .pv-st-row { grid-template-columns: 22px minmax(0, 1fr) 12px !important; }
+/* Author labels are written in full; both charts keep the same bar length */
+.pv-st-two .pv-st-stack { gap: 10px !important; }
+.pv-st-two .pv-st-stack .pv-st:last-child .pv-st-row { grid-template-columns: 86px minmax(0, 1fr) 12px !important; }
+.pv-st-two .pv-st-stack .pv-st:first-child .pv-st-row { grid-template-columns: 22px calc(100% - 110px) 12px !important; }
+/* Quartile and author position on one row; both bar tracks are 66px */
+@media (min-width: 901px) { .pv-st-two { grid-template-columns: 300px minmax(0, 1fr) !important; column-gap: 48px !important; } }
+.pv-st-two .pv-st-stack { grid-template-columns: 112px 176px !important; column-gap: 12px !important; }
+.pv-st-two .pv-st-stack .pv-st:first-child .pv-st-row { grid-template-columns: 22px 66px 12px !important; }
+.pv-st-two .pv-st-stack .pv-st:last-child .pv-st-row { grid-template-columns: 86px 66px 12px !important; }
+@media (min-width: 901px) { .pv-st-two { grid-template-columns: 312px minmax(0, 1fr) !important; column-gap: 42px !important; } }
+.pv-st-two .pv-st-stack { grid-template-columns: 124px 176px !important; }
+.pv-st-two .pv-st-stack .pv-st-title { white-space: nowrap; }
+/* Journal table: the same space between every column, rows of equal height */
+@media (min-width: 901px) {
+  .pv-st-two > .pv-st-table { display: grid; grid-template-columns: repeat(6, max-content); grid-template-rows: max-content; grid-auto-rows: 1fr; justify-content: space-between; }
+  .pv-st-two > .pv-st-table > thead, .pv-st-two > .pv-st-table > tbody { display: contents; }
+  .pv-st-two > .pv-st-table tr { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; border-bottom: 1px solid #e6e6e6; }
+  .pv-st-two > .pv-st-table thead tr { border-bottom-color: #c9c9c9; }
+  .pv-st-two > .pv-st-table th, .pv-st-two > .pv-st-table td { border: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+  html[data-theme="dark"] .pv-st-two > .pv-st-table tr { border-bottom-color: #3a4656; }
+}
+/* Home carries the postal address in the profile at the top, so the footer copy is hidden there */
+body:has(.pv-hero) .bottom-info { display: none; }
+/* Journal table and research interests keep their natural spacing: nothing is stretched to fill the height */
+@media (min-width: 901px) {
+  .pv-st-two { align-items: start !important; }
+  .pv-st-two > .pv-st-table { height: auto !important; align-self: start !important; grid-auto-rows: max-content; }
+  .pv-st-two > .pv-st-table td { padding-top: 7px !important; padding-bottom: 7px !important; }
+}
+/* Quartile in the journal table: plain text, no badge */
+.pv .pv-st-table .pv-st-q, .pv .pv-st-table .pv-st-q.q3, html[data-theme="dark"] .pv .pv-st-table .pv-st-q, html[data-theme="dark"] .pv .pv-st-table .pv-st-q.q3 { display: inline; min-width: 0; padding: 0; border-radius: 0; background: transparent !important; color: inherit !important; font-weight: 400; text-align: left; }
+/* Research interests and both biographies share one body text size */
+.pv .pv-hero > .pv-interests .pv-lead, .pv .pv-hero > .pv-interests .pv-lead *, #pvshort > p, #pvbio > p { font-size: 0.9rem !important; line-height: 1.55 !important; }
+.pv .pv-hero .pv-info .pv-aff, .pv .pv-hero .pv-info .pv-aff a { font-size: 0.9rem !important; line-height: 1.55 !important; }
+/* Smaller name and role in the Home profile */
+.pv .pv-hero .pv-info h1 { font-size: 1.6rem !important; line-height: 1.2 !important; }
+.pv .pv-hero .pv-info .pv-role { font-size: 0.95rem !important; line-height: 1.45 !important; }
+/* More space between the Google Scholar column and the journal table */
+@media (min-width: 901px) { .pv-st-two { grid-template-columns: 318px minmax(0, 1fr) !important; column-gap: 80px !important; } }
+/* Smaller profile photo on desktop and tablet */
+@media (min-width: 701px) {
+  .pv .pv-hero { grid-template-columns: 112px minmax(0, 320px) minmax(0, 1fr) !important; }
+  .pv .pv-hero .pv-photo { width: 112px !important; }
+  .pv .pv-hero .pv-photo img { width: 112px !important; height: auto !important; }
+}
+@media (min-width: 701px) and (max-width: 900px) { .pv .pv-hero { grid-template-columns: 112px minmax(0, 1fr) !important; } }
+/* Second menu row: the chosen (and hovered) button lights up as a solid block */
+html .pv-jump a.on, html .pv-jump a:hover { background: #dc0f31 !important; color: #ffffff !important; }
+html[data-theme="dark"] .pv-jump a.on, html[data-theme="dark"] .pv-jump a:hover { background: #5fd0c5 !important; color: #0d2b28 !important; }

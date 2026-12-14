@@ -12,7 +12,7 @@
           jcr: [[2026, '10/59', 'Q1']] },
         { name: 'J. Aeronaut. Astronaut. Aviat.', preview: 'assets/images/cover_JAAA.jpg', url: 'https://www.ipress.tw/J0039', publisher: 'AASRC', category: 'Aerospace Engineering', papers: 1,
           jcr: [[2024, '40/55', 'Q3']] },
-        // Not in JCR: the quartile is from SJR.
+        // Not in JCR: the quartile is from SJR and is marked as such.
         { name: 'J. Adv. Res. Fluid Mech.', preview: 'assets/images/cover_JARFMTS.jpg', url: 'https://semarakilmu.com.my/journals/index.php/fluid_mechanics_thermal_sciences', publisher: 'Penerbit Akademia Baru', category: '', papers: 1,
           jcr: [], sjr: 'Q3' },
     ];
@@ -29,7 +29,7 @@
         return `<tr><td><span class="pv-journal" tabindex="0">${link}${card}</span></td>`
             + `<td>${j.publisher}</td>`
             + `<td>${j.category ? `<span class="pv-st-cat">${j.category}</span>` : '&ndash;'}</td>`
-            + `<td><span class="pv-st-q ${q.toLowerCase()}">${q}</span></td>`
+            + `<td><span class="pv-st-q ${q.toLowerCase()}">${q}${j.jcr.length ? '' : ' (SJR)'}</span></td>`
             + `<td>${rank}</td><td>${j.papers}</td></tr>`;
     }).join('');
 })();
