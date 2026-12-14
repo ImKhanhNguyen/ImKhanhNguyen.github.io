@@ -825,3 +825,41 @@ html[data-theme="dark"] .pv-paper-links .pv-pub { border-left-color: #52606e; }
   .pv-st-table td { padding-top: 6px !important; padding-bottom: 6px !important; }
 }
 @media (max-width: 600px) { .pv-jump { box-sizing: border-box; } }
+
+/* Shaded featured blocks: a pale tint, much lighter than the header banner */
+.pv-feature, .pv-split a.pv-award-feat { background: #f8eef0; }
+.pv-feature .pv-feature-text h3 { color: #111111 !important; }
+.pv-feature .pv-feature-text p { color: #333333 !important; }
+.pv-feature:hover .pv-feature-text h3 { color: #dc0f31 !important; }
+.pv-feature .pv-feature-btn { border-color: #650000; color: #650000; }
+.pv-feature:hover .pv-feature-btn { background: #650000; color: #ffffff; }
+.pv-feature .pv-chip { border-color: rgba(101, 0, 0, 0.4); color: #650000 !important; }
+html[data-theme="dark"] .pv-feature, html[data-theme="dark"] .pv-split a.pv-award-feat { background: #243040; }
+html[data-theme="dark"] .pv-feature .pv-feature-text h3 { color: #f1f1f1 !important; }
+html[data-theme="dark"] .pv-feature .pv-feature-text p { color: #c9d1da !important; }
+html[data-theme="dark"] .pv-feature:hover .pv-feature-text h3 { color: #5fd0c5 !important; }
+html[data-theme="dark"] .pv-feature .pv-feature-btn { border-color: #5fd0c5; color: #5fd0c5; }
+html[data-theme="dark"] .pv-feature:hover .pv-feature-btn { background: #5fd0c5; color: #0d2b28; }
+html[data-theme="dark"] .pv-feature .pv-chip { border-color: rgba(95, 208, 197, 0.5); color: #5fd0c5 !important; }
+.pv-feature .pv-feature-note { color: #666666 !important; }
+html[data-theme="dark"] .pv-feature .pv-feature-note { color: #b7c0cb !important; }
+.pv-grant.pv-project { grid-template-columns: minmax(0, 1fr); margin: 0 0 18px; }
+.pv-grants .pv-grant.pv-project { grid-column: 1 / -1; margin: 0; }
+.pv-grants.pv-wide > .pv-grant { grid-column: 1 / -1; margin: 0; }
+.pv-grant .pv-grant-out { margin-top: 5px !important; font-weight: 700; color: #111111; }
+html[data-theme="dark"] .pv-grant .pv-grant-out { color: #f1f1f1; }
+.pv-proj-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; align-items: start; }
+.pv-proj-top .pv-grants { margin-bottom: 18px; }
+.pv-proj-top .pv-grant { grid-template-columns: minmax(0, 1fr); }
+.pv-proj-top .pv-grant-logo { justify-content: flex-start; background: transparent; height: 34px; }
+.pv-proj-top .pv-grant-logo img { max-height: 34px; }
+html[data-theme="dark"] .pv-proj-top .pv-grant-logo { justify-content: center; justify-self: start; padding: 0 8px; background: #ffffff; }
+@media (max-width: 800px) { .pv-proj-top { grid-template-columns: minmax(0, 1fr); } }
+/* The repeated menu buttons at the foot of every page are hidden */
+.custom-background-end > nav, html[data-theme="dark"] .custom-background-end > nav { display: none !important; }
+.custom-background-end { padding-top: 18px !important; }
+/* Quartile and author-position bars share one scale: same label width and same track length */
+.pv-st-two .pv-st-stack .pv-st:first-child .pv-st-row, .pv-st-two .pv-st-stack .pv-st:last-child .pv-st-row { grid-template-columns: 64px minmax(0, 1fr) 12px !important; }
+.pv-st-two .pv-st-stack .pv-st:first-child .pv-st-row { grid-template-columns: 22px calc(100% - 88px) 12px !important; }  /* bar next to its label, same length as the author bars */
+section#projects .pv-head h2 { color: #2c2b2b !important; font-size: 1.3em !important; font-weight: 700 !important; }
+html[data-theme="dark"] section#projects .pv-head h2 { color: #f1f1f1 !important; }
