@@ -34,6 +34,12 @@
         'Awards': ['Giải thưởng', '수상'],
         'Journals': ['Tạp chí', '학술지'],
         'Conferences': ['Hội nghị', '학술대회'],
+        'Ongoing project': ['Đề tài đang thực hiện', '진행 중인 과제'],
+        'Research projects': ['Đề tài nghiên cứu', '연구 과제'],
+        'Proposed: Sep 2027 – Aug 2032': ['Đề xuất: 9/2027 – 8/2032', '신청: 2027.9 – 2032.8'],
+        'Ongoing': ['Đang thực hiện', '진행 중'],
+        'Completed': ['Đã hoàn thành', '완료'],
+        'Proposed': ['Đang đề xuất', '신청 예정'],
         'Grants': ['Đề tài tài trợ', '연구 과제'],
         'Related papers': ['Bài báo liên quan', '관련 논문'],
         'Flapping wings': ['Cánh vỗ', '플래핑익'],
@@ -112,9 +118,15 @@
     };
 
     const paragraphs = [
-        ['Principal Investigator · Partly funded by BK2',
-            'Chủ nhiệm · Tài trợ một phần bởi BK21 và Cơ quan Quản lý Chương trình Mua sắm Quốc phòng',
-            '연구책임자 · BK21 및 방위사업청 일부 지원'],
+        ['Outcome: Promising preliminary results', 'Kết quả: Kết quả sơ bộ khả quan', '성과: 유망한 예비 결과 확보'],
+        ['Outcome: 1 SCIE paper', 'Kết quả: 1 bài báo SCIE', '성과: SCIE 논문 1편'],
+        ['Outcome: 2 SCIE papers', 'Kết quả: 2 bài báo SCIE', '성과: SCIE 논문 2편'],
+        ['Principal Investigator · Sejong Science Fellowship',
+            'Chủ nhiệm · Học bổng Khoa học Sejong, Quỹ Nghiên cứu Quốc gia Hàn Quốc · Đang đề xuất, chưa được cấp',
+            '연구책임자 · 세종과학펠로우십, 한국연구재단 · 신청 과제(선정 전)'],
+        ['Project lead · With students at Ho Chi M',
+            'Chủ nhiệm · Cùng sinh viên Đại học Bách khoa TP.HCM · Dự kiến xin tài trợ năm 2027',
+            '연구책임자 · 호치민시 공과대학교 학생들과 공동 수행 · 2027년 연구비 신청 예정'],
         ['Key personnel · Defense Acquisition Program A',
             'Thành viên chủ chốt · Cơ quan Quản lý Chương trình Mua sắm Quốc phòng · Chủ nhiệm: Jihoon Kim',
             '핵심 연구원 · 방위사업청 · 연구책임자: Jihoon Kim'],
@@ -438,7 +450,7 @@
     document.addEventListener('DOMContentLoaded', () => {
         // Remember the English version of everything that can change.
         const items = [];
-        document.querySelectorAll('nav a, #pvq0, #pvl1, #pvl2, .pv-chart-title, .pv-metrics-src, .pv-all, .pv-sub, .pv-tag, .pv-stats span, .pv-src, .pv-card h3, .subtitle p, .bottom-info p, .funders-title, main h2, .pv-st-table th a, .pv-gs-box h2, .pv-st-title, .pv-fig figcaption > span:first-child, .pv-st-cat, .pv-st-table th, .pv-st-label, .pv-st-title, .pv-st-name, .pv-gs-box summary span, .pv-feature-note, .pv-jump a, .pv-chip, .pv-mini h4, .pv-rk, .pv-gs-nums span, .pv-gs-cap span, .pv-story h3, .pv-cat, .pv-bio-switch button, .pv-feature h3, .pv-feature-btn, .inline-btn a[href="index.html"], .sidebar-column p a[href="index_news.html"]').forEach((element) => {
+        document.querySelectorAll('nav a, #pvq0, #pvl1, #pvl2, .pv-chart-title, .pv-metrics-src, .pv-all, .pv-sub, .pv-tag, .pv-stats span, .pv-src, .pv-card h3, .subtitle p, .bottom-info p, .funders-title, main h2, .pv-st-table th a, .pv-gs-box h2, .pv-st-title, .pv-fig figcaption > span:first-child, .pv-st-cat, .pv-st-table th, .pv-st-label, .pv-st-title, .pv-st-name, .pv-gs-box summary span, .pv-feature-note, .pv-grant-when, .pv-jump a, .pv-chip, .pv-mini h4, .pv-rk, .pv-gs-nums span, .pv-gs-cap span, .pv-story h3, .pv-cat, .pv-bio-switch button, .pv-feature h3, .pv-feature-btn, .inline-btn a[href="index.html"], .sidebar-column p a[href="index_news.html"]').forEach((element) => {
             const entry = labels[clean(element)];
             if (entry) items.push({ element, english: element.innerHTML, translate: (i) => entry[i] });
         });
