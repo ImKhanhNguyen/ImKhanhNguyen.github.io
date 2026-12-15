@@ -5,7 +5,7 @@ window.PUBLICATIONS_DATA = [
   },
   {
     "text": "G Ha, <strong>K Nguyen</strong>, J Yu, T Kang, HC Park. Aerodynamic characteristics of flapping wings at takeoff under very low air density and low gravity. Acta Astronautica, 249 1223-1235, 2026. (JCR 2026, Q1, IF = 3.7, Rank: 10/59, Top 17% in Engineering, Aerospace)",
-    "pdf": "assets/docs/Paper/1st_AA_2026_Takeoff.pdf"
+    "pdf": "assets/docs/Paper/2nd_AT_2026.pdf"
   },
   {
     text: "THH Le, <strong>K Nguyen</strong>, Vuong THN. Numerical analysis for aerodynamic characteristics of the unmanned aerial vehicle (UAV) in forward flight. Journal of Aeronautics, Astronautics and Aviation, 1081 2024. (JCR 2024, Q3, IF = 1.1, Rank: 40/55 in Engineering, Aerospace, Main contributor)",
