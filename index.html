@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261218g">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261231f">
     <style>
         /* Desktop: map in the left column, bottom aligned with "See more" */
         .column-layout > .main-column { grid-column: 1; grid-row: 1; }
@@ -21,8 +21,8 @@
             .visitor-map { justify-self: center; margin-top: 30px; }
         }
     </style>
-    <script src="assets/js/theme.js?v=20261218g"></script>
-    <script src="assets/js/i18n.js?v=20261218g"></script>
+    <script src="assets/js/theme.js?v=20261231f"></script>
+    <script src="assets/js/i18n.js?v=20261231f"></script>
 </head>
 
 
@@ -47,6 +47,8 @@
 <button class="btn"><a style="color: rgb(250, 246, 246);" href="index_research.html">RESEARCH</a></button>
 <button class="btn"><a style="color: rgb(250, 246, 246);" href="index_publications.html">PUBLICATIONS</a></button>
 <button class="btn"><a style="color: rgb(250, 246, 246);" href="index_news.html">NEWS</a></button>
+<button class="btn"><a style="color: rgb(250, 246, 246);" href="index_cv.html">CV</a></button>
+<button class="btn"><a style="color: rgb(250, 246, 246);" href="index_contact.html">CONTACT</a></button>
 </nav>
 
 
@@ -55,10 +57,10 @@
 </div>
 
 
-<div class="pv-jump"><a href="#about">About</a><a href="#research">Research</a><a href="#papers">Papers</a><a href="#awards">Awards</a></div>
+<div class="pv-jump"><a href="#about">About</a><a href="#research">Research</a><a href="#papers">Papers</a><a href="#awards">Awards</a><a href="#more">This year’s news</a></div>
 </header>
 
-<link rel="stylesheet" href="assets/css/home.css?v=20261218g">
+<link rel="stylesheet" href="assets/css/home.css?v=20261231f">
 <main>
 <div class="pv">
   <section class="pv-hero">
@@ -66,28 +68,26 @@
     <div class="pv-info">
       <h1>Khanh Nguyen</h1>
       <p class="pv-role">Postdoctoral Researcher<br>Mechanical Engineering (Aerospace)</p>
-      <p class="pv-aff">Bioinspired System Laboratory<br>Aerospace and Mobility Engineering<br>Future Drone Center, Konkuk University<br>120 Neungdong-ro, Gwangjin-gu<br>Seoul 05029, Republic of Korea<br><a href="mailto:nkhanh1895@gmail.com">nkhanh1895 (at) gmail (dot) com</a><br><a href="mailto:nkhanh1802@konkuk.ac.kr">nkhanh1802 (at) konkuk (dot) ac (dot) kr</a></p>
+      <p class="pv-aff"><i class="pv-ic pv-ic-uni"></i>Bioinspired System Laboratory<br>Aerospace and Mobility Engineering<br>Future Drone Center, Konkuk University</p>
       
       
     </div>
     <div class="pv-interests" id="about"><h2>Research interests</h2>
-  <p class="pv-lead">My expertise spans <strong>numerical simulation</strong>, <strong>experimental testing</strong>, <strong>flight dynamics</strong>, and <strong>aerodynamics</strong> of aerial vehicles with fixed, flapping, and rotating wings, as well as the <strong>design</strong> and <strong>fabrication</strong> of underwater robotic fish. I currently focus on the intersection of <strong>AI</strong>, <strong>machine learning</strong>, and <strong>optimization</strong> for the <strong>design</strong>, <strong>stability analysis</strong>, and <strong>control</strong> of bioinspired robotic vehicles. In the long term, my research aims at efficient locomotion in bioinspired robotic systems, particularly in multimodal robotic vehicles. Recent work covers <strong>hovering on Mars</strong>, <strong>high-speed robotic fish</strong> and <strong>oscillating foils</strong>.</p>
+  <p class="pv-lead">My expertise spans <strong>numerical simulation</strong>, <strong>aerodynamics</strong>, and <strong>flight dynamics</strong> of aerial vehicles with fixed, flapping, and rotating wings, as well as the <strong>design</strong>, <strong>fabrication</strong>, <strong>experimental testing</strong>, and <strong>hydrodynamics</strong> of underwater robotic fish. I also work on <strong>wing shape</strong> and <strong>kinematics optimization</strong> for flapping wings and oscillating foils. I currently focus on combining <strong>AI</strong> and <strong>machine learning</strong> with these methods for the <strong>design</strong>, <strong>stability analysis</strong>, and <strong>control</strong> of bioinspired robotic vehicles. In the long term, my research aims at efficient locomotion in bioinspired robotic systems, particularly multimodal robots. Recent work covers <strong>hovering on Mars</strong>, <strong>high-speed robotic fish</strong>, and the <strong>hydrodynamics of oscillating foils</strong>.</p>
   </div>
-    <p class="pv-links"><a href="assets/docs/CV_Nguyen_Full.pdf">Curriculum Vitae</a><a href="https://scholar.google.com/citations?user=eLWqA6QAAAAJ&hl=en">Google Scholar</a><a href="https://kr.linkedin.com/in/khanh-nguyen-11b0a919b">LinkedIn</a><a href="https://www.researchgate.net/profile/Khanh-Nguyen-259">ResearchGate</a></p>
+    
     <div class="pv-chartbox pv-gs">
-      <div class="pv-gs-box"><h2>Publication statistics</h2>
+      <div class="pv-gs-box"><h2 id="statistics">Publication statistics</h2>
       <!-- Update by hand: Google Scholar numbers, and journal-paper counts from the publications list. -->
       <div class="pv-st-two">
       <div class="pv-st-left">
         <div class="pv-st-scholar">
-          <a class="pv-gs-head" href="https://scholar.google.com/citations?user=eLWqA6QAAAAJ&hl=en">Google Scholar &#8599;</a>
           <div class="pv-gs-nums">
-            <div><b>173</b><span>citations</span></div>
-            <div><b>5</b><span>h-index</span></div>
+            <div><b id="pv-gs-c">173</b><span>citations</span></div>
+            <div><b id="pv-gs-h">5</b><span>h-index</span></div>
             <div><b>9</b><span>journal papers</span></div>
           </div>
-          <div class="pv-gs-bars" id="pvc"></div>
-          <p class="pv-gs-cap"><span>Citations per year</span></p>
+          <div class="pv-gs-chart"><p class="pv-gs-cap"><span>Citations per year</span></p><div class="pv-gs-bars" id="pvc"></div></div>
         </div>
         <div class="pv-st-stack">
         <div class="pv-st"><h4 class="pv-st-title">Journal quartile</h4>
@@ -100,15 +100,26 @@
         </div>
         </div>
       </div>
-      <table class="pv-st-table"><thead><tr><th>Journal</th><th>Publisher</th><th>Category</th><th>Q</th><th><a href="https://jcr.clarivate.com" target="_blank" rel="noopener">JCR rank</a></th><th>Papers</th></tr></thead><tbody id="pv-journals"></tbody></table><script src="assets/js/journals.js?v=20261218g"></script>
+      <table class="pv-st-table"><thead><tr><th>Journal</th><th>Publisher</th><th>Category</th><th>Q</th><th><a href="https://jcr.clarivate.com" target="_blank" rel="noopener">JCR rank</a></th><th>Papers</th></tr></thead><tbody id="pv-journals"></tbody></table>
+<script>
+/* bars: the largest value in each group is a full bar */
+(function () {
+  document.querySelectorAll('.pv-st').forEach(function (group) {
+    var rows = Array.prototype.slice.call(group.querySelectorAll('.pv-st-row'));
+    var vals = rows.map(function (r) { return parseFloat((r.querySelector('b') || {}).textContent) || 0; });
+    var max = Math.max.apply(null, vals.concat(1));
+    rows.forEach(function (r, i) { var bar = r.querySelector('.pv-st-track i'); if (bar) bar.style.width = (vals[i] / max * 100) + '%'; });
+  });
+})();
+</script><script src="assets/js/journals.js?v=20261231f"></script>
       </div>
       </div>
     </div>
     <script>
     (function () {
-      // Citations per year from Google Scholar; update by hand.
-      var years = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
-      var cites = [0, 2, 16, 24, 26, 44, 60];
+      // Citations per year from Google Scholar. The numbers below are the fallback; assets/data/scholar.json
+      // is refreshed every week by the GitHub Action (.github/workflows/update-scholar.yml) and replaces them.
+      function render(years, cites) {
       var from = 2021, H = 44, BASE = 13;   // first year shown, plot height and year-label height in px
       var shown = years.map(function (y, i) { return [y, cites[i]]; }).filter(function (d) { return d[0] >= from; });
       // Axis on the right: two equal steps, the top follows the largest year automatically.
@@ -127,6 +138,17 @@
         return '<div class="pv-gs-col" title="' + d[0] + ': ' + d[1] + '"><em>' + d[1] + '</em><i style="height:' + Math.max(d[1] / top * H, 2) + 'px"></i><small>' + d[0] + '</small></div>';
       }).join('');
       document.getElementById('pvc').innerHTML = '<div class="pv-gs-plot">' + lines + cols + '</div><div class="pv-gs-axis">' + ticks + '</div>';
+      }
+      render([2020, 2021, 2022, 2023, 2024, 2025, 2026], [0, 2, 16, 24, 26, 44, 60]);
+      fetch('assets/data/scholar.json?t=' + new Date().toISOString().slice(0, 10))
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (d) {
+          if (!d || !d.years || !d.cites || d.years.length !== d.cites.length) return;
+          render(d.years, d.cites);
+          if (d.citations) document.getElementById('pv-gs-c').textContent = d.citations;
+          if (d.hIndex) document.getElementById('pv-gs-h').textContent = d.hIndex;
+        })
+        .catch(function () { /* keep the numbers written in the page */ });
     })();
     </script>
   </section>
@@ -135,7 +157,7 @@
 
   <div class="pv-two-col">
   
-  <div><h2>Biography</h2>
+  <div><h2 id="biography">Biography</h2>
   <div class="pv-bio-switch"><button type="button" class="on">Short bio</button><button type="button">Full bio</button></div>
   <div class="pv-bio" id="pvshort"><p>Khanh Nguyen is a <a style="color: #DC0F31;">BK21 postdoctoral fellow</a> at Konkuk University, working on bioinspired aerial, aquatic, and multimodal robots. He received his Ph.D. from <a href="https://en.konkuk.ac.kr/en/index.do" target="_blank" style="text-decoration: underline; color: #DC0F31;">Konkuk University</a> in 2026 and his B.E. in Mechanical Engineering (Aerospace) from <a href="https://hcmut.edu.vn/en" target="_blank" style="text-decoration: underline; color: #DC0F31;">Ho Chi Minh City University of Technology</a> in 2018. His awards include the <a style="color: #DC0F31;">Outstanding Dissertation Award</a> from the Korean Society of Mechanical Engineers (2026).</p></div>
   <div id="pvlong" hidden>
@@ -178,46 +200,62 @@
     </div>
   </div>
 
+<div class="pv-res-band"><div class="pv-lux-in">
   <div class="pv-head" id="research"><h2>Research</h2><a class="pv-all" href="index_research.html">All research &rarr;</a></div>
+  <div class="pv-rcards">
   <a class="pv-feature" href="index_research_aerial_robotics.html">
     <video src="assets/videos/longitudinal_disturbed_motion.mp4" autoplay muted loop playsinline preload="metadata"></video>
-    <div class="pv-feature-text"><h3>Aerial Robotics</h3><p>Aerodynamics and flight dynamics of insect-inspired flapping-wing robots, including hovering on Mars. We compared the stability of two flapping-wing robots and studied how wing corrugation and clap-and-fling affect aerodynamic efficiency.</p><span class="pv-feature-btn">See more</span></div>
+    <div class="pv-feature-text"><h3>Aerial Robotics</h3><p>Insect-inspired flapping-wing robots: aerodynamics and flight dynamics, from hovering on Earth to hovering on Mars. We study how the insect-like KUBeetle keeps its balance when disturbed, and how flapping wings take off under low air density and reduced gravity.</p><span class="pv-feature-btn">See more</span></div>
   </a>
   <a class="pv-feature pv-flip" href="index_research_aquatic_robotics.html">
     <span class="pv-speedcrop"><video src="assets/videos/underwater_robotic_fish.mp4" autoplay muted loop playsinline preload="metadata"></video></span>
-    <div class="pv-feature-text"><h3>Aquatic Robotics</h3><p>Scaling-based design of fast-swimming robotic fish that can leap out of the water. Our KUFish-II swims at 1.79 m/s (5.6 body lengths per second) with a low cost of transport, and its predecessor KUFish leaps out of the water at 1.35 m/s. We also estimated the body drag of undulatory robotic fish from measured kinematics, and are now building a larger robot that targets 2.5 m/s, studying how a four-bar linkage changes the tailbeat frequency, and examining vortex generation and force production by the caudal fin. With students, we also explore flapping-foil hydrodynamics and the modeling and control of underwater robotic fish.</p><span class="pv-feature-actions"><span class="pv-feature-btn">See more</span><span class="pv-feature-note">Video at 0.1× speed</span></span></div>
+    <div class="pv-feature-text"><h3>Aquatic Robotics</h3><p>Robotic fish built to swim fast and leap out of the water. KUFish-II reaches 1.79 m/s with a low cost of transport. It was designed with a scaling-based approach for tail-beating robots and covers 5.6 body lengths per second. We also study how the stiffness of the tail affects thrust and swimming efficiency.</p><span class="pv-feature-actions"><span class="pv-feature-btn">See more</span><span class="pv-feature-note">Video at 0.1× speed</span></span></div>
   </a>
   <a class="pv-feature" href="index_research_multilocomotion.html">
     <img src="assets/images/F2_Gliding_fish.jpg" alt="">
-    <div class="pv-feature-text"><h3>Multi-modal Robots</h3><p>Flying-fish-inspired robots that swim underwater and glide through the air. We analysed the feasibility of gliding after water exit, using headwind and tail-beating forces.</p><span class="pv-feature-btn">See more</span></div>
+    <div class="pv-feature-text"><h3>Multi-modal Robots</h3><p>Robots modelled on flying fish that swim underwater, then glide through the air. Simulations of tail-beating supported gliding show that suitable wing and body angles with a head wind allow efficient gliding without a pitching moment.</p><span class="pv-feature-btn">See more</span></div>
   </a>
+  </div>
+</div></div>
 
   <div class="pv-head"><h2>Latest news</h2><a class="pv-all" href="index_news.html">All news &rarr;</a></div>
-  <h4 class="pv-sub" id="papers">Papers</h4>
-  <div class="pv-papers pv-feat">
-    <a class="pv-story" href="assets/docs/Paper/1st_OE_2026_KUFish_II.pdf"><img src="assets/images/Fig_KUFish_II_a.jpg" alt=""><div class="pv-story-text"><h3>Scaling-based design of fish-inspired robots accepted in Ocean Engineering</h3><p>We present a scaling-based design approach for high-speed robotic fish and use it to build the 0.32 m KUFish-II. The robot reaches 1.79 m/s (5.6 body lengths per second) with a low cost of transport, in good agreement with the predictions.</p><div class="pv-meta"><span class="pv-date">Sep 2026</span><span class="pv-cat">Aquatic</span><span class="pv-rk">Q1 · Rank 1/26 · Marine Engineering</span></div></div></a>
-    <a class="pv-story" href="assets/docs/Paper/1st_AST_2024_Stability.pdf"><span class="pv-videos"><video src="assets/videos/side_disturbed_motion.mp4" autoplay muted loop playsinline preload="metadata"></video></span><div class="pv-story-text"><h3>Hovering flight stability of an insect-like flapping-wing robot on Mars accepted in Aerospace Science and Technology</h3><p>We study the hovering flight dynamics of the insect-like flapping-wing robot KUBeetle on Mars, where it must flap at about 113 Hz, 4.93 times faster than on Earth. Disturbances grow much more slowly than on Earth, leaving enough time for feedback control to stabilize the robot.</p><div class="pv-meta"><span class="pv-date">Sep 2024</span><span class="pv-cat">Aerial</span><span class="pv-rk">Q1 · Rank 6/55 · Aerospace Engineering</span></div></div></a>
+<div class="pv-lux-band"><div class="pv-lux-in">
+<h4 class="pv-sub" id="papers">Papers</h4>
+<div class="pv-lux">
+  <div class="pv-lux-left">
+    <a class="pv-story pv-lux-big" href="assets/docs/Paper/1st_OE_2026_KUFish_II.pdf"><img src="assets/images/Fig_KUFish_II_a.jpg" alt=""><div class="pv-story-text"><h3>Scaling-based design of fish-inspired robots accepted in Ocean Engineering</h3><p>We present a scaling-based design approach for high-speed robotic fish and use it to build the 0.32 m KUFish-II. The robot reaches 1.79 m/s (5.6 body lengths per second) with a low cost of transport, in good agreement with the predictions.</p><div class="pv-meta"><span class="pv-date">Sep 2026</span><span class="pv-cat">Aquatic</span><span class="pv-rk">Q1 · Rank 1/26 · Marine Engineering</span></div></div></a>
+    <div class="pv-lux-pair">
+      <a class="pv-story pv-lux-s" href="assets/docs/Paper/1st_AST_2024_Stability.pdf"><span class="pv-videos"><video src="assets/videos/side_disturbed_motion.mp4" autoplay muted loop playsinline preload="metadata"></video></span><div class="pv-story-text"><h3>Hovering flight stability of an insect-like flapping-wing robot on Mars accepted in Aerospace Science and Technology</h3><p>We study the hovering flight dynamics of the insect-like flapping-wing robot KUBeetle on Mars, where it must flap at about 113 Hz, 4.93 times faster than on Earth. Disturbances grow much more slowly than on Earth, leaving enough time for feedback control to stabilize the robot.</p><div class="pv-meta"><span class="pv-date">Sep 2024</span><span class="pv-cat">Aerial</span><span class="pv-rk">Q1 · Rank 6/55 · Aerospace Engineering</span></div></div></a>
+      <a class="pv-story pv-lux-s" href="assets/docs/Paper/2nd_AT_2026.pdf"><img src="assets/images/Fig_low_density.jpg" alt=""><div class="pv-story-text"><h3>Flapping wings at takeoff under low air density accepted in Acta Astronautica</h3><p>We test experimentally whether flapping-wing flight works in very thin air and reduced gravity. A 16.8 g tailless robot flew untethered at 50% air density, and a 9.5 g derivative took off under simulated Martian gravity at air densities down to 8%.</p><div class="pv-meta"><span class="pv-date">Aug 2026</span><span class="pv-cat">Aerial</span><span class="pv-rk">Q1 · Rank 10/59 · Aerospace Engineering</span></div></div></a>
+    </div>
   </div>
-  <div class="pv-papers pv-r2">
-    <a class="pv-story" href="assets/docs/Paper/2nd_AT_2026.pdf"><img src="assets/images/Fig_low_density.jpg" alt=""><div class="pv-story-text"><h3>Flapping wings at takeoff under low air density accepted in Acta Astronautica</h3><p>We test experimentally whether flapping-wing flight works in very thin air and reduced gravity. A 16.8 g tailless robot flew untethered at 50% air density, and a 9.5 g derivative took off under simulated Martian gravity at air densities down to 8%.</p><div class="pv-meta"><span class="pv-date">Aug 2026</span><span class="pv-cat">Aerial</span><span class="pv-rk">Q1 · Rank 10/59 · Aerospace Engineering</span></div></div></a>
-    <a class="pv-story" href="assets/docs/Paper/2nd_JAAA_2024_Forward.pdf"><img src="assets/images/Fig_UAV_2024.png" alt=""><div class="pv-story-text"><h3>UAV aerodynamics in forward flight published in J. Aeronaut. Astronaut. Aviat.</h3><p>OpenFOAM simulations examine the fixed wing of a hybrid tri-copter UAV cruising at 15 m/s. The full 3D vehicle reaches a maximum lift coefficient of about 1.4, lower than the 1.5 of the 2D airfoil.</p><div class="pv-meta"><span class="pv-date">2024</span><span class="pv-cat">Aerial</span><span class="pv-rk">Q3 · Rank 40/55 · Aerospace Engineering</span></div></div></a>
-    <a class="pv-story" href="assets/docs/Paper/1st_OE_2023_Gliding.pdf"><span class="pv-trim"><video src="assets/videos/Video-Body%20angle%20=%2030deg.mp4" autoplay muted loop playsinline preload="metadata"></video></span><div class="pv-story-text"><h3>Tail-beating supported gliding flight of flying fish accepted in Ocean Engineering</h3><p>We add foldable wings to the KUFish design to study gliding after water exit, as flying fish do. Simulations show that with submerged tail-beating, suitable wing and body angles and a head wind allow efficient gliding without a pitching moment.</p><div class="pv-meta"><span class="pv-date">Nov 2023</span><span class="pv-cat">Multi-modal</span><span class="pv-rk">Q1 · Rank 2/25 · Marine Engineering</span></div></div></a>
+  <div class="pv-lux-right">
+    <div class="pv-lux-grid">
+    <a class="pv-story pv-lux-m" href="assets/docs/Paper/2nd_JAAA_2024_Forward.pdf"><img src="assets/images/Fig_UAV_2024.png" alt=""><div class="pv-story-text"><h3>UAV aerodynamics in forward flight published in J. Aeronaut. Astronaut. Aviat.</h3><p>OpenFOAM simulations examine the fixed wing of a hybrid tri-copter UAV cruising at 15 m/s. The full 3D vehicle reaches a maximum lift coefficient of about 1.4, lower than the 1.5 of the 2D airfoil.</p><div class="pv-meta"><span class="pv-date">2024</span><span class="pv-cat">Aerial</span><span class="pv-rk">Q3 · Rank 40/55 · Aerospace Engineering</span></div></div></a>
+    <a class="pv-story pv-lux-m" href="assets/docs/Paper/1st_OE_2023_Gliding.pdf"><span class="pv-trim"><video src="assets/videos/Video-Body%20angle%20=%2030deg.mp4" autoplay muted loop playsinline preload="metadata"></video></span><div class="pv-story-text"><h3>Tail-beating supported gliding flight of flying fish accepted in Ocean Engineering</h3><p>We add foldable wings to the KUFish design to study gliding after water exit, as flying fish do. Simulations show that with submerged tail-beating, suitable wing and body angles and a head wind allow efficient gliding without a pitching moment.</p><div class="pv-meta"><span class="pv-date">Nov 2023</span><span class="pv-cat">Multi-modal</span><span class="pv-rk">Q1 · Rank 2/25 · Marine Engineering</span></div></div></a>
+    <a class="pv-story pv-lux-m" href="assets/docs/Paper/2nd_OE_2023_KUFish.pdf"><img src="assets/images/Fig_2023_leaping_fish.jpg" alt=""><div class="pv-story-text"><h3>A fast robotic fish that leaps out of the water, published in Ocean Engineering</h3><p>We develop KUFish, a tail-beating robotic fish that can swim fast and leap out of the water, as a first step toward mimicking flying fish. In experiments it swam 0.68 m and left the water at 1.35 m/s (6.1 body lengths per second).</p><div class="pv-meta"><span class="pv-date">Jan 2023</span><span class="pv-cat">Aquatic</span><span class="pv-rk">Q1 · Rank 2/25 · Marine Engineering</span></div></div></a>
+    <a class="pv-story pv-lux-m" href="assets/docs/Paper/1st_AST_2021_Stability.pdf"><img src="assets/images/Fig_2021_stability.jpg" alt=""><div class="pv-story-text"><h3>Flight stability of two insect-inspired flapping-wing robots accepted in Aerospace Science and Technology</h3><p>We compare the hovering stability of two flapping-wing micro air vehicles that generate control moments in different ways. The stroke-plane-change design responds faster to disturbances, giving it more agility in cluttered spaces, although its divergence modes are more unstable.</p><div class="pv-meta"><span class="pv-date">Sep 2021</span><span class="pv-cat">Aerial</span><span class="pv-rk">Q1 · Rank 2/34 · Aerospace Engineering</span></div></div></a>
+    </div>
+    <a class="pv-story pv-lux-m" href="assets/docs/Paper/1st_AST_2021_Aerodynamics.pdf"><img src="assets/images/Fig_2021_aerodynamics.jpg" alt=""><div class="pv-story-text"><h3>Aerodynamic efficiency of a flapping-wing robot accepted in Aerospace Science and Technology</h3><p>Using computational fluid dynamics, we examine how wing kinematics, corrugation and clap-and-fling affect the efficiency of the hovering KUBeetle. Wing twist and camber improve the lift-to-drag ratio by about 24%, whereas clap-and-fling reduces it by 4%.</p><div class="pv-meta"><span class="pv-date">Aug 2021</span><span class="pv-cat">Aerial</span><span class="pv-rk">Q1 · Rank 2/34 · Aerospace Engineering</span></div></div></a>
   </div>
-  <div class="pv-papers pv-r3">
-    <a class="pv-story" href="assets/docs/Paper/2nd_OE_2023_KUFish.pdf"><img src="assets/images/Fig_2023_leaping_fish.jpg" alt=""><div class="pv-story-text"><h3>A fast robotic fish that leaps out of the water, published in Ocean Engineering</h3><p>We develop KUFish, a tail-beating robotic fish that can swim fast and leap out of the water, as a first step toward mimicking flying fish. In experiments it swam 0.68 m and left the water at 1.35 m/s (6.1 body lengths per second).</p><div class="pv-meta"><span class="pv-date">Jan 2023</span><span class="pv-cat">Aquatic</span><span class="pv-rk">Q1 · Rank 2/25 · Marine Engineering</span></div></div></a>
-    <a class="pv-story" href="assets/docs/Paper/1st_AST_2021_Stability.pdf"><img src="assets/images/Fig_2021_stability.jpg" alt=""><div class="pv-story-text"><h3>Flight stability of two insect-inspired flapping-wing robots accepted in Aerospace Science and Technology</h3><p>We compare the hovering stability of two flapping-wing micro air vehicles that generate control moments in different ways. The stroke-plane-change design responds faster to disturbances, giving it more agility in cluttered spaces, although its divergence modes are more unstable.</p><div class="pv-meta"><span class="pv-date">Sep 2021</span><span class="pv-cat">Aerial</span><span class="pv-rk">Q1 · Rank 2/34 · Aerospace Engineering</span></div></div></a>
-    <a class="pv-story" href="assets/docs/Paper/1st_AST_2021_Aerodynamics.pdf"><img src="assets/images/Fig_2021_aerodynamics.jpg" alt=""><div class="pv-story-text"><h3>Aerodynamic efficiency of a flapping-wing robot accepted in Aerospace Science and Technology</h3><p>Using computational fluid dynamics, we examine how wing kinematics, corrugation and clap-and-fling affect the efficiency of the hovering KUBeetle. Wing twist and camber improve the lift-to-drag ratio by about 24%, whereas clap-and-fling reduces it by 4%.</p><div class="pv-meta"><span class="pv-date">Aug 2021</span><span class="pv-cat">Aerial</span><span class="pv-rk">Q1 · Rank 2/34 · Aerospace Engineering</span></div></div></a>
-  </div>
+</div></div></div>
   <div class="pv-split"><div class="pv-group"><h4 class="pv-sub" id="awards">Awards</h4>
-  <div class="pv-award-pair">
-    <a class="pv-card pv-award-feat" href="assets/images/000_KSME_Award.jpg"><img src="assets/images/KSME_Award_1.png" alt=""><div><span class="pv-tag">Award</span><span class="pv-date">Apr 2026</span><h3>Outstanding Dissertation Award, Korean Society of Mechanical Engineers (Bioengineering Division)</h3><p class="pv-note">For the doctoral dissertation on a scaling-based approach to designing fish-inspired robots that swim at high speed and efficiency. Nguyen was the only international recipient among five doctoral awardees, including those from KIST, KAIST, and SNU.</p></div></a>
-    <a class="pv-card pv-award-feat" href="assets/images/KU_academic_award_Ko.jpg"><img src="assets/images/KU_academic_award.jpg" alt=""><div><span class="pv-tag">Award</span><span class="pv-date">Feb 2026</span><h3>KU Excellent Academic Award, Best PhD Graduate</h3><p class="pv-note">Recognizes outstanding doctoral research: the thesis on fast, efficient fish-inspired robots and five first-authored journal papers (2021 to 2026), with an h-index of 5, the highest among PhD graduates of the College of Engineering.</p></div></a>
-  </div>
-  <div class="pv-cards pv-news pv-news3">
-    <a class="pv-card" href="assets/images/Award_for_Selected_Best_Paper_2025.jpg"><img src="assets/images/Award_for_Selected_Best_Paper_2025.jpg" alt=""><span class="pv-tag">Award</span><span class="pv-date">Jul 2025</span><h3>Best Conference Paper Award, ICIUS</h3><p class="pv-note">Awarded for exceptional research and presentation at the ICIUS 2025 conference in Bali, Indonesia.</p></a>
-    <a class="pv-card" href="assets/images/Award_for_Selected_Best_Paper_2024_2.jpg"><img src="assets/images/Award_for_Selected_Best_Paper_2024_2.jpg" alt=""><span class="pv-tag">Award</span><span class="pv-date">Nov 2024</span><h3>Best Conference Paper Award, KSAS</h3><p class="pv-note">For a study on the takeoff of an insect-inspired flapping-wing device in a low-density atmosphere and low gravity, led by Giheon Ha with Nguyen as second author. Gangwon, South Korea.</p></a>
-    <a class="pv-card" href="assets/images/Award_for_Selected_Best_Paper_2022.pdf"><img src="assets/images/Award_for_Selected_Best_Paper_2022.jpg" alt=""><span class="pv-tag">Award</span><span class="pv-date">Aug 2022</span><h3>Best Conference Paper Award, ICIUS</h3><p class="pv-note">For &ldquo;Leaping out of water of the KUFish: Prediction and demonstration&rdquo;, led by Tan-Hanh Pham with Nguyen as second author. Tokushima, Japan.</p></a>
-  </div></div>
+  <div class="pv-aw">
+    <div class="pv-aw-left">
+      <a class="pv-aw-card" href="assets/images/KU_academic_award_Ko.jpg"><img src="assets/images/KU_academic_award.jpg" alt=""><span class="pv-aw-tag">Award</span><span class="pv-date">Feb 2026</span><h3>KU Excellent Academic Award, Best PhD Graduate</h3><p class="pv-note">Recognizes outstanding doctoral research: the thesis on fast, efficient fish-inspired robots and five first-authored journal papers (2021 to 2026), with an h-index of 5, the highest among PhD graduates of the College of Engineering.</p></a>
+      <a class="pv-aw-card" href="assets/images/Award_for_Selected_Best_Paper_2025.jpg"><img class="pv-aw-top" src="assets/images/Award_for_Selected_Best_Paper_2025.jpg" alt=""><span class="pv-aw-tag">Award</span><span class="pv-date">Jul 2025</span><h3>Best Conference Paper Award, ICIUS</h3><p class="pv-note">Awarded for exceptional research and presentation at the ICIUS 2025 conference in Bali, Indonesia.</p></a>
+      <a class="pv-aw-card" href="assets/images/Award_for_Selected_Best_Paper_2024_2.jpg"><img class="pv-aw-top" src="assets/images/Award_for_Selected_Best_Paper_2024_2.jpg" alt=""><span class="pv-aw-tag">Award</span><span class="pv-date">Nov 2024</span><h3>Best Conference Paper Award, KSAS</h3><p class="pv-note">For a study on the takeoff of an insect-inspired flapping-wing device in a low-density atmosphere and low gravity, led by Giheon Ha with Nguyen as second author. Gangwon, South Korea.</p></a>
+      <a class="pv-aw-card" href="assets/images/Award_for_Selected_Best_Paper_2022.pdf"><img src="assets/images/Award_for_Selected_Best_Paper_2022.jpg" alt=""><span class="pv-aw-tag">Award</span><span class="pv-date">Aug 2022</span><h3>Best Conference Paper Award, ICIUS</h3><p class="pv-note">For &ldquo;Leaping out of water of the KUFish: Prediction and demonstration&rdquo;, led by Tan-Hanh Pham with Nguyen as second author. Tokushima, Japan.</p></a>
+    </div>
+    <a class="pv-aw-feat" href="assets/images/000_KSME_Award.jpg"><img src="assets/images/KSME_Award_1.png" alt=""><span class="pv-aw-tag">Award</span><span class="pv-date">Apr 2026</span><h3>Outstanding Dissertation Award, Korean Society of Mechanical Engineers (Bioengineering Division)</h3><p class="pv-note">For the doctoral dissertation on a scaling-based approach to designing fish-inspired robots that swim at high speed and efficiency. Nguyen was the only international recipient among five doctoral awardees, including those from KIST, KAIST, and SNU.</p></a>
+  </div></div></div>
+
+<h4 class="pv-sub" id="more">This year’s news</h4>
+<div class="pv-trend">
+  <div class="pv-trend-item"><div><h3>Ansys sponsorship for the FSAE team</h3><span class="pv-date">Jun 2026</span><p>The Formula SAE (FSAE) student team at HCMUT received Ansys Fluent and Mechanical software licenses through CADFEM SEA and CADFEM Vietnam.</p></div></div>
+  <div class="pv-trend-item"><div><h3>BK21 postdoctoral fellowship</h3><span class="pv-date">Mar 2026</span><p>Started as a BK21 postdoctoral fellow at Konkuk University.</p></div></div>
+  <div class="pv-trend-item"><div><h3>Ph.D. from Konkuk University</h3><span class="pv-date">Feb 2026</span><p>Completed the doctoral degree under the supervision of Prof. Hoon Cheol Park.</p></div></div>
+</div>
 
 </div>
 </main>
@@ -229,12 +267,15 @@
     <button class="btn"><a style="color: rgb(250, 246, 246);" href="index_research.html">RESEARCH</a></button>
     <button class="btn"><a style="color: rgb(250, 246, 246);" href="index_publications.html">PUBLICATIONS</a></button>
     <button class="btn"><a style="color: rgb(250, 246, 246);" href="index_news.html">NEWS</a></button>
+<button class="btn"><a style="color: rgb(250, 246, 246);" href="index_cv.html">CV</a></button>
+<button class="btn"><a style="color: rgb(250, 246, 246);" href="index_contact.html">CONTACT</a></button>
     </nav>
 
     <hr style="margin-top: 0px;margin-bottom: 20px;">
     <div class="bottom-meta">
     <div class="footer-logos"><img class="ku-seal-bottom" src="assets/images/Konkuk_University_seal.png" alt="Konkuk University seal">
-    <div class="pv-visit pv-visit-footer"><script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=ffffff&w=220&t=tt&d=fUs7guW67dOK0naT1ik2-G2M6OArXA1NUcZeNYxjAOM"></script></div></div>
+    <div class="pv-visit pv-visit-footer"><script>/* count visitors on the published site only, not on localhost or a local file */
+      if (!/^(localhost|127\.|\[::1\]|$)/.test(location.hostname)) document.write('<script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=ffffff&w=220&t=tt&d=fUs7guW67dOK0naT1ik2-G2M6OArXA1NUcZeNYxjAOM"><\/script>');</script></div></div>
     
     <div class="bottom-info" >
     <p>Khanh Nguyen</p>
@@ -257,6 +298,7 @@
         
         <span class="funder funder-square"><img src="assets/images/funders/HCMUT.png" alt="Ho Chi Minh City University of Technology (HCMUT)" title="Ho Chi Minh City University of Technology (HCMUT)"></span>
         <span class="funder"><img src="assets/images/funders/HPCC.png" alt="High Performance Computing Center (HPCC), HCMUT" title="High Performance Computing Center (HPCC), HCMUT"></span>
+        <span class="funder"><img src="assets/images/funders/ANSYS.svg" alt="Ansys" title="Ansys"></span>
         <a class="funder funder-square" href="https://fte.hcmut.edu.vn" target="_blank" rel="noopener"><img src="assets/images/funders/HCMUT_FTE.png" alt="Faculty of Transportation Engineering, HCMUT" title="Faculty of Transportation Engineering, HCMUT"></a>
         <a class="funder funder-square" href="https://www.ensma.fr/" target="_blank" rel="noopener"><img src="assets/images/funders/ISAE_ENSMA.png" alt="ISAE-ENSMA, Poitiers, France" title="ISAE-ENSMA, Poitiers, France"></a>
         </div>
