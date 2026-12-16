@@ -5,11 +5,11 @@
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Nature-Informed Robotic Motion (NaRoM) Research Hub</title>
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261231f">
-    <link rel="stylesheet" href="assets/css/home.css?v=20261231f">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20270103e">
+    <link rel="stylesheet" href="assets/css/home.css?v=20270103e">
     <script src="https://kit.fontawesome.com/a49fc1e5bf.js" crossorigin="anonymous"></script>
-    <script src="assets/js/theme.js?v=20261231f"></script>
-    <script src="assets/js/i18n.js?v=20261231f"></script>
+    <script src="assets/js/theme.js?v=20270103e"></script>
+    <script src="assets/js/i18n.js?v=20270103e"></script>
 </head>
 
 
@@ -55,6 +55,13 @@
 </header>
 
 <main>
+<div class="pv-perc pv-perc-page">
+    <h4 class="pv-st-title">Top percentiles</h4>
+    <div class="pv-perc-row">
+      <div class="pv-perc-grp"><p class="pv-perc-lab">By journal</p><div class="pv-perc-sub"><div class="pv-perc-item"><b>5</b><span>publications in journals in the top 10% of their JCR category (highlighted below on hover)</span></div></div></div>
+      <div class="pv-perc-grp pv-perc-grp2"><p class="pv-perc-lab">By citations</p><div class="pv-perc-sub"><div class="pv-perc-item"><b>1</b><span>publication in the top 10% most cited publications worldwide (marked <span class="pv-star">&#9733;</span> below)</span></div><div class="pv-perc-item"><b>5</b><span>publications in the top 25% most cited publications worldwide</span></div></div></div>
+    </div>
+</div>
 
 <section class="responsive-section">
     <p id="journal-publications-list"></p>
@@ -256,5 +263,32 @@
     </div>
 
 </div>
+<script>
+/* highlight the paper whose line is at the mouse height, even when the mouse is in the empty space beside the text */
+(function () {
+    var current = null, pending = false, lastY = 0;
+    function update() {
+        pending = false;
+        var best = null;
+        var items = document.querySelectorAll('#journal-publications-list p, #conference-publications-list p');
+        for (var i = 0; i < items.length; i++) {
+            var r = items[i].getBoundingClientRect();
+            if (lastY >= r.top - 5 && lastY <= r.bottom + 5) { best = items[i]; break; }
+        }
+        if (best !== current) {
+            if (current) { current.classList.remove('pv-hot'); current.parentElement.classList.remove('pv-has-hot'); }
+            if (best) { best.classList.add('pv-hot'); best.parentElement.classList.add('pv-has-hot'); }
+            current = best;
+        }
+    }
+    document.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        lastY = e.clientY;
+        if (!pending) { pending = true; requestAnimationFrame(update); }
+    });
+    document.addEventListener('mouseleave', function () { lastY = -9999; update(); });
+    window.addEventListener('scroll', function () { if (!pending) { pending = true; requestAnimationFrame(update); } }, { passive: true });
+})();
+</script>
 </body>
 </html>
