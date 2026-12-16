@@ -788,7 +788,18 @@
                 vi: { en: 'Tiếng Anh', vi: 'Tiếng Việt', ko: 'Tiếng Hàn' },
                 ko: { en: '영어', vi: '베트남어', ko: '한국어' }
             };
-            switcher.querySelectorAll('button').forEach((b) => { b.textContent = langNames[lang][b.dataset.lang]; });
+            // On narrow phones the short form is shown, so the buttons stay on the logo row.
+            const shortNames = {
+                en: { en: 'ENG', vi: 'VIE', ko: 'KOR' },
+                vi: { en: 'Anh', vi: 'Việt', ko: 'Hàn' },
+                ko: { en: '영어', vi: '베트남', ko: '한국' }
+            };
+            switcher.querySelectorAll('button').forEach((b) => {
+                const longName = langNames[lang][b.dataset.lang];
+                const shortName = shortNames[lang][b.dataset.lang];
+                b.setAttribute('aria-label', longName);
+                b.innerHTML = shortName === longName ? longName : `<span class="ln-long">${longName}</span><span class="ln-short">${shortName}</span>`;
+            });
         };
 
         ['journal-publications-list', 'conference-publications-list'].forEach((id) => {

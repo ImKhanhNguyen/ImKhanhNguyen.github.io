@@ -2494,3 +2494,14 @@ html[data-theme="dark"] .pv-jc-btn:hover:not(:disabled) { background: #5fd0c5; b
   header.site-header .custom-background .pv-search-btn { margin-right: -2px !important; }
   header.site-header .custom-background .logo-section { margin-left: 2px !important; }
 }
+
+/* Language buttons: full name on wide screens, short name on narrow phones (keeps them on the logo row) */
+.lang-switch .ln-short { display: none; }
+@media (max-width: 520px) {
+  .lang-switch .ln-long { display: none; }
+  .lang-switch .ln-short { display: inline; }
+}
+@media (max-width: 400px) {
+  header.site-header .custom-background .logo-section { margin-right: 2px !important; }
+  header.site-header .custom-background .header-tools { gap: 6px !important; }
+}
