@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <link rel="stylesheet" href="assets/css/styles.css?v=20270103s">
-    <link rel="stylesheet" href="assets/css/home.css?v=20270103s">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20270105s">
+    <link rel="stylesheet" href="assets/css/home.css?v=20270105s">
     <script src="https://kit.fontawesome.com/a49fc1e5bf.js" crossorigin="anonymous"></script>
-    <script src="assets/js/theme.js?v=20270103s"></script>
-    <script src="assets/js/i18n.js?v=20270103s"></script>
+    <script src="assets/js/theme.js?v=20270105s"></script>
+    <script src="assets/js/i18n.js?v=20270105s"></script>
 </head>
 
 
@@ -42,7 +42,7 @@
 </header>
 
 <main>
-<link rel="stylesheet" href="assets/css/home.css?v=20270103s">
+<link rel="stylesheet" href="assets/css/home.css?v=20270105s">
 <div class="pv">
   <div class="pv-head" id="cv"><h2>Curriculum Vitae</h2><a class="pv-cv-dl" href="assets/docs/CV_Nguyen_Full.pdf" download>Download full CV (PDF)</a></div>
   <div class="pv-cv-frame"><iframe id="pvcv" title="Curriculum Vitae" src="assets/docs/CV_Nguyen_Full.pdf#view=FitH"></iframe></div>
@@ -64,7 +64,75 @@
       frame.src = files[lang] + '?v=' + Date.now() + '#view=FitH';
       if (download) download.setAttribute('href', files[lang]);
       if (open) open.setAttribute('href', files[lang]);
+      if (isPhone()) renderPages();
     }
+
+    /* Phones: no download prompt. The pages are drawn straight on the page (pdf.js), one under the other. */
+    var pv = document.querySelector('.pv');
+    var pagesBox = document.createElement('div');
+    pagesBox.className = 'pv-cv-pages';
+    pv.insertBefore(pagesBox, document.querySelector('.pv-cv-frame'));
+    function isPhone() { return window.matchMedia('(max-width: 760px)').matches; }
+    var pdfjsReady = null, drawing = 0, drawnKey = '';
+    function loadPdfjs() {
+      if (pdfjsReady) return pdfjsReady;
+      pdfjsReady = new Promise(function (resolve, reject) {
+        if (window.pdfjsLib) return resolve(window.pdfjsLib);
+        var s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        s.onload = function () {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          resolve(window.pdfjsLib);
+        };
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+      return pdfjsReady;
+    }
+    function renderPages() {
+      var lang = shown || 'en';
+      var width = Math.floor(pagesBox.clientWidth || pv.clientWidth || document.documentElement.clientWidth);
+      var key = lang + ':' + width;
+      if (key === drawnKey) return;
+      var run = ++drawing;
+      pv.classList.add('pv-cv-m');
+      loadPdfjs().then(function (lib) {
+        return lib.getDocument(files[lang] + '?v=' + Date.now()).promise;
+      }).then(function (doc) {
+        if (run !== drawing) return;
+        pagesBox.innerHTML = '';
+        drawnKey = key;
+        var ratio = Math.min(window.devicePixelRatio || 1, 2);
+        var chain = Promise.resolve();
+        for (var n = 1; n <= doc.numPages; n++) {
+          (function (num) {
+            chain = chain.then(function () {
+              if (run !== drawing) return;
+              return doc.getPage(num).then(function (page) {
+                var base = page.getViewport({ scale: 1 });
+                var view = page.getViewport({ scale: (width / base.width) * ratio });
+                var canvas = document.createElement('canvas');
+                canvas.width = Math.floor(view.width);
+                canvas.height = Math.floor(view.height);
+                pagesBox.appendChild(canvas);
+                return page.render({ canvasContext: canvas.getContext('2d'), viewport: view }).promise;
+              });
+            });
+          })(n);
+        }
+        return chain;
+      }).catch(function () {
+        /* if the viewer cannot load, fall back to the normal frame and links */
+        if (run === drawing) { pv.classList.remove('pv-cv-m'); pagesBox.innerHTML = ''; drawnKey = ''; }
+      });
+    }
+    var resizeTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        if (isPhone()) renderPages(); else { pv.classList.remove('pv-cv-m'); drawnKey = ''; }
+      }, 250);
+    });
     update();
     new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   })();

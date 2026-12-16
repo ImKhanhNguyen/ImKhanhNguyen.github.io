@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <link rel="stylesheet" href="assets/css/styles.css?v=20270103s">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20270105s">
     <style>
         /* Desktop: map in the left column, bottom aligned with "See more" */
         .column-layout > .main-column { grid-column: 1; grid-row: 1; }
@@ -21,8 +21,8 @@
             .visitor-map { justify-self: center; margin-top: 30px; }
         }
     </style>
-    <script src="assets/js/theme.js?v=20270103s"></script>
-    <script src="assets/js/i18n.js?v=20270103s"></script>
+    <script src="assets/js/theme.js?v=20270105s"></script>
+    <script src="assets/js/i18n.js?v=20270105s"></script>
 </head>
 
 
@@ -60,7 +60,7 @@
 <div class="pv-jump"><a href="#about">About</a><a href="#research">Research</a><a href="#papers">Papers</a><a href="#awards">Awards</a><a href="#more">This year’s news</a></div>
 </header>
 
-<link rel="stylesheet" href="assets/css/home.css?v=20270103s">
+<link rel="stylesheet" href="assets/css/home.css?v=20270105s">
 <main>
 <div class="pv">
   <section class="pv-hero">
@@ -119,7 +119,7 @@
     rows.forEach(function (r, i) { var bar = r.querySelector('.pv-st-track i'); if (bar) bar.style.width = (vals[i] / max * 100) + '%'; });
   });
 })();
-</script><script src="assets/js/journals.js?v=20270103s"></script>
+</script><script src="assets/js/journals.js?v=20270105s"></script>
       </div>
       </div>
     </div>
@@ -130,6 +130,8 @@
       function render(years, cites) {
       var from = 2021, H = 44, BASE = 13;   // first year shown, plot height and year-label height in px
       var shown = years.map(function (y, i) { return [y, cites[i]]; }).filter(function (d) { return d[0] >= from; });
+      // 2027 is shown as an empty column until Google Scholar reports citations for it.
+      if (shown.length && shown[shown.length - 1][0] < 2027) shown.push([2027, 0]);
       // Axis on the right: two equal steps, the top follows the largest year automatically.
       var raw = Math.max.apply(null, shown.map(function (d) { return d[1]; }).concat(2)) / 2;
       var unit = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
@@ -142,8 +144,10 @@
         lines += '<span class="pv-gs-grid" style="bottom:' + at + 'px"></span>';
         ticks += '<span style="bottom:' + at + 'px">' + k * step + '</span>';
       }
-      var cols = shown.map(function (d) {
-        return '<div class="pv-gs-col" title="' + d[0] + ': ' + d[1] + '"><em>' + d[1] + '</em><i style="height:' + Math.max(d[1] / top * H, 2) + 'px"></i><small>' + d[0] + '</small></div>';
+      var lastWithData = -1;
+      shown.forEach(function (d, i) { if (d[1] > 0) lastWithData = i; });
+      var cols = shown.map(function (d, i) {
+        return '<div class="pv-gs-col' + (i === lastWithData ? ' pv-gs-now' : '') + '" title="' + d[0] + ': ' + d[1] + '"><em>' + d[1] + '</em><i style="height:' + Math.max(d[1] / top * H, 2) + 'px"></i><small>' + d[0] + '</small></div>';
       }).join('');
       document.getElementById('pvc').innerHTML = '<div class="pv-gs-plot">' + lines + cols + '</div><div class="pv-gs-axis">' + ticks + '</div>';
       }
