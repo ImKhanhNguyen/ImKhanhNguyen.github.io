@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <link rel="stylesheet" href="assets/css/styles.css?v=20270103e">
-    <link rel="stylesheet" href="assets/css/home.css?v=20270103e">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20270103q">
+    <link rel="stylesheet" href="assets/css/home.css?v=20270103q">
     <script src="https://kit.fontawesome.com/a49fc1e5bf.js" crossorigin="anonymous"></script>
-    <script src="assets/js/theme.js?v=20270103e"></script>
-    <script src="assets/js/i18n.js?v=20270103e"></script>
+    <script src="assets/js/theme.js?v=20270103q"></script>
+    <script src="assets/js/i18n.js?v=20270103q"></script>
 </head>
 
 
@@ -42,15 +42,32 @@
 </header>
 
 <main>
-<link rel="stylesheet" href="assets/css/home.css?v=20270103e">
+<link rel="stylesheet" href="assets/css/home.css?v=20270103q">
 <div class="pv">
   <div class="pv-head" id="cv"><h2>Curriculum Vitae</h2><a class="pv-cv-dl" href="assets/docs/CV_Nguyen_Full.pdf" download>Download full CV (PDF)</a></div>
   <div class="pv-cv-frame"><iframe id="pvcv" title="Curriculum Vitae" src="assets/docs/CV_Nguyen_Full.pdf#view=FitH"></iframe></div>
   <p class="pv-cv-open"><a href="assets/docs/CV_Nguyen_Full.pdf" target="_blank" rel="noopener">Open the CV in a new tab</a></p>
 </div>
 <script>
-  /* always show the current file, never an old copy kept by the browser */
-  document.getElementById('pvcv').src = 'assets/docs/CV_Nguyen_Full.pdf?v=' + Date.now() + '#view=FitH';
+  /* show the CV in the language of the page (EN / VI / KO), always the current file, never an old copy kept by the browser */
+  (function () {
+    var files = { en: 'assets/docs/CV_Nguyen_Full.pdf', vi: 'assets/docs/CV_Nguyen_Full_vi.pdf', ko: 'assets/docs/CV_Nguyen_Full_ko.pdf' };
+    var frame = document.getElementById('pvcv');
+    var download = document.querySelector('.pv-cv-dl');
+    var open = document.querySelector('.pv-cv-open a');
+    var shown = '';
+    function update() {
+      var lang = document.documentElement.lang;
+      if (!files[lang]) lang = 'en';
+      if (lang === shown) return;
+      shown = lang;
+      frame.src = files[lang] + '?v=' + Date.now() + '#view=FitH';
+      if (download) download.setAttribute('href', files[lang]);
+      if (open) open.setAttribute('href', files[lang]);
+    }
+    update();
+    new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  })();
 </script>
 </main>
 
