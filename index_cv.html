@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <link rel="stylesheet" href="assets/css/styles.css?v=20270105s">
-    <link rel="stylesheet" href="assets/css/home.css?v=20270105s">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20270105w">
+    <link rel="stylesheet" href="assets/css/home.css?v=20270105w">
     <script src="https://kit.fontawesome.com/a49fc1e5bf.js" crossorigin="anonymous"></script>
-    <script src="assets/js/theme.js?v=20270105s"></script>
-    <script src="assets/js/i18n.js?v=20270105s"></script>
+    <script src="assets/js/theme.js?v=20270105w"></script>
+    <script src="assets/js/i18n.js?v=20270105w"></script>
 </head>
 
 
@@ -42,7 +42,7 @@
 </header>
 
 <main>
-<link rel="stylesheet" href="assets/css/home.css?v=20270105s">
+<link rel="stylesheet" href="assets/css/home.css?v=20270105w">
 <div class="pv">
   <div class="pv-head" id="cv"><h2>Curriculum Vitae</h2><a class="pv-cv-dl" href="assets/docs/CV_Nguyen_Full.pdf" download>Download full CV (PDF)</a></div>
   <div class="pv-cv-frame"><iframe id="pvcv" title="Curriculum Vitae" src="assets/docs/CV_Nguyen_Full.pdf#view=FitH"></iframe></div>
@@ -73,7 +73,16 @@
     pagesBox.className = 'pv-cv-pages';
     pv.insertBefore(pagesBox, document.querySelector('.pv-cv-frame'));
     function isPhone() { return window.matchMedia('(max-width: 760px)').matches; }
-    var pdfjsReady = null, drawing = 0, drawnKey = '';
+    var pdfjsReady = null, drawing = 0, drawnKey = '', zoom = 1.6;   /* pages are drawn larger than the screen and can be panned sideways */
+    var tools = document.createElement('div');
+    tools.className = 'pv-cv-tools';
+    tools.innerHTML = '<button type="button" data-z="-1" aria-label="Zoom out">A&minus;</button><button type="button" data-z="1" aria-label="Zoom in">A+</button>';
+    pv.insertBefore(tools, pagesBox);
+    tools.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      zoom = Math.max(1, Math.min(2.6, zoom + (b.getAttribute('data-z') === '1' ? 0.3 : -0.3)));
+      renderPages();
+    });
     function loadPdfjs() {
       if (pdfjsReady) return pdfjsReady;
       pdfjsReady = new Promise(function (resolve, reject) {
@@ -91,7 +100,8 @@
     }
     function renderPages() {
       var lang = shown || 'en';
-      var width = Math.floor(pagesBox.clientWidth || pv.clientWidth || document.documentElement.clientWidth);
+      var box = Math.floor(pagesBox.clientWidth || pv.clientWidth || document.documentElement.clientWidth);
+      var width = Math.floor(box * zoom);
       var key = lang + ':' + width;
       if (key === drawnKey) return;
       var run = ++drawing;
@@ -102,7 +112,7 @@
         if (run !== drawing) return;
         pagesBox.innerHTML = '';
         drawnKey = key;
-        var ratio = Math.min(window.devicePixelRatio || 1, 2);
+        var ratio = Math.max(1, Math.min(window.devicePixelRatio || 1, 3, 2000 / width));
         var chain = Promise.resolve();
         for (var n = 1; n <= doc.numPages; n++) {
           (function (num) {
@@ -114,6 +124,8 @@
                 var canvas = document.createElement('canvas');
                 canvas.width = Math.floor(view.width);
                 canvas.height = Math.floor(view.height);
+                canvas.style.width = width + 'px';
+                canvas.style.height = Math.floor(base.height * (width / base.width)) + 'px';
                 pagesBox.appendChild(canvas);
                 return page.render({ canvasContext: canvas.getContext('2d'), viewport: view }).promise;
               });
