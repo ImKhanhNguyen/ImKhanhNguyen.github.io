@@ -485,7 +485,7 @@ footer {
 
 
 .custom-background {
-    background-color: #650000; /* Dark green background color */
+    background-color: #750014; /* Dark green background color */
     width: 100%; /* Set the width to 100% of the parent container */
     height: fit-content;/* Ends exactly at the bottom of the nav buttons */
     margin: 0px auto; /* Center the div horizontally */
@@ -983,7 +983,7 @@ hr {
 /* ===== Dark mode (toggled by assets/js/theme.js) ===== */
 
 html[data-theme="dark"] { color-scheme: dark; }
-html[data-theme="dark"] body { background-color: #1b2430; color: #e6e3e3; }
+html[data-theme="dark"] body { background-color: #2b3544; color: #e6e3e3; }
 html[data-theme="dark"] :where(h1, h2, h3, h4, h5, h6, p, a, li, strong, td, th, span) { color: #e6e3e3; }
 
 /* Reds become teal on black */
@@ -1002,7 +1002,7 @@ html[data-theme="dark"] [style*="#3b3b3b" i] { color: #cfcfcf !important; }
 /* Header, footer, active tab */
 html[data-theme="dark"] .custom-background { background-color: #3f0a10; }
 html[data-theme="dark"] .custom-background-end { background-color: #1f272d; }
-html[data-theme="dark"] [style*="background-color: white" i] { background-color: #1b2430 !important; }
+html[data-theme="dark"] [style*="background-color: white" i] { background-color: #2b3544 !important; }
 
 /* Buttons and hover highlights */
 html[data-theme="dark"] .btn { color: #e6e3e3 !important; }
@@ -1191,7 +1191,7 @@ hr[style*="#faa8b6" i] { height: 0; background-color: transparent; }
         margin: 0;
         z-index: 20;
     }
-    .header-tools .lang-switch button { color: #650000; border-color: #b98a8a; }
+    .header-tools .lang-switch button { color: #750014; border-color: #b98a8a; }
     .header-tools button.theme-toggle { color: #c98a00; border-color: #b98a8a; }
     html[data-theme="dark"] .header-tools .lang-switch button { color: #e6e3e3; border-color: #5fd0c5; }
     html[data-theme="dark"] .header-tools button.theme-toggle { color: #ffd54a; border-color: #5fd0c5; }
@@ -1225,20 +1225,20 @@ hr[style*="#faa8b6" i] { height: 0; background-color: transparent; }
     text-decoration: none !important;
 }
 .custom-background > nav .btn:hover a,
-.custom-background-end > nav .btn:hover a { color: #650000 !important; }
+.custom-background-end > nav .btn:hover a { color: #750014 !important; }
 .custom-background > nav .btn:hover,
 .custom-background-end > nav .btn:hover { background: transparent !important; }
 /* Current page: header button has a white inline background, footer link has no href */
 .custom-background > nav .btn.is-current,
-.custom-background-end > nav .btn.is-current { border-bottom-color: #650000 !important; }
+.custom-background-end > nav .btn.is-current { border-bottom-color: #750014 !important; }
 .custom-background-end > nav .btn.is-current { border-bottom-color: rgb(55, 70, 80) !important; }
 .custom-background > nav .btn.is-current a,
 .custom-background-end > nav .btn.is-current a { color: #111111 !important; font-weight: 800 !important; }
 
 html[data-theme="dark"] .custom-background > nav,
 html[data-theme="dark"] .custom-background-end > nav {
-    background: #1b2430;
-    box-shadow: 0 0 0 100vmax #1b2430;
+    background: #2b3544;
+    box-shadow: 0 0 0 100vmax #2b3544;
 }
 html[data-theme="dark"] .custom-background > nav .btn a,
 html[data-theme="dark"] .custom-background-end > nav .btn a { color: #e6e3e3 !important; }
@@ -1261,9 +1261,9 @@ html[data-theme="dark"] .custom-background > nav { border-bottom-color: rgba(255
     margin: 0;
     padding-right: 2px;
 }
-.custom-background > nav > .header-tools .lang-switch button { color: #650000; border-color: #b98a8a; }
+.custom-background > nav > .header-tools .lang-switch button { color: #750014; border-color: #b98a8a; }
 .custom-background > nav > .header-tools button.theme-toggle { color: #c98a00; border-color: #b98a8a; }
-.custom-background > nav > .header-tools button:hover { color: #650000; border-color: #650000; }
+.custom-background > nav > .header-tools button:hover { color: #750014; border-color: #750014; }
 html[data-theme="dark"] .custom-background > nav > .header-tools .lang-switch button { color: #e6e3e3; border-color: #5fd0c5; }
 html[data-theme="dark"] .custom-background > nav > .header-tools button.theme-toggle { color: #ffd54a; border-color: #5fd0c5; }
 html[data-theme="dark"] .custom-background > nav > .header-tools button:hover { color: #5fd0c5; }
@@ -1348,5 +1348,5 @@ html[data-theme="dark"] .custom-background-end > nav .btn.is-current a { color: 
 /* Sticky header: banner always visible; the menu row is clipped away when scrolling down (see theme.js) */
 header.site-header { position: sticky; top: 0; z-index: 1000; background-color: #ffffff; clip-path: inset(0 0 0 0); transition: clip-path 0.25s ease; }
 header.site-header.nav-hidden { clip-path: inset(0 0 var(--nav-h, 40px) 0); }
-html[data-theme="dark"] header.site-header { background-color: #1b2430; }
+html[data-theme="dark"] header.site-header { background-color: #2b3544; }
 header.site-header:focus-within { clip-path: inset(0 0 0 0); }

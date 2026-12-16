@@ -87,8 +87,8 @@
         'publications in journals in the top 10% by CiteScore percentile (marked ◆ below)': ['bài báo đăng ở tạp chí thuộc top 10% theo CiteScore percentile (đánh dấu ◆ bên dưới)', 'CiteScore 백분위 기준 상위 10% 저널에 게재된 논문 (아래 ◆ 표시)'],
         'By journal': ['Theo tạp chí', '저널 기준'],
         'By citations': ['Theo số trích dẫn', '피인용 기준'],
-        'publications in the top 25% most cited publications worldwide': ['bài báo thuộc nhóm 25% được trích dẫn nhiều nhất thế giới', '전 세계 피인용 상위 25% 논문'],
-        'publication in the top 10% most cited publications worldwide': ['bài báo thuộc nhóm 10% được trích dẫn nhiều nhất thế giới', '전 세계 피인용 상위 10% 논문'],
+        'publications in the top 25% most cited publications worldwide': ['bài báo thuộc nhóm 25% được trích dẫn nhiều nhất thế giới', '전 세계 피인용 상위 25% 논문'],
+        'publication in the top 10% most cited publications worldwide': ['bài báo thuộc nhóm 10% được trích dẫn nhiều nhất thế giới', '전 세계 피인용 상위 10% 논문'],
         'Source: SciVal, out of 9 publications': ['Nguồn: SciVal, trên tổng số 9 bài', '출처: SciVal, 전체 9편 중'],
         'CV': ['Lý lịch khoa học', '이력서'],
         'CONTACT': ['LIÊN HỆ', '연락처'],
@@ -110,12 +110,12 @@
         'Email and profiles': ['Email và hồ sơ', '이메일 및 프로필'],
         'Postdoctoral Researcher': ['Nghiên cứu viên sau tiến sĩ', '박사후 연구원'],
         'Mechanical Engineering (Aerospace)': ['Kỹ thuật Cơ khí (Hàng không Vũ trụ)', '기계공학(항공우주)'],
-        'Bioinspired System Laboratory': ['Phòng thí nghiệm Hệ thống Lấy cảm hứng Sinh học', '생체모사 시스템 연구실'],
+        'Bioinspired System Laboratory': ['Phòng thí nghiệm Hệ thống Mô phỏng Sinh học', '생체모사 시스템 연구실'],
         'Aerospace and Mobility Engineering': ['Kỹ thuật Hàng không Vũ trụ và Di chuyển', '항공우주·모빌리티공학과'],
         'Future Drone Center, Konkuk University': ['Trung tâm Drone Tương lai, Đại học Konkuk', '건국대학교 미래드론센터'],
         '>>Back to Home': ['>> Về trang chủ', '>> 홈으로'],
         'Nature-inspired Robotic Motion': ['Chuyển động Robot Lấy cảm hứng từ Tự nhiên', '자연 모사 로봇 운동'],
-        'Postdoc, Bioinspired System Laboratory': ['Nghiên cứu sau tiến sĩ, Phòng thí nghiệm Hệ thống Lấy cảm hứng Sinh học', '박사후연구원, 생체모방 시스템 연구실'],
+        'Postdoc, Bioinspired System Laboratory': ['Nghiên cứu sau tiến sĩ, Phòng thí nghiệm Hệ thống Mô phỏng Sinh học', '박사후연구원, 생체모방 시스템 연구실'],
         'Konkuk University': ['Đại học Konkuk', '건국대학교'],
         'Seoul, Republic of Korea': ['Seoul, Hàn Quốc', '대한민국 서울'],
         'Supporters and partner institutions': ['Đơn vị tài trợ và đối tác', '후원 및 협력 기관'],
@@ -298,7 +298,7 @@
             'Khánh Nguyễn là nghiên cứu viên sau tiến sĩ BK21 tại Đại học Konkuk, nghiên cứu robot phỏng sinh học bay, bơi và đa phương thức. Anh nhận bằng Tiến sĩ tại Đại học Konkuk năm 2026 và bằng Kỹ sư ngành Kỹ thuật Cơ khí (Hàng không Vũ trụ) tại Trường Đại học Bách khoa TP. Hồ Chí Minh năm 2018. Các giải thưởng của anh gồm Giải Luận án Xuất sắc của Hội Kỹ sư Cơ khí Hàn Quốc (2026).',
             'Khanh Nguyen은 건국대학교 BK21 박사후연구원으로, 생체모방 비행·수중·다중 이동 로봇을 연구하고 있습니다. 2026년 건국대학교에서 박사 학위를, 2018년 호치민시 공과대학교에서 기계공학(항공우주) 공학사 학위를 취득했습니다. 주요 수상 경력으로는 대한기계학회 우수 박사학위논문상(2026)이 있습니다.'],
         ['Bioinspired System Laboratory',
-            '<i class="pv-ic pv-ic-uni"></i>Phòng thí nghiệm Hệ thống Lấy cảm hứng Sinh học<br>Kỹ thuật Hàng không và Di chuyển<br>Trung tâm Drone Tương lai, Đại học Konkuk<br><i class="pv-ic pv-ic-pin"></i>120 Neungdong-ro, Gwangjin-gu<br>Seoul 05029, Hàn Quốc<br>{0}',
+            '<i class="pv-ic pv-ic-uni"></i>Phòng thí nghiệm Hệ thống Mô phỏng Sinh học<br>Kỹ thuật Hàng không và Di chuyển<br>Trung tâm Drone Tương lai, Đại học Konkuk<br><i class="pv-ic pv-ic-pin"></i>120 Neungdong-ro, Gwangjin-gu<br>Seoul 05029, Hàn Quốc<br>{0}',
             '<i class="pv-ic pv-ic-uni"></i>생체모방 시스템 연구실<br>항공·모빌리티공학<br>미래드론센터, 건국대학교<br><i class="pv-ic pv-ic-pin"></i>서울특별시 광진구 능동로 120<br>05029, 대한민국<br>{0}'],
         ['Aerodynamics and flight dynamics of insect-inspired',
             'Khí động lực học và động lực học bay của robot cánh vỗ lấy cảm hứng từ côn trùng, bao gồm bay lơ lửng trên sao Hỏa. Chúng tôi so sánh độ ổn định của hai robot cánh vỗ và nghiên cứu ảnh hưởng của các gợn sóng trên cánh và cơ chế clap-and-fling lên hiệu suất khí động học.',
@@ -530,10 +530,10 @@
         'By citations': ['Theo số trích dẫn', '피인용 기준'],
         'publications in journals in the top 10% of their JCR category': ['bài báo đăng ở tạp chí thuộc top 10% trong nhóm ngành JCR của tạp chí', 'JCR 분야 내 상위 10% 저널에 게재된 논문'],
         'publications in journals in the top 10% of their JCR category (highlighted below on hover)': ['bài báo đăng ở tạp chí thuộc top 10% trong nhóm ngành JCR (sáng lên bên dưới khi rê chuột)', 'JCR 분야 내 상위 10% 저널에 게재된 논문 (아래에서 마우스를 올리면 강조)'],
-        'publication in the top 10% most cited publications worldwide': ['bài báo thuộc nhóm 10% được trích dẫn nhiều nhất thế giới', '전 세계 피인용 상위 10% 논문'],
-        'publication in the top 10% most cited publications worldwide (marked': ['bài báo thuộc nhóm 10% được trích dẫn nhiều nhất thế giới (đánh dấu', '전 세계 피인용 상위 10% 논문 (표시:'],
+        'publication in the top 10% most cited publications worldwide': ['bài báo thuộc nhóm 10% được trích dẫn nhiều nhất thế giới', '전 세계 피인용 상위 10% 논문'],
+        'publication in the top 10% most cited publications worldwide (marked': ['bài báo thuộc nhóm 10% được trích dẫn nhiều nhất thế giới (đánh dấu', '전 세계 피인용 상위 10% 논문 (표시:'],
         'below)': ['bên dưới)', '아래)'],
-        'publications in the top 25% most cited publications worldwide': ['bài báo thuộc nhóm 25% được trích dẫn nhiều nhất thế giới', '전 세계 피인용 상위 25% 논문'],
+        'publications in the top 25% most cited publications worldwide': ['bài báo thuộc nhóm 25% được trích dẫn nhiều nhất thế giới', '전 세계 피인용 상위 25% 논문'],
         'Award': ['Giải thưởng', '수상'],
         'KU Excellent Academic Award, Best PhD Graduate': ['Giải Học thuật Xuất sắc của KU, Nghiên cứu sinh Tiến sĩ Xuất sắc nhất', 'KU 우수 학술상, 최우수 박사 졸업생'],
         'Best Conference Paper Award, ICIUS': ['Giải Bài báo Hội nghị Tốt nhất, ICIUS', '최우수 학회 논문상, ICIUS'],
@@ -551,6 +551,8 @@
         'Download full CV (PDF)': ['Tải CV đầy đủ (PDF)', '전체 CV 다운로드 (PDF)'],
         'Open the CV in a new tab': ['Mở CV trong tab mới', '새 탭에서 CV 열기'],
         'Mechanical Engineering (Aerospace)': ['Kỹ thuật Cơ khí (Hàng không Vũ trụ)', '기계공학 (항공우주)'],
+        'Postdoctoral Researcher': ['Nghiên cứu viên sau tiến sĩ', '박사후연구원'],
+        'Bioinspired System Laboratory': ['Phòng thí nghiệm Hệ thống Mô phỏng Sinh học', '생체모방 시스템 연구실'],
         'Aerospace and Mobility Engineering': ['Kỹ thuật Hàng không Vũ trụ và Di chuyển', '항공우주·모빌리티공학'],
         'Future Drone Center, Konkuk University': ['Trung tâm Drone Tương lai, Đại học Konkuk', '건국대학교 미래드론센터'],
         'Seoul 05029, Republic of Korea': ['Seoul 05029, Hàn Quốc', '대한민국 서울 05029'],
@@ -580,7 +582,7 @@
         ['in Marine Engineering', 'ngành Kỹ thuật Hàng hải', '해양공학 분야'],
         ['in Aerospace Engineering', 'ngành Kỹ thuật Hàng không Vũ trụ', '항공우주공학 분야'],
         ['in Ocean Engineering', 'ngành Kỹ thuật Đại dương', '해양공학 분야'],
-        ['Top 10% most cited publications worldwide', 'Top 10% bài báo được trích dẫn nhiều nhất thế giới', '전 세계 피인용 상위 10% 논문'],
+        ['Top 10% most cited publications worldwide', 'Top 10% bài báo được trích dẫn nhiều nhất thế giới', '전 세계 피인용 상위 10% 논문'],
         ['Highly cited research article', 'Bài báo nghiên cứu được trích dẫn nhiều', '피인용 상위 연구 논문'],
         ['Rank:', 'Hạng:', '순위:']
     ];
@@ -643,6 +645,7 @@
         const entries = isNews ? paragraphs.concat(newsParagraphs) : paragraphs;
         document.querySelectorAll(isHome || isNews ? 'main p' : 'main p.no-translation').forEach((element) => {
             if (element.querySelector('button')) return;
+            if (element.closest('.pv-contact-col')) return; // Contact lines are translated one by one, not as the home-page block
             const english = element.innerHTML;
             const text = clean(element);
             if (element.classList.contains('italic')) {
