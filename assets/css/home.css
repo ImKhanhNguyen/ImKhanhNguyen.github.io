@@ -2481,3 +2481,16 @@ html[data-theme="dark"] .pv-aw-band { background: #33291f !important; }
 html[data-theme="dark"] .pv-jc-btn { border-color: #5b7c80; color: #e6e3e3; }
 html[data-theme="dark"] .pv-jc-btn:hover:not(:disabled) { background: #5fd0c5; border-color: #5fd0c5; color: #0f2a2d; }
 @media (max-width: 700px) { .pv-jc-track > a, .pv-jc-track > span { flex-basis: calc((100% - 12px) / 2); } }
+
+/* Mobile header: menu button on the left edge of the page content, search / language / mode on the right edge; some space above the logo */
+@media (max-width: 760px) {
+  header.site-header .custom-background {
+    padding-top: 12px !important;
+    padding-bottom: 10px !important; /* the grey line sits below the red underline of the current page, not through it */
+    padding-left: calc((100% - min(var(--layout-width), var(--layout-max-width))) / 2) !important;
+    padding-right: calc((100% - min(var(--layout-width), var(--layout-max-width))) / 2) !important;
+  }
+  header.site-header .custom-background > .pv-menu-btn { margin-left: -4px !important; }
+  header.site-header .custom-background .pv-search-btn { margin-right: -2px !important; }
+  header.site-header .custom-background .logo-section { margin-left: 2px !important; }
+}

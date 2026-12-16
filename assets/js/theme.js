@@ -43,11 +43,14 @@
 // CV link: always fetch the newest PDF instead of a copy cached or saved on the phone.
 (() => {
     document.addEventListener('click', (event) => {
-        const link = event.target.closest && event.target.closest('a[href*="CV_Nguyen_Full.pdf"]');
+        const link = event.target.closest && event.target.closest('a[href*="CV_Nguyen_Full"]');
         if (!link) return;
         const now = new Date();
-        link.setAttribute('href', 'assets/docs/CV_Nguyen_Full.pdf?v=' + now.getTime()); // new URL, so no cache
-        link.setAttribute('download', 'CV_Khanh_Nguyen.pdf');                           // same name every time
+        const file = (link.getAttribute('href').split('?')[0].match(/CV_Nguyen_Full(_vi|_ko)?\.pdf$/) || [])[0];
+        if (!file) return;
+        const suffix = (file.match(/_(vi|ko)\.pdf$/) || [])[1];
+        link.setAttribute('href', 'assets/docs/' + file + '?v=' + now.getTime());       // new URL, so no cache
+        link.setAttribute('download', 'CV_Khanh_Nguyen' + (suffix ? '_' + suffix : '') + '.pdf'); // same name every time
     }, true);
 })();
 

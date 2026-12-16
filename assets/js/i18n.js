@@ -40,8 +40,8 @@
         'Ongoing': ['Đang thực hiện', '진행 중'],
         'Completed': ['Đã hoàn thành', '완료'],
         'Proposed': ['Đang đề xuất', '신청 예정'],
-        'Ansys sponsorship for the FSAE team': ['Ansys tài trợ đội đua FSAE', 'Ansys의 FSAE 팀 후원'],
-        'BK21 postdoctoral fellowship': ['Học bổng sau tiến sĩ BK21', 'BK21 박사후연구원'],
+        'Ansys sponsorship for the FSAE team': ['Ansys tài trợ cho đội đua xe công thức sinh viên (Formula SAE)', '포뮬러 SAE 학생팀(Formula SAE)에 대한 Ansys 후원'],
+        'BK21 postdoctoral fellowship': ['Học bổng sau tiến sĩ Brain Korea 21 (BK21)', '두뇌한국21(BK21) 박사후연구원 펠로십'],
         'Ph.D. from Konkuk University': ['Bằng Tiến sĩ tại Đại học Konkuk', '건국대학교 박사 학위'],
         'This year’s news': ['Tin trong năm', '올해의 소식'],
         'Grants': ['Đề tài tài trợ', '연구 과제'],
@@ -90,7 +90,7 @@
         'publications in the top 25% most cited publications worldwide': ['bài báo thuộc nhóm 25% được trích dẫn nhiều nhất thế giới', '전 세계 피인용 상위 25% 논문'],
         'publication in the top 10% most cited publications worldwide': ['bài báo thuộc nhóm 10% được trích dẫn nhiều nhất thế giới', '전 세계 피인용 상위 10% 논문'],
         'Source: SciVal, out of 9 publications': ['Nguồn: SciVal, trên tổng số 9 bài', '출처: SciVal, 전체 9편 중'],
-        'CV': ['CV', '이력서'],
+        'CV': ['Lý lịch khoa học', '이력서'],
         'CONTACT': ['LIÊN HỆ', '연락처'],
         'Contact →': ['Liên hệ →', '연락처 →'],
         'Curriculum Vitae': ['Lý lịch khoa học', '이력서'],
@@ -211,8 +211,8 @@
             'CFD và động lực học bay · DAPA và Cơ quan Phát triển Quốc phòng · Chủ nhiệm: Hoon Cheol Park',
             'CFD 및 비행 동역학 · 방위사업청·국방과학연구소 · 연구책임자: 박훈철'],
         ['Started as a BK21 postdoctoral fellow',
-            'Bắt đầu làm nghiên cứu viên sau tiến sĩ BK21 tại Đại học Konkuk.',
-            '건국대학교 BK21 박사후연구원으로 부임했습니다.'],
+            'Bắt đầu làm nghiên cứu viên sau tiến sĩ Brain Korea 21 (BK21) tại Đại học Konkuk.',
+            '건국대학교 두뇌한국21(BK21) 박사후연구원으로 부임했습니다.'],
         ['Received the Ph.D. degree from Konkuk',
             'Nhận bằng Tiến sĩ tại Đại học Konkuk dưới sự hướng dẫn của GS. Hoon Cheol Park.',
             '박훈철 교수의 지도로 건국대학교에서 박사 학위를 취득했습니다.'],
@@ -493,10 +493,11 @@
     // Journal and conference names (VIE and KOR). "journals" apply everywhere; "conferences" only in the Publications list
     // (the other texts already spell the conference names out by hand).
     const journals = [
-        ['Journal of Advanced Research in Fluid Mechanics and Thermal Sciences', 'Tạp chí Nghiên cứu Tiên tiến về Cơ học Chất lưu và Khoa học Nhiệt', '유체역학 및 열과학 첨단연구 저널'],
-        ['Journal of Aeronautics, Astronautics and Aviation', 'Tạp chí Hàng không, Vũ trụ và Vận tải Hàng không', '항공·우주·항공운송 저널'],
-        ['Aerospace Science and Technology', 'Khoa học và Công nghệ Hàng không Vũ trụ', '항공우주 과학기술'],
-        ['Ocean Engineering', 'Kỹ thuật Đại dương', '해양공학']
+        ['Journal of Advanced Research in Fluid Mechanics and Thermal Sciences', 'Tạp chí Nghiên cứu Tiên tiến về Cơ học Chất lưu và Khoa học Nhiệt', '유체역학 및 열과학 첨단연구 저널', 'J. Adv. Res. Fluid Mech.'],
+        ['Journal of Aeronautics, Astronautics and Aviation', 'Tạp chí Hàng không, Vũ trụ và Vận tải Hàng không', '항공·우주·항공운송 저널', 'J. Aeronaut. Astronaut. Aviat.'],
+        ['Aerospace Science and Technology', 'Khoa học và Công nghệ Hàng không Vũ trụ', '항공우주 과학기술', 'Aerosp. Sci. Technol.'],
+        ['Acta Astronautica', 'Tạp chí Du hành Vũ trụ', '우주항공학 저널', 'Acta Astronautica'],
+        ['Ocean Engineering', 'Kỹ thuật Đại dương', '해양공학', 'Ocean Eng.']
     ];
     const conferences = [
         ['Proceedings of the Korean Society of Mechanical Engineers Annual Meeting', 'Kỷ yếu Hội nghị thường niên Hội Kỹ sư Cơ khí Hàn Quốc', '대한기계학회 연차학술대회 논문집'],
@@ -506,11 +507,83 @@
     const renameVenues = (text, lang, list) => {
         if (lang === 'en') return text;
         let result = text.replace(/JCR Ocean Engineering/g, 'JCR Ocean\u0001Engineering');
-        list.forEach(([english, vi, ko]) => { result = result.split(english).join(lang === 'vi' ? vi : ko); });
+        // Proper names: the translation first, then the original name or abbreviation in brackets.
+        const tokens = [];
+        list.forEach(([english, vi, ko, abbr], i) => {
+            const local = lang === 'vi' ? vi : ko;
+            const token = `\u0002${i}\u0003`;
+            tokens.push([token, abbr ? `${local} (${abbr})` : local]);
+            result = result.split(english).join(token);
+            if (abbr && abbr !== english) result = result.split(abbr).join(token);
+            if (abbr && english !== 'Ocean Engineering') {
+                result = result.replace(new RegExp(local.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?! \\()', 'g'), token);
+            }
+        });
+        tokens.forEach(([token, label]) => { result = result.split(token).join(label); });
         return result.replace(/\u0001/g, ' ');
     };
     const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const places = { 'South Korea': ['Hàn Quốc', '대한민국'], 'Tokushima, Japan': ['Tokushima, Nhật Bản', '일본 도쿠시마'] };
+    // Whole text pieces (exact match after trimming) that sit outside the paragraphs and labels above.
+    const exact = {
+        'By journal': ['Theo tạp chí', '저널 기준'],
+        'By citations': ['Theo số trích dẫn', '피인용 기준'],
+        'publications in journals in the top 10% of their JCR category': ['bài báo đăng ở tạp chí thuộc top 10% trong nhóm ngành JCR của tạp chí', 'JCR 분야 내 상위 10% 저널에 게재된 논문'],
+        'publications in journals in the top 10% of their JCR category (highlighted below on hover)': ['bài báo đăng ở tạp chí thuộc top 10% trong nhóm ngành JCR (sáng lên bên dưới khi rê chuột)', 'JCR 분야 내 상위 10% 저널에 게재된 논문 (아래에서 마우스를 올리면 강조)'],
+        'publication in the top 10% most cited publications worldwide': ['bài báo thuộc nhóm 10% được trích dẫn nhiều nhất thế giới', '전 세계 피인용 상위 10% 논문'],
+        'publication in the top 10% most cited publications worldwide (marked': ['bài báo thuộc nhóm 10% được trích dẫn nhiều nhất thế giới (đánh dấu', '전 세계 피인용 상위 10% 논문 (표시:'],
+        'below)': ['bên dưới)', '아래)'],
+        'publications in the top 25% most cited publications worldwide': ['bài báo thuộc nhóm 25% được trích dẫn nhiều nhất thế giới', '전 세계 피인용 상위 25% 논문'],
+        'Award': ['Giải thưởng', '수상'],
+        'KU Excellent Academic Award, Best PhD Graduate': ['Giải Học thuật Xuất sắc của KU, Nghiên cứu sinh Tiến sĩ Xuất sắc nhất', 'KU 우수 학술상, 최우수 박사 졸업생'],
+        'Best Conference Paper Award, ICIUS': ['Giải Bài báo Hội nghị Tốt nhất, ICIUS', '최우수 학회 논문상, ICIUS'],
+        'Best Conference Paper Award, KSAS': ['Giải Bài báo Hội nghị Tốt nhất, KSAS', '최우수 학회 논문상, KSAS'],
+        'Outstanding Dissertation Award, Korean Society of Mechanical Engineers (Bioengineering Division)': ['Giải Luận án Xuất sắc, Hội Kỹ sư Cơ khí Hàn Quốc (Phân ban Kỹ thuật Sinh học)', '우수 학위논문상, 대한기계학회 (바이오공학부문)'],
+        'Ansys sponsorship for the FSAE team': ['Ansys tài trợ cho đội đua xe công thức sinh viên (Formula SAE)', '포뮬러 SAE 학생팀(Formula SAE)에 대한 Ansys 후원'],
+        'BK21 postdoctoral fellowship': ['Học bổng sau tiến sĩ Brain Korea 21 (BK21)', '두뇌한국21(BK21) 박사후연구원 펠로십'],
+        'Ph.D. from Konkuk University': ['Bằng Tiến sĩ tại Đại học Konkuk', '건국대학교 박사 학위'],
+        'Aerosp. Sci. Technol.': ['Khoa học và Công nghệ Hàng không Vũ trụ (Aerosp. Sci. Technol.)', '항공우주 과학기술 (Aerosp. Sci. Technol.)'],
+        'J. Aeronaut. Astronaut. Aviat.': ['Tạp chí Hàng không, Vũ trụ và Vận tải Hàng không (J. Aeronaut. Astronaut. Aviat.)', '항공·우주·항공운송 저널 (J. Aeronaut. Astronaut. Aviat.)'],
+        'J. Adv. Res. Fluid Mech.': ['Tạp chí Nghiên cứu Tiên tiến về Cơ học Chất lưu (J. Adv. Res. Fluid Mech.)', '유체역학 첨단연구 저널 (J. Adv. Res. Fluid Mech.)'],
+        'Aerial': ['Trên không', '공중'],
+        'Aquatic': ['Dưới nước', '수중'],
+        'Multi-modal': ['Đa phương thức', '다중 모드'],
+        'Download full CV (PDF)': ['Tải CV đầy đủ (PDF)', '전체 CV 다운로드 (PDF)'],
+        'Open the CV in a new tab': ['Mở CV trong tab mới', '새 탭에서 CV 열기'],
+        'Mechanical Engineering (Aerospace)': ['Kỹ thuật Cơ khí (Hàng không Vũ trụ)', '기계공학 (항공우주)'],
+        'Aerospace and Mobility Engineering': ['Kỹ thuật Hàng không Vũ trụ và Di chuyển', '항공우주·모빌리티공학'],
+        'Future Drone Center, Konkuk University': ['Trung tâm Drone Tương lai, Đại học Konkuk', '건국대학교 미래드론센터'],
+        'Seoul 05029, Republic of Korea': ['Seoul 05029, Hàn Quốc', '대한민국 서울 05029'],
+        '120 Neungdong-ro, Gwangjin-gu': ['120 Neungdong-ro, quận Gwangjin', '광진구 능동로 120'],
+        'Unsteady fluid dynamics of oscillating foils': ['Động lực học chất lưu không ổn định của các cánh dao động', '진동 포일의 비정상 유체역학'],
+        'Development of a biomimetic underwater robot platform': ['Phát triển nền tảng robot dưới nước mô phỏng sinh học', '생체모방 수중 로봇 플랫폼 개발'],
+        'Flapping-Wing Aerodynamics, Stability and Control in Low-Air Density, Low-Gravity Environments': ['Khí động học, ổn định và điều khiển cánh vỗ trong môi trường mật độ không khí thấp, trọng lực thấp', '저밀도·저중력 환경에서의 날갯짓 공기역학, 안정성 및 제어'],
+        'Mars Atmospheric Flying Robot Laboratory': ['Phòng thí nghiệm Robot bay trong khí quyển sao Hỏa', '화성 대기 비행 로봇 연구실'],
+        'Development of key technologies for a flying-fish-inspired robot': ['Phát triển các công nghệ cốt lõi cho robot lấy cảm hứng từ cá chuồn', '날치 모사 로봇 핵심 기술 개발'],
+        'Vortex Physics-driven Flight Innovation': ['Đổi mới bay dựa trên vật lý xoáy', '와류 물리 기반 비행 혁신'],
+        'Basic study for flapping-wing micro air vehicles': ['Nghiên cứu cơ bản về phương tiện bay siêu nhỏ cánh vỗ', '날갯짓 초소형 비행체 기초 연구']
+    };
+    // "Mar 2023 – Feb 2028" / "Jan 2026 – present" on the Research page.
+    const rangeMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const dateRangeEntry = (text) => {
+        const m = text.match(/^([A-Z][a-z]{2}) (\d{4}) [–-] (?:([A-Z][a-z]{2}) (\d{4})|present)$/);
+        if (!m || rangeMonths.indexOf(m[1]) < 0 || (m[3] && rangeMonths.indexOf(m[3]) < 0)) return null;
+        const a = rangeMonths.indexOf(m[1]) + 1;
+        const b = m[3] ? rangeMonths.indexOf(m[3]) + 1 : 0;
+        return [text,
+            `Tháng ${a}/${m[2]} – ` + (b ? `Tháng ${b}/${m[4]}` : 'nay'),
+            `${m[2]}년 ${a}월 – ` + (b ? `${m[4]}년 ${b}월` : '현재')];
+    };
+    // Short phrases inside the citations on the Publications page (journal names are handled by renameVenues).
+    const pubPhrases = [
+        ['in Marine Engineering and Ocean Engineering', 'ngành Kỹ thuật Hàng hải và Kỹ thuật Đại dương', '해양공학 및 해양플랜트 분야'],
+        ['in Marine Engineering', 'ngành Kỹ thuật Hàng hải', '해양공학 분야'],
+        ['in Aerospace Engineering', 'ngành Kỹ thuật Hàng không Vũ trụ', '항공우주공학 분야'],
+        ['in Ocean Engineering', 'ngành Kỹ thuật Đại dương', '해양공학 분야'],
+        ['Top 10% most cited publications worldwide', 'Top 10% bài báo được trích dẫn nhiều nhất thế giới', '전 세계 피인용 상위 10% 논문'],
+        ['Highly cited research article', 'Bài báo nghiên cứu được trích dẫn nhiều', '피인용 상위 연구 논문'],
+        ['Rank:', 'Hạng:', '순위:']
+    ];
 
 
     // Paper titles shown in Vietnamese on the Home and News pages (VIE only). Key = English title, case ignored.
@@ -606,7 +679,8 @@
         while ((node = walker.nextNode())) {
             const text = node.nodeValue.replace(/\s+/g, ' ').trim();
             if (!text) continue;
-            const entry = texts.find(([start]) => text.startsWith(start)) || journals.find(([name]) => text === name);
+            const entry = (exact[text] ? [text, exact[text][0], exact[text][1]] : null) || dateRangeEntry(text)
+                || texts.find(([start]) => text.startsWith(start)) || (() => { const j = journals.find(([name]) => text === name); return j ? [j[0], `${j[1]} (${j[3]})`, `${j[2]} (${j[3]})`] : null; })();
             if (!entry) continue;
             textItems.push({ node, english: node.nodeValue, entry, open: text.endsWith('(') });
         }
@@ -632,7 +706,9 @@
                 if (n.parentNode.tagName === 'U') return;
                 if (!pubOriginal.has(n)) pubOriginal.set(n, n.nodeValue);
                 const original = pubOriginal.get(n);
-                n.nodeValue = renameVenues(original, currentLang, journals.concat(conferences));
+                let phrased = original;
+                if (currentLang !== 'en') pubPhrases.forEach(([english, vi, ko]) => { phrased = phrased.split(english).join(currentLang === 'vi' ? vi : ko); });
+                n.nodeValue = renameVenues(phrased, currentLang, journals.concat(conferences));
             });
             // Paper titles in the list (Vietnamese only).
             document.querySelectorAll('#journal-publications-list a u, #conference-publications-list a u').forEach((u) => {
@@ -663,6 +739,20 @@
             } });
             moreButton.dataset.original = JSON.stringify(original);
         }
+        // Funder logos: the name shown on hover (title) and read aloud (alt).
+        const funderNames = {
+            'National Research Foundation of Korea (NRF)': ['Quỹ Nghiên cứu Quốc gia Hàn Quốc (NRF)', '한국연구재단 (NRF)'],
+            'Ministry of Science and ICT (MSIT)': ['Bộ Khoa học và ICT (MSIT)', '과학기술정보통신부 (MSIT)'],
+            'Brain Korea 21 FOUR (BK21)': ['Chương trình Brain Korea 21 giai đoạn 4 (BK21 FOUR)', '4단계 두뇌한국21 사업 (BK21 FOUR)'],
+            'Defense Acquisition Program Administration (DAPA)': ['Cục Quản lý Chương trình Mua sắm Quốc phòng (DAPA)', '방위사업청 (DAPA)'],
+            'Agency for Defense Development (ADD)': ['Cơ quan Phát triển Quốc phòng (ADD)', '국방과학연구소 (ADD)'],
+            'Korea Research Institute for Defense Technology Planning and Advancement (KRIT)': ['Viện Nghiên cứu Hoạch định và Phát triển Công nghệ Quốc phòng Hàn Quốc (KRIT)', '국방기술진흥연구소 (KRIT)'],
+            'Ho Chi Minh City University of Technology (HCMUT)': ['Trường Đại học Bách khoa TP. Hồ Chí Minh (HCMUT)', '호치민시 공과대학교 (HCMUT)'],
+            'High Performance Computing Center (HPCC), HCMUT': ['Trung tâm Tính toán Hiệu năng cao (HPCC), HCMUT', '고성능 컴퓨팅 센터 (HPCC), HCMUT'],
+            'Faculty of Transportation Engineering, HCMUT': ['Khoa Kỹ thuật Giao thông, HCMUT', 'HCMUT 교통공학부'],
+            'ISAE-ENSMA, Poitiers, France': ['ISAE-ENSMA, Poitiers, Pháp', 'ISAE-ENSMA, 프랑스 푸아티에']
+        };
+        const funderImages = Array.from(document.querySelectorAll('.funder img')).map((img) => ({ img, en: img.getAttribute('title') || img.alt }));
         const switcher = document.createElement('div');
         switcher.className = 'lang-switch';
 
@@ -682,10 +772,23 @@
                 node.nodeValue = lang === 'en' ? english : lead + entry[lang === 'vi' ? 1 : 2] + (open ? ' (' : '') + trail;
             });
             currentLang = lang;
+            funderImages.forEach(({ img, en }) => {
+                const names = funderNames[en];
+                const text = lang === 'en' || !names ? en : names[lang === 'vi' ? 0 : 1];
+                img.setAttribute('title', text);
+                img.alt = text;
+            });
             translatePublications();
             document.documentElement.lang = lang;
             // Only offer the languages that are not currently shown.
             switcher.querySelectorAll('button').forEach((b) => { b.hidden = b.dataset.lang === lang; });
+            // Language names are written in the language of the page.
+            const langNames = {
+                en: { en: 'ENG', vi: 'VIE', ko: 'KOR' },
+                vi: { en: 'Tiếng Anh', vi: 'Tiếng Việt', ko: 'Tiếng Hàn' },
+                ko: { en: '영어', vi: '베트남어', ko: '한국어' }
+            };
+            switcher.querySelectorAll('button').forEach((b) => { b.textContent = langNames[lang][b.dataset.lang]; });
         };
 
         ['journal-publications-list', 'conference-publications-list'].forEach((id) => {
@@ -701,6 +804,12 @@
             button.addEventListener('click', () => {
                 apply(lang);
                 try { localStorage.setItem(KEY, lang); } catch (error) { /* ignore */ }
+                // Every language has its own shareable link: ?lang=vi / ?lang=ko / ?lang=en
+                try {
+                    const url = new URL(window.location.href);
+                    url.searchParams.set('lang', lang);
+                    window.history.replaceState(null, '', url.toString());
+                } catch (error) { /* ignore */ }
             });
             switcher.appendChild(button);
         });
@@ -711,8 +820,24 @@
             return box;
         })()).appendChild(switcher);
 
+        // The link decides the language (?lang=vi); otherwise the last choice on this browser; otherwise English.
         let saved = 'en';
         try { saved = localStorage.getItem(KEY) || 'en'; } catch (error) { /* ignore */ }
+        let fromLink = '';
+        try { fromLink = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase(); } catch (error) { /* ignore */ }
+        if (['en', 'vi', 'ko'].includes(fromLink)) saved = fromLink;
         apply(['vi', 'ko'].includes(saved) ? saved : 'en');
+
+        // Keep the language when moving to another page of the site by a link.
+        document.addEventListener('click', (event) => {
+            const link = event.target.closest && event.target.closest('a[href]');
+            if (!link || currentLang === 'en') return;
+            try {
+                const url = new URL(link.getAttribute('href'), window.location.href);
+                if (url.origin !== window.location.origin || !/\.html?$|\/$/.test(url.pathname)) return;
+                url.searchParams.set('lang', currentLang);
+                link.href = url.toString();
+            } catch (error) { /* ignore */ }
+        }, true);
     });
 })();
