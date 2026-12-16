@@ -404,9 +404,9 @@ document.addEventListener('DOMContentLoaded', () => {
         .sort((a, b) => a[0].localeCompare(b[0]));
 
     const about = {
-        en: ['Nature-inspired Robotic Motion', 'NaRoM is the personal research website of Khanh Nguyen, on bioinspired flapping-wing, aquatic and multi-modal robots. It is separate from any laboratory or supervisor website.', 'Contact', 'Republic of Korea'],
-        vi: ['Chuy\u1ec3n \u0111\u1ed9ng Robot L\u1ea5y c\u1ea3m h\u1ee9ng t\u1eeb T\u1ef1 nhi\u00ean', 'NaRoM l\u00e0 trang web nghi\u00ean c\u1ee9u c\u00e1 nh\u00e2n c\u1ee7a Nguy\u1ec5n Kh\u00e1nh, v\u1ec1 robot ph\u1ecfng sinh h\u1ecdc bay c\u00e1nh v\u1ed7, b\u01a1i d\u01b0\u1edbi n\u01b0\u1edbc v\u00e0 \u0111a ph\u01b0\u01a1ng th\u1ee9c. \u0110\u00e2y l\u00e0 trang ri\u00eang, t\u00e1ch bi\u1ec7t v\u1edbi trang web c\u1ee7a ph\u00f2ng th\u00ed nghi\u1ec7m ho\u1eb7c gi\u00e1o s\u01b0 h\u01b0\u1edbng d\u1eabn.', 'Li\u00ean h\u1ec7', 'H\u00e0n Qu\u1ed1c'],
-        ko: ['\uc790\uc5f0 \ubaa8\ubc29 \ub85c\ubd07 \uc6b4\ub3d9', 'NaRoM\uc740 Khanh Nguyen\uc758 \uac1c\uc778 \uc5f0\uad6c \uc6f9\uc0ac\uc774\ud2b8\ub85c, \uc0dd\uccb4\ubaa8\ubc29 \ub0a0\uac2f\uc9d3\u00b7\uc218\uc911\u00b7\ub2e4\uc911 \uc774\ub3d9 \ub85c\ubd07\uc744 \ub2e4\ub8f9\ub2c8\ub2e4. \uc5f0\uad6c\uc2e4\uc774\ub098 \uc9c0\ub3c4\uad50\uc218\uc758 \uc6f9\uc0ac\uc774\ud2b8\uc640\ub294 \ubcc4\uac1c\uc785\ub2c8\ub2e4.', '\uc5f0\ub77d\ucc98', '\ub300\ud55c\ubbfc\uad6d']
+        en: ['Nature-inspired Robotic Motion', 'NaRoM is the personal research website of Khanh Nguyen, on bioinspired flapping-wing, aquatic and multi-modal robots.', 'Contact', 'Republic of Korea'],
+        vi: ['Chuy\u1ec3n \u0111\u1ed9ng Robot L\u1ea5y c\u1ea3m h\u1ee9ng t\u1eeb T\u1ef1 nhi\u00ean', 'NaRoM l\u00e0 trang web nghi\u00ean c\u1ee9u c\u00e1 nh\u00e2n c\u1ee7a Nguy\u1ec5n Kh\u00e1nh, v\u1ec1 robot ph\u1ecfng sinh h\u1ecdc bay c\u00e1nh v\u1ed7, b\u01a1i d\u01b0\u1edbi n\u01b0\u1edbc v\u00e0 \u0111a ph\u01b0\u01a1ng th\u1ee9c.', 'Li\u00ean h\u1ec7', 'H\u00e0n Qu\u1ed1c'],
+        ko: ['\uc790\uc5f0 \ubaa8\ubc29 \ub85c\ubd07 \uc6b4\ub3d9', 'NaRoM\uc740 Khanh Nguyen\uc758 \uac1c\uc778 \uc5f0\uad6c \uc6f9\uc0ac\uc774\ud2b8\ub85c, \uc0dd\uccb4\ubaa8\ubc29 \ub0a0\uac2f\uc9d3\u00b7\uc218\uc911\u00b7\ub2e4\uc911 \uc774\ub3d9 \ub85c\ubd07\uc744 \ub2e4\ub8f9\ub2c8\ub2e4.', '\uc5f0\ub77d\ucc98', '\ub300\ud55c\ubbfc\uad6d']
     };
     const footer = document.createElement('div');
     footer.className = 'pv-foot';
@@ -910,3 +910,40 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.fonts) document.fonts.ready.then(draw);
     if (window.ResizeObserver) new ResizeObserver(draw).observe(name); // the logo font arrives later
 });
+
+// Touch screens: a tap counts as a mouse hover. Every ":hover" rule in the site's own style sheets is copied
+// with an ".is-hover" class, and the elements under the finger (and their parents) get that class until the next tap.
+(function () {
+    function enableTouchHover() {
+        if (window.__pvTouchHover) return;
+        window.__pvTouchHover = true;
+        function copyRules(rules, parent) {
+            var list = Array.prototype.slice.call(rules);
+            list.forEach(function (rule) {
+                try {
+                    if (rule.cssRules && rule.type !== 1) { // @media, @supports: go inside
+                        copyRules(rule.cssRules, rule);
+                    } else if (rule.selectorText && rule.selectorText.indexOf(':hover') !== -1) {
+                        var copy = rule.cssText.replace(/:hover/g, '.is-hover');
+                        (parent && parent.insertRule ? parent : rule.parentStyleSheet).insertRule(copy, (parent && parent.cssRules ? parent.cssRules : rule.parentStyleSheet.cssRules).length);
+                    }
+                } catch (error) { /* ignore a rule that cannot be copied */ }
+            });
+        }
+        Array.prototype.slice.call(document.styleSheets).forEach(function (sheet) {
+            try { copyRules(sheet.cssRules, null); } catch (error) { /* style sheet from another site */ }
+        });
+        var marked = [];
+        function clear() { marked.forEach(function (el) { el.classList.remove('is-hover'); }); marked = []; }
+        document.addEventListener('touchstart', function (event) {
+            clear();
+            var el = event.target;
+            while (el && el.nodeType === 1) { el.classList.add('is-hover'); marked.push(el); el = el.parentElement; }
+        }, { passive: true });
+    }
+    window.__pvEnableTouchHover = enableTouchHover;
+    if (window.matchMedia && window.matchMedia('(hover: none)').matches) {
+        if (document.readyState === 'complete') enableTouchHover();
+        else window.addEventListener('load', enableTouchHover);
+    }
+})();

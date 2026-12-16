@@ -2635,3 +2635,12 @@ html:not([data-theme="dark"]) .pv-chartbox.pv-gs { background: #f2f4f8 !importan
 html:not([data-theme="dark"]) .pv-aw-band { background: #eef1f5 !important; margin-bottom: 34px !important; }
 html:not([data-theme="dark"]) .pv-news-band { background: #f6ecee !important; margin-bottom: 0 !important; }
 html:not([data-theme="dark"]) .pv-news-band .pv-trend-item { border-left-color: #e0c9ce !important; }
+/* CV on phones: download button stays, pages are drawn larger and can be panned; A-/A+ change the zoom */
+.pv.pv-cv-m .pv-cv-dl { display: inline-block !important; }
+.pv-cv-tools { display: none; }
+.pv.pv-cv-m .pv-cv-tools { display: flex; gap: 8px; margin: 6px 0 0; }
+.pv-cv-tools button { min-width: 44px; height: 34px; padding: 0 10px; font: 600 0.85rem 'Roboto', sans-serif; color: #222; background: #ffffff; border: 1px solid #c5ccd4; border-radius: 4px; cursor: pointer; }
+.pv-cv-tools button:active, .pv-cv-tools button.is-hover { background: #750014; border-color: #750014; color: #ffffff; }
+html[data-theme="dark"] .pv-cv-tools button { color: #f1f1f1; background: #2b3544; border-color: #4b5159; }
+.pv.pv-cv-m .pv-cv-pages { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pv.pv-cv-m .pv-cv-pages canvas { max-width: none; width: auto; }
