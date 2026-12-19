@@ -1,0 +1,35 @@
+name: Update visitor map
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"     # every 5 minutes (GitHub may run it late)
+  workflow_dispatch:           # also runnable by hand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-visitors
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the visitor numbers from GoatCounter
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: python3 scripts/update_visitors.py
+      - name: Commit the new numbers
+        run: |
+          if [ -z "$(git status --porcelain -- assets/data/visitors.json)" ]; then
+            echo "Nothing to commit."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/data/visitors.json
+            git commit -m "Update visitor map"
+            git pull --rebase
+            git push
+          fi
