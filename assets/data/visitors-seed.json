@@ -1,10 +1,9 @@
 {
- "note": "Earlier visitors typed in by hand (from the old mapmyvisitors list, places looked up from the IP addresses; no IP addresses are stored here). One line per place: name = what the tooltip shows, count = number of visitors, lat and lon = coordinates. Without lat/lon, give code = two-letter country code and the dot goes to the middle of the country. The live numbers from GoatCounter are added on top.",
+ "note": "Earlier visitors typed in by hand (the site owner own IPs are left out; an optional detail field, such as a university name is shown when a country is opened) (from the old mapmyvisitors list, places looked up from the IP addresses; no IP addresses are stored here). One line per place: name = what the tooltip shows, count = number of visitors, lat and lon = coordinates. Without lat/lon, give code = two-letter country code and the dot goes to the middle of the country. The live numbers from GoatCounter are added on top.",
  "countries": [
-  { "name": "Seoul, South Korea", "code": "KR", "lat": 37.5663, "lon": 126.9772, "count": 4 },
+  { "name": "Seoul, South Korea", "code": "KR", "lat": 37.5663, "lon": 126.9772, "count": 3 },
   { "name": "Nghi Son, Vietnam", "code": "VN", "lat": 19.2884, "lon": 105.7985, "count": 3 },
   { "name": "Hanoi, Vietnam", "code": "VN", "lat": 21.0244, "lon": 105.8415, "count": 2 },
-  { "name": "Seongnam, South Korea", "code": "KR", "lat": 37.4206, "lon": 127.1267, "count": 2 },
   { "name": "Brussels, Belgium", "code": "BE", "lat": 50.85, "lon": 4.35, "count": 1 },
   { "name": "Chungju, South Korea", "code": "KR", "lat": 36.9667, "lon": 127.95, "count": 1 },
   { "name": "Dak Nong, Vietnam", "code": "VN", "lat": 11.7833, "lon": 107.433, "count": 1 },
