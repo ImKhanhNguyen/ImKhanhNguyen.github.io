@@ -1,4 +1,11 @@
 {
- "total": 0,
- "countries": []
+ "total": 3,
+ "countries": [
+  {
+   "code": "KR",
+   "name": "South Korea",
+   "count": 3
+  }
+ ],
+ "updated": "2026-12-19T12:00:00Z"
 }
