@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <link rel="stylesheet" href="assets/css/styles.css?v=20270105w">
-    <link rel="stylesheet" href="assets/css/home.css?v=20270105w">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20270105z">
+    <link rel="stylesheet" href="assets/css/home.css?v=20270105z">
     <style>
         /* Desktop: map in the left column, bottom aligned with "See more" */
         .column-layout > .main-column { grid-column: 1; grid-row: 1; }
@@ -22,8 +22,8 @@
             .visitor-map { justify-self: center; margin-top: 30px; }
         }
     </style>
-    <script src="assets/js/theme.js?v=20270105w"></script>
-    <script src="assets/js/i18n.js?v=20270105w"></script>
+    <script src="assets/js/theme.js?v=20270105z"></script>
+    <script src="assets/js/i18n.js?v=20270105z"></script>
 </head>
 
 
@@ -119,7 +119,7 @@
     rows.forEach(function (r, i) { var bar = r.querySelector('.pv-st-track i'); if (bar) bar.style.width = (vals[i] / max * 100) + '%'; });
   });
 })();
-</script><script src="assets/js/journals.js?v=20270105w"></script>
+</script><script src="assets/js/journals.js?v=20270105z"></script>
       </div>
       </div>
     </div>
@@ -286,8 +286,7 @@
     <hr style="margin-top: 0px;margin-bottom: 20px;">
     <div class="bottom-meta">
     <div class="footer-logos"><img class="ku-seal-bottom" src="assets/images/Konkuk_University_seal.png" alt="Konkuk University seal">
-    <div class="pv-visit pv-visit-footer"><script>/* count visitors on the published site only, not on localhost or a local file */
-      if (!/^(localhost|127\.|\[::1\]|$)/.test(location.hostname)) document.write('<script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=ffffff&w=220&t=tt&d=fUs7guW67dOK0naT1ik2-G2M6OArXA1NUcZeNYxjAOM"><\/script>');</script></div></div>
+    <div class="pv-visit pv-visit-footer"></div></div>
     
     <div class="bottom-info" >
     <p>Khanh Nguyen</p>
@@ -318,5 +317,8 @@
     </div>
 
 </div>
+<script>/* GoatCounter visit counter: published site only, not localhost or a local file */
+if (!/^(localhost|127\.|\[::1\]|$)/.test(location.hostname)) { var gc = document.createElement("script"); gc.async = true; gc.src = "//gc.zgo.at/count.js"; gc.setAttribute("data-goatcounter", "https://imkhanhnguyen.goatcounter.com/count"); document.head.appendChild(gc); }</script>
+<script src="assets/js/visitor-map.js?v=20270105z" defer></script>
 </body>
 </html>
