@@ -1,0 +1,22 @@
+{
+ "note": "Earlier visitors typed in by hand (from the old mapmyvisitors list, places looked up from the IP addresses; no IP addresses are stored here). One line per place: name = what the tooltip shows, count = number of visitors, lat and lon = coordinates. Without lat/lon, give code = two-letter country code and the dot goes to the middle of the country. The live numbers from GoatCounter are added on top.",
+ "countries": [
+  { "name": "Seoul, South Korea", "code": "KR", "lat": 37.5663, "lon": 126.9772, "count": 4 },
+  { "name": "Nghi Son, Vietnam", "code": "VN", "lat": 19.2884, "lon": 105.7985, "count": 3 },
+  { "name": "Hanoi, Vietnam", "code": "VN", "lat": 21.0244, "lon": 105.8415, "count": 2 },
+  { "name": "Seongnam, South Korea", "code": "KR", "lat": 37.4206, "lon": 127.1267, "count": 2 },
+  { "name": "Brussels, Belgium", "code": "BE", "lat": 50.85, "lon": 4.35, "count": 1 },
+  { "name": "Chungju, South Korea", "code": "KR", "lat": 36.9667, "lon": 127.95, "count": 1 },
+  { "name": "Dak Nong, Vietnam", "code": "VN", "lat": 11.7833, "lon": 107.433, "count": 1 },
+  { "name": "Germany", "code": "DE", "lat": 50.2759, "lon": 9.9103, "count": 1 },
+  { "name": "Gwangmyeong, South Korea", "code": "KR", "lat": 37.4772, "lon": 126.8665, "count": 1 },
+  { "name": "Gyeonggi-do, South Korea", "code": "KR", "lat": 37.3756, "lon": 127.6233, "count": 1 },
+  { "name": "Ha Long, Vietnam", "code": "VN", "lat": 20.951, "lon": 107.0801, "count": 1 },
+  { "name": "Ho Chi Minh City, Vietnam", "code": "VN", "lat": 10.75, "lon": 106.6667, "count": 1 },
+  { "name": "Jincheon, South Korea", "code": "KR", "lat": 36.8566, "lon": 127.4431, "count": 1 },
+  { "name": "Nam Dinh, Vietnam", "code": "VN", "lat": 20.4167, "lon": 106.1667, "count": 1 },
+  { "name": "New Jersey, United States", "code": "US", "lat": 40.5187, "lon": -74.4121, "count": 1 },
+  { "name": "Suwon, South Korea", "code": "KR", "lat": 37.2668, "lon": 127.0163, "count": 1 },
+  { "name": "Tehran, Iran", "code": "IR", "lat": 35.698, "lon": 51.4115, "count": 1 }
+ ]
+}
