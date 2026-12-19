@@ -2661,3 +2661,8 @@ html[data-theme="dark"] .pv-vmap-info { color: #c6cdd6; }
 
 /* The footer is dark in both themes, so the map caption is always light */
 .pv-visit-footer .pv-vmap-info, html[data-theme="dark"] .pv-visit-footer .pv-vmap-info { color: #d5dbe3 !important; }
+
+/* visitor map: country list */
+.pv-vmap-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; font-size: .78rem; line-height: 1.35; text-align: left; }
+.pv-vmap-list li { display: flex; justify-content: space-between; gap: 6px; color: #d5dbe3 !important; border-bottom: 1px solid rgba(255,255,255,.12); padding: 1px 0; }
+.pv-vmap-list b { font-weight: 600; color: #fff !important; }
