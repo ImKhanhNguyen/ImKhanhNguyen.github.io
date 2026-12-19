@@ -65,6 +65,29 @@
     svg.addEventListener('click', clear);
     wrap.appendChild(svg);
     wrap.appendChild(info);
+
+    /* country list: places are grouped by country, most visitors first */
+    var byCountry = {}, names = [];
+    list.forEach(function (c) {
+      var code = c.code || byName[String(c.name).toLowerCase()];
+      var nm = (code && world.countries[code]) ? world.countries[code][2] : c.name;
+      var key = String(code || nm).toUpperCase();
+      if (!byCountry[key]) { byCountry[key] = { name: nm, count: 0 }; names.push(key); }
+      byCountry[key].count += c.count;
+    });
+    names.sort(function (a, b) { return byCountry[b].count - byCountry[a].count || byCountry[a].name.localeCompare(byCountry[b].name); });
+    if (names.length) {
+      var ul = document.createElement('ul');
+      ul.className = 'pv-vmap-list';
+      names.forEach(function (k) {
+        var li = document.createElement('li');
+        var n = document.createElement('span'); n.textContent = byCountry[k].name;
+        var v = document.createElement('b'); v.textContent = byCountry[k].count;
+        li.appendChild(n); li.appendChild(v);
+        ul.appendChild(li);
+      });
+      wrap.appendChild(ul);
+    }
     box.innerHTML = '';
     box.appendChild(wrap);
   }
