@@ -49,7 +49,7 @@
     }
 
     list.forEach(function (c) {
-      var p = world.countries[c.code] || world.countries[byName[String(c.name).toLowerCase()]];
+      var p = (c.lat != null && c.lon != null) ? [c.lat, c.lon] : (world.countries[c.code] || world.countries[byName[String(c.name).toLowerCase()]]);
       if (!p) return;
       var r = 2.2 + 3.6 * Math.sqrt(c.count / max);
       var cx = p[1] + 180, cy = 90 - p[0];
@@ -72,8 +72,19 @@
   var base = 'assets/data/';
   Promise.all([
     window.VISITOR_WORLD ? Promise.resolve() : load(base + 'world-map.js'),
-    fetch(base + 'visitors.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : { countries: [], total: 0 }; }).catch(function () { return { countries: [], total: 0 }; })
+    fetch(base + 'visitors.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : { countries: [], total: 0 }; }).catch(function () { return { countries: [], total: 0 }; }),
+    fetch(base + 'visitors-seed.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : { countries: [] }; }).catch(function () { return { countries: [] }; })
   ]).then(function (res) {
-    if (window.VISITOR_WORLD) build(window.VISITOR_WORLD, res[1]);
+    /* earlier visitors (typed in by hand in visitors-seed.json) are added to the live GoatCounter numbers */
+    var merged = {}, order = [];
+    (res[2].countries || []).concat(res[1].countries || []).forEach(function (c) {
+      var key = (c.lat != null && c.lon != null) ? c.lat + ',' + c.lon : String(c.code || c.name).toUpperCase();
+      if (!merged[key]) { merged[key] = { code: c.code, name: c.name, lat: c.lat, lon: c.lon, count: 0 }; order.push(key); }
+      merged[key].count += c.count;
+    });
+    var list = order.map(function (k) { return merged[k]; });
+    list.sort(function (a, b) { return b.count - a.count; });
+    var total = list.reduce(function (s, c) { return s + c.count; }, 0);
+    if (window.VISITOR_WORLD) build(window.VISITOR_WORLD, { countries: list, total: total });
   }).catch(function () { /* the map is optional; the footer simply stays empty */ });
 })();
