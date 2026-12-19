@@ -2666,3 +2666,28 @@ html[data-theme="dark"] .pv-vmap-info { color: #c6cdd6; }
 .pv-vmap-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; font-size: .78rem; line-height: 1.35; text-align: left; }
 .pv-vmap-list li { display: flex; justify-content: space-between; gap: 6px; color: #d5dbe3 !important; border-bottom: 1px solid rgba(255,255,255,.12); padding: 1px 0; }
 .pv-vmap-list b { font-weight: 600; color: #fff !important; }
+
+/* visitor map: cities under each country */
+.pv-vmap-list { grid-template-columns: 1fr !important; }
+.pv-vmap-list li.pv-vmap-city { padding-left: 12px; font-size: .72rem; border-bottom: 0; opacity: .85; }
+.pv-vmap-list li:not(.pv-vmap-city) { margin-top: 3px; }
+
+/* visitor map: country rows open on click */
+.pv-vmap-list li[hidden] { display: none !important; }
+.pv-vmap-list li.pv-vmap-country[role="button"] { cursor: pointer; }
+.pv-vmap-list li.pv-vmap-country[role="button"]:hover span { text-decoration: underline; }
+
+/* visitor map: coloured map (blue sea, green land) */
+.pv-vmap svg { background: #2b6e9e; border-radius: 6px; }
+.pv-vmap-land, .pv-visit-footer .pv-vmap-land { fill: #8cc08a !important; stroke: #6aa56b; stroke-width: .25; }
+html[data-theme="dark"] .pv-vmap svg { background: #1d4d6e; }
+html[data-theme="dark"] .pv-vmap-land, html[data-theme="dark"] .pv-visit-footer .pv-vmap-land { fill: #5f9a6a !important; stroke: #4c8458; }
+.pv-vmap-pt { fill: #e3162f; fill-opacity: .92; stroke: #fff; stroke-width: .7; }
+
+/* visitor map: zoom buttons */
+.pv-vmap-stage { position: relative; }
+.pv-vmap svg { overflow: hidden; user-select: none; -webkit-user-select: none; }
+.pv-vmap-zoom { position: absolute; top: 5px; right: 5px; display: flex; flex-direction: column; gap: 3px; }
+.pv-vmap-zoom button { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 4px; background: rgba(255,255,255,.9); color: #3a4350; font: 600 15px/1 system-ui, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.pv-vmap-zoom button:hover:not(:disabled) { background: #fff; color: #750014; }
+.pv-vmap-zoom button:disabled { opacity: .4; cursor: default; }
