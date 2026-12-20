@@ -2770,3 +2770,5 @@ html .pv-vmap-stage > svg .pv-vmap-land, html[data-theme="dark"] .pv-vmap-stage 
 .pv-vmap-stage > svg .pv-vmap-pt{stroke-width:.3px !important}
 .pv-vmap-stage > svg .pv-vmap-dot:hover .pv-vmap-pt,.pv-vmap-stage > svg .pv-vmap-dot.on .pv-vmap-pt{stroke-width:.5px !important}
 .pv-vmap-stage > svg .pv-vmap-land,html[data-theme="dark"] .pv-vmap-stage > svg .pv-vmap-land{stroke-width:.3px !important}
+
+.pv-vmap-stage > svg .pv-vmap-cname{fill:#0b2a45;font-weight:700;letter-spacing:.2px}

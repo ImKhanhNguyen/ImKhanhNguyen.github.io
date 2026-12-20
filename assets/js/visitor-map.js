@@ -84,25 +84,35 @@
       var ptC = el('circle', { cx: cx, cy: cy, r: r, 'class': 'pv-vmap-pt' + (pl.hot ? ' hot' : '') });
       g.appendChild(hitC); g.appendChild(ptC);
       var lab = null;
-      {
-        /* a place with coordinates shows its city; a live GoatCounter visit knows only the country, so it shows the country */
+      if (pl.c.lat != null && pl.c.lon != null) {
+        /* only a place with a city gets a name at its dot; the countries are named on the map itself */
         lab = el('text', { x: cx, y: cy, 'class': 'pv-vmap-label', 'pointer-events': 'none' });
         lab.textContent = String(pl.c.name).split(',')[0];
         lab.style.display = 'none';
         g.appendChild(lab);
       }
-      dots.push({ hit: hitC, pt: ptC, hr: Math.max(r + 4, 7), r: r, lab: lab, cx: cx, cy: cy });
+      dots.push({ hit: hitC, pt: ptC, hr: Math.max(r + 4, 7), r: r, lab: lab, cx: cx, cy: cy, pri: pl.c.count });
       function show() { if (active) active.classList.remove('on'); active = g; g.classList.add('on'); say(pl.c); }
       g.addEventListener('mouseenter', show);
       g.addEventListener('focus', show);
       g.addEventListener('click', function (e) { e.stopPropagation(); show(); });
       svg.appendChild(g);
     });
+    var clabs = [];
+    names.forEach(function (k) {
+      var w = world.countries[k];
+      if (!w) return;
+      var tx = el('text', { x: w[1] + 180, y: 90 - w[0], 'class': 'pv-vmap-label pv-vmap-cname', 'text-anchor': 'middle', 'pointer-events': 'none' });
+      tx.textContent = byCountry[k].name;
+      svg.appendChild(tx);
+      clabs.push({ t: tx, x: w[1] + 180, y: 90 - w[0] });
+    });
+    var dorder = dots.filter(function (d) { return d.lab; }).sort(function (a, b) { return b.pri - a.pri; });
     function clearDot() { if (active) active.classList.remove('on'); active = null; info.textContent = defaultText; }
     svg.addEventListener('mouseleave', clearDot);
     svg.addEventListener('click', clearDot);
 
-    var W = 360, H = 148, X0 = 0, Y0 = 6, MAXZ = 80;
+    var W = 360, H = 148, X0 = 0, Y0 = 6, MAXZ = 200;
     var z = 1, cxv = X0 + W / 2, cyv = Y0 + H / 2, moved = false;
     function apply() {
       var w = W / z, h = H / z;
@@ -110,16 +120,28 @@
       cyv = Math.min(Y0 + H - h / 2, Math.max(Y0 + h / 2, cyv));
       svg.setAttribute('viewBox', (cxv - w / 2) + ' ' + (cyv - h / 2) + ' ' + w + ' ' + h);
       var k = 1 / z;   /* dots keep the same size on screen, so they never hide the place when zoomed in */
+      var boxes = [];
+      function free(b) {
+        for (var i = 0; i < boxes.length; i++) { var o = boxes[i]; if (b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]) return false; }
+        boxes.push(b); return true;
+      }
+      /* country names first, then the city names (most visitors first); a name that would sit on another one stays hidden until you zoom in */
+      clabs.forEach(function (c) {
+        var s = Math.min(9, 5.4 * Math.pow(z, 0.45)) / z, y = c.y - 3.2 / z * Math.min(z, 2.2) - 2.2 / z, ww = c.t.textContent.length * 0.6 * s;
+        c.t.setAttribute('x', c.x); c.t.setAttribute('y', y);
+        c.t.style.fontSize = s + 'px'; c.t.style.strokeWidth = (s * 0.28) + 'px';
+        var on = free([c.x - ww / 2, y - s, c.x + ww / 2, y + s * 0.3]);
+        c.t.style.display = on ? '' : 'none';
+      });
       dots.forEach(function (d) {
         d.pt.setAttribute('r', d.r * k); d.hit.setAttribute('r', d.hr * k);
-        if (d.lab) {
-          d.lab.style.display = z >= 2.5 ? '' : 'none';
-          d.lab.setAttribute('x', d.cx + d.r * k + 1.5 / z);
-          d.lab.setAttribute('y', d.cy + 1.6 / z);
-          var fs = Math.min(13, 5.2 * Math.pow(z, 0.55)) / z;   /* the name grows a little when you zoom in */
-          d.lab.style.fontSize = fs + 'px';
-          d.lab.style.strokeWidth = (fs * 0.28) + 'px';
-        }
+      });
+      dorder.forEach(function (d) {
+        var fs = Math.min(13, 5.2 * Math.pow(z, 0.55)) / z;   /* the name grows a little when you zoom in */
+        var x = d.cx + d.r * k + 1.5 / z, y = d.cy + 1.6 / z, ww = d.lab.textContent.length * 0.6 * fs;
+        d.lab.setAttribute('x', x); d.lab.setAttribute('y', y);
+        d.lab.style.fontSize = fs + 'px'; d.lab.style.strokeWidth = (fs * 0.28) + 'px';
+        d.lab.style.display = free([x, y - fs * 0.9, x + ww, y + fs * 0.3]) ? '' : 'none';
       });
       svg.style.touchAction = z > 1 ? 'none' : 'pan-y';
       svg.style.cursor = z > 1 ? 'grab' : '';
@@ -143,8 +165,13 @@
       b.addEventListener('click', function (e) { e.stopPropagation(); fn(); });
       return b;
     }
-    var bIn = mkBtn('+', 'Zoom in', function () { zoomAt(1.6); });
-    var bOut = mkBtn('−', 'Zoom out', function () { zoomAt(1 / 1.6); });
+    function gzoom(f) {
+      gz = Math.min(GMAX, Math.max(1, gz * f));
+      bIn.disabled = gz >= GMAX; bOut.disabled = gz <= 1;
+      if (!running) drawGlobe();
+    }
+    var bIn = mkBtn('+', 'Zoom in', function () { if (mode === 'globe') gzoom(1.6); else zoomAt(1.6); });
+    var bOut = mkBtn('−', 'Zoom out', function () { if (mode === 'globe') gzoom(1 / 1.6); else zoomAt(1 / 1.6); });
     var ctl = document.createElement('div');
     ctl.className = 'pv-vmap-zoom';
     ctl.appendChild(bIn); ctl.appendChild(bOut);
@@ -200,7 +227,7 @@
     })();
     var lon0 = 100 * Math.PI / 180, lat0 = 22 * Math.PI / 180;     /* start looking at Asia */
     var gdots = places.map(function (pl) { return { pl: pl, lat: pl.lat * Math.PI / 180, lon: pl.lon * Math.PI / 180, sx: 0, sy: 0, vis: false, r: 0 }; });
-    var gW = 0, gR = 0, gcx = 0, gcy = 0, dpr = 1;
+    var gW = 0, gR = 0, gR0 = 0, gz = 1, GMAX = 60, gcx = 0, gcy = 0, dpr = 1;
     var running = false, dragging = false, inView = true, raf = 0, last = 0, hoverDot = null;
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -210,7 +237,7 @@
       if (w === gW && canvas.width === Math.round(w * dpr)) return;
       gW = w;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(w * 0.98 * dpr);
-      gR = w * 0.43; gcx = w / 2; gcy = w * 0.46;
+      gR0 = w * 0.43; gcx = w / 2; gcy = w * 0.46;
     }
     function proj(lat, lon) {
       var dl = lon - lon0, cl = Math.cos(lat), sl = Math.sin(lat);
@@ -219,7 +246,7 @@
     }
     function drawGlobe() {
       if (!ctx) return;
-      sizeGlobe();
+      sizeGlobe(); gR = gR0 * gz;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, gW, gW);
       /* soft shadow under the globe */
@@ -315,6 +342,11 @@
       window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
     });
     canvas.style.touchAction = 'pan-y';
+    canvas.addEventListener('wheel', function (e) {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault(); gzoom(e.deltaY < 0 ? 1.3 : 1 / 1.3);
+    }, { passive: false });
+    canvas.addEventListener('dblclick', function () { gzoom(2); });
 
     /* ---------- switch between the two looks ---------- */
     var mode = 'map';
@@ -335,7 +367,7 @@
       mode = m; store('pv-vmap-mode', m);
       var flat = m === 'map';
       svg.style.display = flat ? '' : 'none';
-      ctl.style.display = flat ? '' : 'none';
+      if (!flat) { bIn.disabled = gz >= GMAX; bOut.disabled = gz <= 1; }
       canvas.style.display = flat ? 'none' : 'block';
       Object.keys(modeBtns).forEach(function (k) { modeBtns[k].setAttribute('aria-pressed', k === m ? 'true' : 'false'); });
       info.textContent = defaultText; hoverDot = null;
@@ -445,7 +477,10 @@
     var merged = {}, order = [];
     (res[2].countries || []).concat(res[1].countries || []).forEach(function (c) {
       var key = (c.lat != null && c.lon != null) ? c.lat + ',' + c.lon + (c.detail ? '|' + c.detail : '') : String(c.code || c.name).toUpperCase();
-      if (!merged[key]) { merged[key] = { code: c.code, name: c.name, lat: c.lat, lon: c.lon, detail: c.detail, count: 0 }; order.push(key); }
+      if (!merged[key]) {
+        var wc = (c.lat == null && c.code && window.VISITOR_WORLD) ? window.VISITOR_WORLD.countries[c.code] : null;   /* a dot without a city is named after its country */
+        merged[key] = { code: c.code, name: wc ? wc[2] : c.name, lat: c.lat, lon: c.lon, detail: c.detail, count: 0 }; order.push(key);
+      }
       if (c.regions && c.regions.length) merged[key].regions = c.regions;
       merged[key].count += c.count;
     });
