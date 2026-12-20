@@ -1,8 +1,11 @@
 name: Update visitor map
 
+# GitHub cannot start a scheduled job more often than every 5 minutes (and often starts it late).
+# So each run started here stays awake for about 55 minutes and re-reads GoatCounter every 2 minutes;
+# a new run is started every hour, which gives a refresh every 2 minutes most of the time.
 on:
   schedule:
-    - cron: "*/5 * * * *"     # every 5 minutes (GitHub may run it late)
+    - cron: "3 * * * *"        # at minute 3 of every hour (GitHub may start it late)
   workflow_dispatch:           # also runnable by hand from the Actions tab
 
 permissions:
@@ -15,21 +18,19 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - name: Read the visitor numbers from GoatCounter
+      - name: Read GoatCounter every 2 minutes and commit when the numbers change
         env:
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
-        run: python3 scripts/update_visitors.py
-      - name: Commit the new numbers
         run: |
-          if [ -z "$(git status --porcelain -- assets/data/visitors.json)" ]; then
-            echo "Nothing to commit."
-          else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets/data/visitors.json
-            git commit -m "Update visitor map"
-            git pull --rebase
-            git push
-          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in $(seq 1 27); do
+            python3 scripts/update_visitors.py || true
+            if [ -n "$(git status --porcelain -- assets/data/visitors.json)" ]; then
+              git add assets/data/visitors.json
+              git commit -m "Update visitor map"
+              git pull --rebase || true
+
