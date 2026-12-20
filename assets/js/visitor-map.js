@@ -82,7 +82,14 @@
       var hitC = el('circle', { cx: cx, cy: cy, r: Math.max(r + 4, 7), 'class': 'pv-vmap-hit' });
       var ptC = el('circle', { cx: cx, cy: cy, r: r, 'class': 'pv-vmap-pt' + (pl.hot ? ' hot' : '') });
       g.appendChild(hitC); g.appendChild(ptC);
-      dots.push({ hit: hitC, pt: ptC, hr: Math.max(r + 4, 7), r: r });
+      var lab = null;
+      if (pl.c.lat != null && pl.c.lon != null) {
+        lab = el('text', { x: cx, y: cy, 'class': 'pv-vmap-label', 'pointer-events': 'none' });
+        lab.textContent = String(pl.c.name).split(',')[0];
+        lab.style.display = 'none';
+        g.appendChild(lab);
+      }
+      dots.push({ hit: hitC, pt: ptC, hr: Math.max(r + 4, 7), r: r, lab: lab, cx: cx, cy: cy });
       function show() { if (active) active.classList.remove('on'); active = g; g.classList.add('on'); say(pl.c); }
       g.addEventListener('mouseenter', show);
       g.addEventListener('focus', show);
@@ -93,15 +100,24 @@
     svg.addEventListener('mouseleave', clearDot);
     svg.addEventListener('click', clearDot);
 
-    var W = 360, H = 148, X0 = 0, Y0 = 6, MAXZ = 12;
+    var W = 360, H = 148, X0 = 0, Y0 = 6, MAXZ = 60;
     var z = 1, cxv = X0 + W / 2, cyv = Y0 + H / 2, moved = false;
     function apply() {
       var w = W / z, h = H / z;
       cxv = Math.min(X0 + W - w / 2, Math.max(X0 + w / 2, cxv));
       cyv = Math.min(Y0 + H - h / 2, Math.max(Y0 + h / 2, cyv));
       svg.setAttribute('viewBox', (cxv - w / 2) + ' ' + (cyv - h / 2) + ' ' + w + ' ' + h);
-      var k = 1 / Math.pow(z, 0.65);
-      dots.forEach(function (d) { d.pt.setAttribute('r', d.r * k); d.hit.setAttribute('r', d.hr * k); });
+      var k = 1 / z;   /* dots keep the same size on screen, so they never hide the place when zoomed in */
+      dots.forEach(function (d) {
+        d.pt.setAttribute('r', d.r * k); d.hit.setAttribute('r', d.hr * k);
+        if (d.lab) {
+          d.lab.style.display = z >= 2.5 ? '' : 'none';
+          d.lab.setAttribute('x', d.cx + d.r * k + 1.5 / z);
+          d.lab.setAttribute('y', d.cy + 1.6 / z);
+          d.lab.style.fontSize = (5.2 / z) + 'px';
+          d.lab.style.strokeWidth = (1.4 / z) + 'px';
+        }
+      });
       svg.style.touchAction = z > 1 ? 'none' : 'pan-y';
       svg.style.cursor = z > 1 ? 'grab' : '';
       bIn.disabled = z >= MAXZ; bOut.disabled = z <= 1;

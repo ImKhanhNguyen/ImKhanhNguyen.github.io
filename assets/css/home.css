@@ -2761,3 +2761,12 @@ html[data-theme="dark"] .pv-vmap-list li.pv-vmap-country[aria-expanded="true"] b
 html[data-theme="dark"] .pv-vmap-info { color: #22d3ee !important; }
 
 .pv-vmap-cities { white-space: pre-line; }
+
+.pv-vmap-stage > svg .pv-vmap-label{fill:#10263a;stroke:#fff;paint-order:stroke;stroke-linejoin:round;font-family:'Roboto',system-ui,sans-serif;font-weight:600;pointer-events:none}
+
+html .pv-vmap-stage > svg .pv-vmap-land, html[data-theme="dark"] .pv-vmap-stage > svg .pv-vmap-land{vector-effect:non-scaling-stroke;stroke-width:.5px !important}
+.pv-vmap-stage > svg .pv-vmap-pt{vector-effect:non-scaling-stroke;stroke-width:.8px !important}
+
+.pv-vmap-stage > svg .pv-vmap-pt{stroke-width:.3px !important}
+.pv-vmap-stage > svg .pv-vmap-dot:hover .pv-vmap-pt,.pv-vmap-stage > svg .pv-vmap-dot.on .pv-vmap-pt{stroke-width:.5px !important}
+.pv-vmap-stage > svg .pv-vmap-land,html[data-theme="dark"] .pv-vmap-stage > svg .pv-vmap-land{stroke-width:.3px !important}
