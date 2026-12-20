@@ -1,18 +1,19 @@
-/* Visitor map: one red dot per country that has visited, sized by the number of visitors.
-   Numbers come from assets/data/visitors.json (written by the "Update visitor map" workflow from GoatCounter).
-   Tap or hover a dot to see the country and its count. */
+/* Visitor map with two looks, switched by the buttons above it:
+   - Map:   flat world map (blue sea, white land, red dots), zoom with + / -, double-click, Ctrl + wheel, drag.
+   - Globe: a globe that turns round by itself all the time (drag to turn it by hand).
+   Numbers come from assets/data/visitors.json (written by the "Update visitor map" workflow from GoatCounter)
+   plus assets/data/visitors-seed.json (earlier visitors typed in by hand). Tap or hover a dot for the place and its count. */
 (function () {
   'use strict';
   var box = document.querySelector('.pv-visit-footer');
   if (!box) return;
 
-  function el(tag, attrs, text) {
-    var n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs) {
+    var n = document.createElementNS(SVGNS, tag);
     for (var k in attrs) n.setAttribute(k, attrs[k]);
-    if (text) n.textContent = text;
     return n;
   }
-
   function load(src) {
     return new Promise(function (resolve, reject) {
       var s = document.createElement('script');
@@ -20,16 +21,14 @@
       document.head.appendChild(s);
     });
   }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
   function build(world, data) {
     var list = (data && data.countries) || [];
+    var total = data && data.total ? data.total : 0;
     var wrap = document.createElement('div');
     wrap.className = 'pv-vmap';
-    var svg = el('svg', { viewBox: '0 6 360 148', role: 'img', 'aria-label': 'Map of visitor countries', preserveAspectRatio: 'xMidYMid meet' });
-    svg.appendChild(el('path', { d: world.path, 'class': 'pv-vmap-land' }));
-    var info = document.createElement('p');
-    info.className = 'pv-vmap-info';
-    var total = data && data.total ? data.total : 0;
+
     var byName = {};
     Object.keys(world.countries).forEach(function (c) { byName[world.countries[c][2].toLowerCase()] = c; });
 
@@ -51,41 +50,42 @@
     });
     names.sort(function (a, b) { return byCountry[b].count - byCountry[a].count || byCountry[a].name.localeCompare(byCountry[b].name); });
 
+    var info = document.createElement('p');
+    info.className = 'pv-vmap-info';
     var defaultText = total ? total + ' visitors from ' + names.length + (names.length === 1 ? ' country' : ' countries') : 'Visitor map';
     info.textContent = defaultText;
+    function say(c) { info.textContent = c.name + ': ' + c.count + (c.count === 1 ? ' visitor' : ' visitors'); }
+
+    /* every place that gets a dot: [lat, lon] from its own coordinates, else the middle of its country */
     var max = list.reduce(function (m, c) { return Math.max(m, c.count); }, 1);
-    var active = null;
-    var dots = [];
-
-    function show(dot, c) {
-      if (active) active.classList.remove('on');
-      active = dot; dot.classList.add('on');
-      info.textContent = c.name + ': ' + c.count + (c.count === 1 ? ' visitor' : ' visitors');
-    }
-    function clear() {
-      if (active) active.classList.remove('on');
-      active = null; info.textContent = defaultText;
-    }
-
+    var places = [];
     list.forEach(function (c) {
       var p = (c.lat != null && c.lon != null) ? [c.lat, c.lon] : (world.countries[c.code] || world.countries[byName[String(c.name).toLowerCase()]]);
-      if (!p) return;
-      var r = 2.2 + 3.6 * Math.sqrt(c.count / max);
-      var cx = p[1] + 180, cy = 90 - p[0];
+      if (p) places.push({ c: c, lat: p[0], lon: p[1], k: Math.sqrt(c.count / max), hot: c.count >= 3 });
+    });
+
+    /* ---------- flat map (SVG) ---------- */
+    var svg = el('svg', { viewBox: '0 6 360 148', role: 'img', 'aria-label': 'Map of visitor countries', preserveAspectRatio: 'xMidYMid meet' });
+    svg.appendChild(el('path', { d: world.path, 'class': 'pv-vmap-land' }));
+    var dots = [], active = null;
+    places.forEach(function (pl) {
+      var r = 2.2 + 3.4 * pl.k + (pl.hot ? 0.8 : 0);
+      var cx = pl.lon + 180, cy = 90 - pl.lat;
       var g = el('g', { 'class': 'pv-vmap-dot', tabindex: '0' });
       var hitC = el('circle', { cx: cx, cy: cy, r: Math.max(r + 4, 7), 'class': 'pv-vmap-hit' });
-      var ptC = el('circle', { cx: cx, cy: cy, r: r, 'class': 'pv-vmap-pt' });
-      g.appendChild(hitC);
-      g.appendChild(ptC);
+      var ptC = el('circle', { cx: cx, cy: cy, r: r, 'class': 'pv-vmap-pt' + (pl.hot ? ' hot' : '') });
+      g.appendChild(hitC); g.appendChild(ptC);
       dots.push({ hit: hitC, pt: ptC, hr: Math.max(r + 4, 7), r: r });
-      g.addEventListener('mouseenter', function () { show(g, c); });
-      g.addEventListener('focus', function () { show(g, c); });
-      g.addEventListener('click', function (e) { e.stopPropagation(); show(g, c); });
+      function show() { if (active) active.classList.remove('on'); active = g; g.classList.add('on'); say(pl.c); }
+      g.addEventListener('mouseenter', show);
+      g.addEventListener('focus', show);
+      g.addEventListener('click', function (e) { e.stopPropagation(); show(); });
       svg.appendChild(g);
     });
-    svg.addEventListener('mouseleave', clear);
-    svg.addEventListener('click', clear);
-    /* zoom and pan: buttons, double-click, Ctrl + wheel, drag when zoomed in */
+    function clearDot() { if (active) active.classList.remove('on'); active = null; info.textContent = defaultText; }
+    svg.addEventListener('mouseleave', clearDot);
+    svg.addEventListener('click', clearDot);
+
     var W = 360, H = 148, X0 = 0, Y0 = 6, MAXZ = 12;
     var z = 1, cxv = X0 + W / 2, cyv = Y0 + H / 2, moved = false;
     function apply() {
@@ -97,9 +97,9 @@
       dots.forEach(function (d) { d.pt.setAttribute('r', d.r * k); d.hit.setAttribute('r', d.hr * k); });
       svg.style.touchAction = z > 1 ? 'none' : 'pan-y';
       svg.style.cursor = z > 1 ? 'grab' : '';
-      bIn.disabled = z >= MAXZ; bOut.disabled = z <= 1; bReset.disabled = z === 1;
+      bIn.disabled = z >= MAXZ; bOut.disabled = z <= 1;
     }
-    function zoomAt(f, px, py) {            /* px, py: point in map units that stays under the cursor */
+    function zoomAt(f, px, py) {
       var nz = Math.min(MAXZ, Math.max(1, z * f));
       if (nz === z) return;
       if (px == null) { px = cxv; py = cyv; }
@@ -119,10 +119,9 @@
     }
     var bIn = mkBtn('+', 'Zoom in', function () { zoomAt(1.6); });
     var bOut = mkBtn('−', 'Zoom out', function () { zoomAt(1 / 1.6); });
-    var bReset = mkBtn('↺', 'Reset view', function () { z = 1; cxv = X0 + W / 2; cyv = Y0 + H / 2; apply(); });
     var ctl = document.createElement('div');
     ctl.className = 'pv-vmap-zoom';
-    ctl.appendChild(bIn); ctl.appendChild(bOut); ctl.appendChild(bReset);
+    ctl.appendChild(bIn); ctl.appendChild(bOut);
     svg.addEventListener('wheel', function (e) {
       if (!e.ctrlKey && !e.metaKey) return;     /* plain wheel keeps scrolling the page */
       e.preventDefault();
@@ -149,31 +148,197 @@
     });
     svg.addEventListener('click', function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); } }, true);
 
+    /* ---------- globe (canvas, orthographic projection) ---------- */
+    var canvas = document.createElement('canvas');
+    canvas.className = 'pv-vmap-globe';
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', 'Rotating globe of visitor places');
+    var ctx = canvas.getContext && canvas.getContext('2d');
+    var rings = [];                                   /* land outline as rings of [lat, lon] in radians */
+    (function () {
+      var cur = null, re = /([MLZ])|(-?\d*\.?\d+)/g, m, nums = [], cmd = '';
+      function flush() { if (cur && cur.length > 2) rings.push(cur); }
+      var tokens = [];
+      while ((m = re.exec(world.path))) tokens.push(m[1] || parseFloat(m[2]));
+      for (var i = 0; i < tokens.length; i++) {
+        var t = tokens[i];
+        if (t === 'M') { flush(); cur = []; cmd = 'M'; }
+        else if (t === 'L') { cmd = 'L'; }
+        else if (t === 'Z') { flush(); cur = null; }
+        else if (cur) {
+          var x = t, y = tokens[++i];
+          cur.push([(90 - y) * Math.PI / 180, (x - 180) * Math.PI / 180]);
+        }
+      }
+      flush();
+    })();
+    var lon0 = 100 * Math.PI / 180, lat0 = 22 * Math.PI / 180;     /* start looking at Asia */
+    var gdots = places.map(function (pl) { return { pl: pl, lat: pl.lat * Math.PI / 180, lon: pl.lon * Math.PI / 180, sx: 0, sy: 0, vis: false, r: 0 }; });
+    var gW = 0, gR = 0, gcx = 0, gcy = 0, dpr = 1;
+    var running = false, dragging = false, inView = true, raf = 0, last = 0, hoverDot = null;
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function sizeGlobe() {
+      var w = canvas.clientWidth || 260;
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (w === gW && canvas.width === Math.round(w * dpr)) return;
+      gW = w;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(w * 0.98 * dpr);
+      gR = w * 0.43; gcx = w / 2; gcy = w * 0.46;
+    }
+    function proj(lat, lon) {
+      var dl = lon - lon0, cl = Math.cos(lat), sl = Math.sin(lat);
+      var c = Math.sin(lat0) * sl + Math.cos(lat0) * cl * Math.cos(dl);
+      return { x: cl * Math.sin(dl), y: Math.cos(lat0) * sl - Math.sin(lat0) * cl * Math.cos(dl), c: c };
+    }
+    function drawGlobe() {
+      if (!ctx) return;
+      sizeGlobe();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, gW, gW);
+      /* soft shadow under the globe */
+      ctx.save();
+      ctx.translate(gcx, gcy + gR + gW * 0.045); ctx.scale(1, 0.12);
+      var sh = ctx.createRadialGradient(0, 0, 0, 0, 0, gR * 0.85);
+      sh.addColorStop(0, 'rgba(0,0,0,.55)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(0, 0, gR * 0.85, 0, 6.2832); ctx.fill();
+      ctx.restore();
+      /* sea: white sphere with a little shading */
+      var g = ctx.createRadialGradient(gcx - gR * 0.35, gcy - gR * 0.4, gR * 0.1, gcx, gcy, gR);
+      g.addColorStop(0, '#ffffff'); g.addColorStop(0.7, '#f4f7fa'); g.addColorStop(1, '#cfd8e0');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(gcx, gcy, gR, 0, 6.2832); ctx.fill();
+      /* land */
+      ctx.save();
+      ctx.beginPath(); ctx.arc(gcx, gcy, gR, 0, 6.2832); ctx.clip();
+      ctx.beginPath();
+      for (var i = 0; i < rings.length; i++) {
+        var ring = rings[i], any = false, pts = [];
+        for (var j = 0; j < ring.length; j++) {
+          var p = proj(ring[j][0], ring[j][1]);
+          if (p.c > 0) any = true; else { var l = Math.sqrt(p.x * p.x + p.y * p.y) || 1; p.x /= l; p.y /= l; }
+          pts.push(p);
+        }
+        if (!any) continue;
+        for (j = 0; j < pts.length; j++) {
+          var X = gcx + gR * pts[j].x, Y = gcy - gR * pts[j].y;
+          if (j) ctx.lineTo(X, Y); else ctx.moveTo(X, Y);
+        }
+        ctx.closePath();
+      }
+      ctx.fillStyle = '#3bb4f7'; ctx.fill();
+      ctx.lineWidth = 0.5; ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.stroke();
+      /* light on the left, a little dark on the right edge */
+      var sh2 = ctx.createRadialGradient(gcx - gR * 0.35, gcy - gR * 0.4, gR * 0.2, gcx, gcy, gR * 1.02);
+      sh2.addColorStop(0, 'rgba(255,255,255,0)'); sh2.addColorStop(1, 'rgba(20,50,90,.28)');
+      ctx.fillStyle = sh2; ctx.fillRect(gcx - gR, gcy - gR, gR * 2, gR * 2);
+      ctx.restore();
+      /* dots (only the ones on the near side) */
+      gdots.forEach(function (d) {
+        var p = proj(d.lat, d.lon);
+        d.vis = p.c > 0.02; d.sx = gcx + gR * p.x; d.sy = gcy - gR * p.y;
+        d.r = 3 + 3.2 * d.pl.k;
+        if (!d.vis) return;
+        ctx.beginPath(); ctx.arc(d.sx, d.sy, d.r + (d === hoverDot ? 1.5 : 0), 0, 6.2832);
+        ctx.fillStyle = d === hoverDot ? '#7bff7b' : '#0f9d0f'; ctx.fill();
+        ctx.lineWidth = 1; ctx.strokeStyle = '#fff'; ctx.stroke();
+      });
+    }
+    function tick(t) {
+      raf = 0;
+      if (!running) return;
+      var dt = last ? Math.min(0.1, (t - last) / 1000) : 0;
+      last = t;
+      if (!dragging && !hoverDot && !still) lon0 += dt * 14 * Math.PI / 180;   /* about 14 degrees a second */
+      drawGlobe();
+      raf = requestAnimationFrame(tick);
+    }
+    function startGlobe() { if (running || !ctx) return; running = true; last = 0; if (!raf) raf = requestAnimationFrame(tick); }
+    function stopGlobe() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
+    function pick(e) {
+      var b = canvas.getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top, best = null, bd = 14;
+      gdots.forEach(function (d) {
+        if (!d.vis) return;
+        var dd = Math.sqrt((d.sx - mx) * (d.sx - mx) + (d.sy - my) * (d.sy - my));
+        if (dd < Math.max(bd, d.r + 4) && (!best || dd < bd)) { best = d; bd = dd; }
+      });
+      return best;
+    }
+    canvas.addEventListener('pointermove', function (e) {
+      if (dragging) return;
+      var d = pick(e);
+      if (d !== hoverDot) { hoverDot = d; if (d) say(d.pl.c); else info.textContent = defaultText; if (!running) drawGlobe(); }
+      canvas.style.cursor = d ? 'pointer' : 'grab';
+    });
+    canvas.addEventListener('pointerleave', function () { if (hoverDot) { hoverDot = null; info.textContent = defaultText; } });
+    canvas.addEventListener('pointerdown', function (e) {
+      var sx = e.clientX, sy = e.clientY, l0 = lon0, a0 = lat0, did = false;
+      dragging = true; canvas.style.cursor = 'grabbing';
+      function mv(ev) {
+        var dx = ev.clientX - sx, dy = ev.clientY - sy;
+        if (!did && Math.abs(dx) + Math.abs(dy) < 4) return;
+        did = true;
+        lon0 = l0 - dx / gR; lat0 = Math.max(-1.2, Math.min(1.2, a0 + dy / gR));
+        if (!running) drawGlobe();
+      }
+      function up(ev) {
+        window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up);
+        window.removeEventListener('pointercancel', up);
+        dragging = false; canvas.style.cursor = 'grab';
+        if (!did) { var d = pick(ev); hoverDot = d; if (d) say(d.pl.c); else info.textContent = defaultText; }   /* a tap on a phone */
+      }
+      window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+    });
+    canvas.style.touchAction = 'pan-y';
+
+    /* ---------- switch between the two looks ---------- */
+    var mode = 'map';
     var stage = document.createElement('div');
     stage.className = 'pv-vmap-stage';
-    var useLeaflet = !!window.L, mapDiv = null;
-    if (useLeaflet) {
-      /* real street map (OpenStreetMap tiles) through Leaflet; the drawn SVG map above is only the fallback */
-      mapDiv = document.createElement('div');
-      mapDiv.className = 'pv-vmap-leaflet';
-      stage.appendChild(mapDiv);
-    } else {
-      stage.appendChild(svg);
-      stage.appendChild(ctl);
+    stage.appendChild(svg); stage.appendChild(ctl); stage.appendChild(canvas);
+
+    var bar = document.createElement('div');
+    bar.className = 'pv-vmap-modes';
+    var modeBtns = {};
+    [['map', 'Map'], ['globe', 'Globe']].forEach(function (m) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = m[1]; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { setMode(m[0]); });
+      modeBtns[m[0]] = b; bar.appendChild(b);
+    });
+    function setMode(m) {
+      mode = m; store('pv-vmap-mode', m);
+      var flat = m === 'map';
+      svg.style.display = flat ? '' : 'none';
+      ctl.style.display = flat ? '' : 'none';
+      canvas.style.display = flat ? 'none' : 'block';
+      Object.keys(modeBtns).forEach(function (k) { modeBtns[k].setAttribute('aria-pressed', k === m ? 'true' : 'false'); });
+      info.textContent = defaultText; hoverDot = null;
+      if (flat) { stopGlobe(); apply(); }
+      else { sizeGlobe(); drawGlobe(); if (inView && !document.hidden) startGlobe(); }
     }
+    /* the globe only spins while it can be seen */
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        inView = es[0].isIntersecting;
+        if (mode === 'globe') { if (inView && !document.hidden) startGlobe(); else stopGlobe(); }
+      }).observe(stage);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (mode !== 'globe') return;
+      if (document.hidden) stopGlobe(); else if (inView) startGlobe();
+    });
+    window.addEventListener('resize', function () { if (mode === 'globe') { sizeGlobe(); if (!running) drawGlobe(); } });
+
+    wrap.appendChild(bar);
     wrap.appendChild(stage);
     wrap.appendChild(info);
-    if (!useLeaflet) apply();
 
-    /* country list, most visitors first */
+    /* ---------- country list, most visitors first; click a country to open its cities ---------- */
     if (names.length) {
       var ul = document.createElement('ul');
       ul.className = 'pv-vmap-list';
       names.forEach(function (k) {
         var cities = byCountry[k].cities.sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name); });
-        /* visitors counted by country only (no city known) show up as their own line, so the lines add up */
-        var known = cities.reduce(function (s, x) { return s + x.count; }, 0);
-        if (cities.length && byCountry[k].count > known) cities = cities.concat([{ name: 'City not known', count: byCountry[k].count - known, details: [] }]);
         var li = document.createElement('li');
         li.className = 'pv-vmap-country';
         var n = document.createElement('span'); n.textContent = (cities.length ? '▸ ' : '') + byCountry[k].name;
@@ -204,59 +369,21 @@
       });
       wrap.appendChild(ul);
     }
+
     box.innerHTML = '';
     box.appendChild(wrap);
-
-    if (useLeaflet) {
-      var map = L.map(mapDiv, { minZoom: 0, maxZoom: 18, zoomSnap: 0.5, worldCopyJump: true, scrollWheelZoom: false, attributionControl: false }).setView([25, 15], 0);
-      L.control.attribution({ prefix: '<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>' }).addTo(map);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
-      }).addTo(map);
-      var pts = [];
-      list.forEach(function (c) {
-        var p = (c.lat != null && c.lon != null) ? [c.lat, c.lon] : (world.countries[c.code] || world.countries[byName[String(c.name).toLowerCase()]]);
-        if (!p) return;
-        pts.push([p[0], p[1]]);
-        var m = L.circleMarker([p[0], p[1]], {
-          radius: 5 + 6 * Math.sqrt(c.count / max), color: '#ffffff', weight: 1.5,
-          fillColor: '#e3162f', fillOpacity: 0.9
-        }).addTo(map);
-        var txt = c.name + ': ' + c.count + (c.count === 1 ? ' visitor' : ' visitors');
-        m.on('mouseover click', function () { info.textContent = txt; });
-        m.on('mouseout', function () { info.textContent = defaultText; });
-      });
-      /* start with every visitor place in view; recheck the size once the footer has finished laying out */
-      function fit() { map.invalidateSize(); if (pts.length) map.fitBounds(pts, { padding: [16, 16], maxZoom: 3 }); }
-      fit(); setTimeout(fit, 400); window.addEventListener('load', fit);
-      /* plain wheel keeps scrolling the page; Ctrl + wheel zooms the map */
-      mapDiv.addEventListener('wheel', function (e) {
-        if (!e.ctrlKey && !e.metaKey) return;
-        e.preventDefault();
-        if (e.deltaY < 0) map.zoomIn(0.5); else map.zoomOut(0.5);
-      }, { passive: false });
-    }
-  }
-
-  function loadLeaflet() {
-    if (window.L) return Promise.resolve();
-    var css = document.createElement('link');
-    css.rel = 'stylesheet'; css.href = 'assets/vendor/leaflet/leaflet.css';
-    document.head.appendChild(css);
-    return load('assets/vendor/leaflet/leaflet.js').catch(function () { /* fall back to the drawn map */ });
+    setMode(store('pv-vmap-mode') === 'globe' && ctx ? 'globe' : 'map');
   }
 
   var base = 'assets/data/';
   Promise.all([
     window.VISITOR_WORLD ? Promise.resolve() : load(base + 'world-map.js'),
-    loadLeaflet(),
     fetch(base + 'visitors.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : { countries: [], total: 0 }; }).catch(function () { return { countries: [], total: 0 }; }),
     fetch(base + 'visitors-seed.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : { countries: [] }; }).catch(function () { return { countries: [] }; })
   ]).then(function (res) {
     /* earlier visitors (typed in by hand in visitors-seed.json) are added to the live GoatCounter numbers */
     var merged = {}, order = [];
-    (res[3].countries || []).concat(res[2].countries || []).forEach(function (c) {
+    (res[2].countries || []).concat(res[1].countries || []).forEach(function (c) {
       var key = (c.lat != null && c.lon != null) ? c.lat + ',' + c.lon + (c.detail ? '|' + c.detail : '') : String(c.code || c.name).toUpperCase();
       if (!merged[key]) { merged[key] = { code: c.code, name: c.name, lat: c.lat, lon: c.lon, detail: c.detail, count: 0 }; order.push(key); }
       merged[key].count += c.count;
