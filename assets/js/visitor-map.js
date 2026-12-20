@@ -151,11 +151,19 @@
 
     var stage = document.createElement('div');
     stage.className = 'pv-vmap-stage';
-    stage.appendChild(svg);
-    stage.appendChild(ctl);
+    var useLeaflet = !!window.L, mapDiv = null;
+    if (useLeaflet) {
+      /* real street map (OpenStreetMap tiles) through Leaflet; the drawn SVG map above is only the fallback */
+      mapDiv = document.createElement('div');
+      mapDiv.className = 'pv-vmap-leaflet';
+      stage.appendChild(mapDiv);
+    } else {
+      stage.appendChild(svg);
+      stage.appendChild(ctl);
+    }
     wrap.appendChild(stage);
     wrap.appendChild(info);
-    apply();
+    if (!useLeaflet) apply();
 
     /* country list, most visitors first */
     if (names.length) {
@@ -163,6 +171,9 @@
       ul.className = 'pv-vmap-list';
       names.forEach(function (k) {
         var cities = byCountry[k].cities.sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name); });
+        /* visitors counted by country only (no city known) show up as their own line, so the lines add up */
+        var known = cities.reduce(function (s, x) { return s + x.count; }, 0);
+        if (cities.length && byCountry[k].count > known) cities = cities.concat([{ name: 'City not known', count: byCountry[k].count - known, details: [] }]);
         var li = document.createElement('li');
         li.className = 'pv-vmap-country';
         var n = document.createElement('span'); n.textContent = (cities.length ? '▸ ' : '') + byCountry[k].name;
@@ -195,19 +206,53 @@
     }
     box.innerHTML = '';
     box.appendChild(wrap);
+
+    if (useLeaflet) {
+      var map = L.map(mapDiv, { minZoom: 0, maxZoom: 18, zoomSnap: 0.5, worldCopyJump: true, scrollWheelZoom: false }).setView([25, 15], 0);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+      }).addTo(map);
+      list.forEach(function (c) {
+        var p = (c.lat != null && c.lon != null) ? [c.lat, c.lon] : (world.countries[c.code] || world.countries[byName[String(c.name).toLowerCase()]]);
+        if (!p) return;
+        var m = L.circleMarker([p[0], p[1]], {
+          radius: 5 + 6 * Math.sqrt(c.count / max), color: '#ffffff', weight: 1.5,
+          fillColor: '#e3162f', fillOpacity: 0.9
+        }).addTo(map);
+        var txt = c.name + ': ' + c.count + (c.count === 1 ? ' visitor' : ' visitors');
+        m.on('mouseover click', function () { info.textContent = txt; });
+        m.on('mouseout', function () { info.textContent = defaultText; });
+      });
+      /* plain wheel keeps scrolling the page; Ctrl + wheel zooms the map */
+      mapDiv.addEventListener('wheel', function (e) {
+        if (!e.ctrlKey && !e.metaKey) return;
+        e.preventDefault();
+        if (e.deltaY < 0) map.zoomIn(0.5); else map.zoomOut(0.5);
+      }, { passive: false });
+    }
+  }
+
+  function loadLeaflet() {
+    if (window.L) return Promise.resolve();
+    var css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = 'assets/vendor/leaflet/leaflet.css';
+    document.head.appendChild(css);
+    return load('assets/vendor/leaflet/leaflet.js').catch(function () { /* fall back to the drawn map */ });
   }
 
   var base = 'assets/data/';
   Promise.all([
     window.VISITOR_WORLD ? Promise.resolve() : load(base + 'world-map.js'),
+    loadLeaflet(),
     fetch(base + 'visitors.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : { countries: [], total: 0 }; }).catch(function () { return { countries: [], total: 0 }; }),
     fetch(base + 'visitors-seed.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : { countries: [] }; }).catch(function () { return { countries: [] }; })
   ]).then(function (res) {
     /* earlier visitors (typed in by hand in visitors-seed.json) are added to the live GoatCounter numbers */
     var merged = {}, order = [];
-    (res[2].countries || []).concat(res[1].countries || []).forEach(function (c) {
-      var key = (c.lat != null && c.lon != null) ? c.lat + ',' + c.lon : String(c.code || c.name).toUpperCase();
-      if (!merged[key]) { merged[key] = { code: c.code, name: c.name, lat: c.lat, lon: c.lon, count: 0 }; order.push(key); }
+    (res[3].countries || []).concat(res[2].countries || []).forEach(function (c) {
+      var key = (c.lat != null && c.lon != null) ? c.lat + ',' + c.lon + (c.detail ? '|' + c.detail : '') : String(c.code || c.name).toUpperCase();
+      if (!merged[key]) { merged[key] = { code: c.code, name: c.name, lat: c.lat, lon: c.lon, detail: c.detail, count: 0 }; order.push(key); }
       merged[key].count += c.count;
     });
     var list = order.map(function (k) { return merged[k]; });
