@@ -208,14 +208,17 @@
     box.appendChild(wrap);
 
     if (useLeaflet) {
-      var map = L.map(mapDiv, { minZoom: 0, maxZoom: 18, zoomSnap: 0.5, worldCopyJump: true, scrollWheelZoom: false }).setView([25, 15], 0);
+      var map = L.map(mapDiv, { minZoom: 0, maxZoom: 18, zoomSnap: 0.5, worldCopyJump: true, scrollWheelZoom: false, attributionControl: false }).setView([25, 15], 0);
+      L.control.attribution({ prefix: '<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>' }).addTo(map);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
       }).addTo(map);
+      var pts = [];
       list.forEach(function (c) {
         var p = (c.lat != null && c.lon != null) ? [c.lat, c.lon] : (world.countries[c.code] || world.countries[byName[String(c.name).toLowerCase()]]);
         if (!p) return;
+        pts.push([p[0], p[1]]);
         var m = L.circleMarker([p[0], p[1]], {
           radius: 5 + 6 * Math.sqrt(c.count / max), color: '#ffffff', weight: 1.5,
           fillColor: '#e3162f', fillOpacity: 0.9
@@ -224,6 +227,9 @@
         m.on('mouseover click', function () { info.textContent = txt; });
         m.on('mouseout', function () { info.textContent = defaultText; });
       });
+      /* start with every visitor place in view; recheck the size once the footer has finished laying out */
+      function fit() { map.invalidateSize(); if (pts.length) map.fitBounds(pts, { padding: [16, 16], maxZoom: 3 }); }
+      fit(); setTimeout(fit, 400); window.addEventListener('load', fit);
       /* plain wheel keeps scrolling the page; Ctrl + wheel zooms the map */
       mapDiv.addEventListener('wheel', function (e) {
         if (!e.ctrlKey && !e.metaKey) return;

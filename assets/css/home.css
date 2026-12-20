@@ -2649,7 +2649,7 @@ html[data-theme="dark"] .pv-cv-tools button { color: #f1f1f1; background: #2b354
 .custom-background-end .footer-logos .pv-visit-footer, .pv-visit-footer { zoom: 1 !important; height: auto !important; overflow: visible !important; line-height: 1.3 !important; max-width: 260px; width: 260px; align-self: center; }
 @media (max-width: 700px) { .pv-visit-footer { width: 100% !important; max-width: 300px; } }
 .pv-vmap { display: block; }
-.pv-vmap svg { display: block; width: 100%; height: auto; max-width: 100%; }
+.pv-vmap-stage > svg { display: block; width: 100%; height: auto; max-width: 100%; }
 .pv-vmap-land { fill: #cfd5dc; stroke: none; }
 html[data-theme="dark"] .pv-vmap-land { fill: #566275; }
 .pv-vmap-pt { fill: #c8102e; fill-opacity: .82; stroke: #fff; stroke-width: .6; transition: fill-opacity .15s; }
@@ -2678,15 +2678,15 @@ html[data-theme="dark"] .pv-vmap-info { color: #c6cdd6; }
 .pv-vmap-list li.pv-vmap-country[role="button"]:hover span { text-decoration: underline; }
 
 /* visitor map: coloured map (blue sea, green land) */
-.pv-vmap svg { background: #2b6e9e; border-radius: 6px; }
+.pv-vmap-stage > svg { background: #2b6e9e; border-radius: 6px; }
 .pv-vmap-land, .pv-visit-footer .pv-vmap-land { fill: #8cc08a !important; stroke: #6aa56b; stroke-width: .25; }
-html[data-theme="dark"] .pv-vmap svg { background: #1d4d6e; }
+html[data-theme="dark"] .pv-vmap-stage > svg { background: #1d4d6e; }
 html[data-theme="dark"] .pv-vmap-land, html[data-theme="dark"] .pv-visit-footer .pv-vmap-land { fill: #5f9a6a !important; stroke: #4c8458; }
 .pv-vmap-pt { fill: #e3162f; fill-opacity: .92; stroke: #fff; stroke-width: .7; }
 
 /* visitor map: zoom buttons */
 .pv-vmap-stage { position: relative; }
-.pv-vmap svg { overflow: hidden; user-select: none; -webkit-user-select: none; }
+.pv-vmap-stage > svg { overflow: hidden; user-select: none; -webkit-user-select: none; }
 .pv-vmap-zoom { position: absolute; top: 5px; right: 5px; display: flex; flex-direction: column; gap: 3px; }
 .pv-vmap-zoom button { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 4px; background: rgba(255,255,255,.9); color: #3a4350; font: 600 15px/1 system-ui, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
 .pv-vmap-zoom button:hover:not(:disabled) { background: #fff; color: #750014; }
@@ -2700,3 +2700,8 @@ html[data-theme="dark"] .pv-vmap-land, html[data-theme="dark"] .pv-visit-footer 
 .pv-vmap-leaflet .leaflet-control-attribution a { color: #0b5cab !important; }
 .pv-vmap-leaflet .leaflet-bar a { color: #3a4350 !important; }
 @media (max-width: 700px) { .pv-vmap-leaflet { height: 220px; } }
+
+/* Leaflet: keep the footer rules above from touching its own svg/img elements */
+.pv-vmap-leaflet img, .pv-vmap-leaflet svg { max-width: none !important; }
+.pv-vmap-leaflet .leaflet-control-attribution, .pv-vmap-leaflet .leaflet-control-attribution a { color: #333 !important; line-height: 1.3 !important; }
+.pv-vmap-leaflet .leaflet-bar a { width: 26px !important; height: 26px !important; line-height: 26px !important; padding: 0 !important; font-size: 18px; text-decoration: none; }
