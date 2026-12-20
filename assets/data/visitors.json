@@ -1,10 +1,10 @@
 {
- "total": 37,
+ "total": 38,
  "countries": [
   {
    "code": "KR",
    "name": "South Korea",
-   "count": 33
+   "count": 34
   },
   {
    "code": "VN",
@@ -16,7 +16,7 @@
   {
    "code": "KR",
    "name": "South Korea",
-   "count": 33
+   "count": 34
   },
   {
    "code": "VN",
@@ -24,5 +24,5 @@
    "count": 4
   }
  ],
- "updated": "2026-12-20T11:00:00Z"
+ "updated": "2026-12-20T12:00:00Z"
 }
