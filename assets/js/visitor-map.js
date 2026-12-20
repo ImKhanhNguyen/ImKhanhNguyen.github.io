@@ -406,6 +406,11 @@
     main.appendChild(bar);
     main.appendChild(stage);
     main.appendChild(info);
+    var more = document.createElement('a');   /* shortcut to the mapmyvisitors page with the places of the visitors */
+    more.href = 'https://mapmyvisitors.com/web/1c9yt'; more.target = '_blank'; more.rel = 'noopener';
+    more.textContent = 'Visitor details \u2197';
+    more.style.cssText = 'display:inline-block;margin-top:2px;font-size:12px;color:inherit;opacity:.85;text-decoration:underline;text-underline-offset:3px';
+    main.appendChild(more);
     wrap.appendChild(main);
 
     /* ---------- country list, most visitors first; click a country to open its cities ---------- */
@@ -452,6 +457,23 @@
       });
       side.appendChild(ul);
       side.appendChild(panel);
+      /* who visited lately (last 24 hours): the cities their browsers reported, plus countries whose city is not known */
+      var rItems = [], used = {};
+      ((data && data.recent_cities) || []).forEach(function (c) { rItems.push(c.city + ' ' + c.count); used[c.code] = (used[c.code] || 0) + c.count; });
+      ((data && data.recent) || []).forEach(function (r) {
+        var code = r.code || byName[String(r.name).toLowerCase()];
+        var left = r.count - (used[code] || 0);
+        if (left > 0) rItems.push(((code && world.countries[code]) ? world.countries[code][2] : r.name) + ' ' + left);
+      });
+      if (rItems.length) {
+        var rec = document.createElement('p');
+        rec.className = 'pv-vmap-recent';
+        var dot = document.createElement('span'); dot.textContent = '\u25CF '; dot.style.color = '#ff8c00';
+        var strong = document.createElement('b'); strong.textContent = 'Recent visitors: ';
+        rec.appendChild(dot); rec.appendChild(strong);
+        rec.appendChild(document.createTextNode(rItems.join('  \u00B7  ')));
+        side.appendChild(rec);
+      }
       wrap.appendChild(side);
     }
 
@@ -512,6 +534,6 @@
       if (c.lat != null && c.lon != null) { if (rcKey[c.lat + ',' + c.lon]) c.recent = true; }
       else if (c.code && rcCode[c.code]) c.recent = true;
     });
-    if (window.VISITOR_WORLD) build(window.VISITOR_WORLD, { countries: list, total: total, recent: recent, updated: res[1].updated });
+    if (window.VISITOR_WORLD) build(window.VISITOR_WORLD, { countries: list, total: total, recent: recent, recent_cities: res[1].recent_cities || [], updated: res[1].updated });
   }).catch(function () { /* the map is optional; the footer simply stays empty */ });
 })();
