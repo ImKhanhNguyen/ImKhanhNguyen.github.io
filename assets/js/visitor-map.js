@@ -407,7 +407,8 @@
     main.appendChild(stage);
     main.appendChild(info);
     var key = document.createElement('p');   /* what the orange dot means */
-    key.style.cssText = 'margin:2px 0 0;font-size:12px;opacity:.9';
+    key.className = 'pv-vmap-info';   /* same colour as the line above it */
+    key.style.cssText = 'margin:2px 0 0;font-size:12px';
     key.innerHTML = '<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff8c00;box-shadow:0 0 0 3px rgba(255,140,0,.35);margin:0 7px 0 2px;vertical-align:middle"></span>Recent visitor';
     main.appendChild(key);
     var more = document.createElement('a');   /* shortcut to the mapmyvisitors page with the places of the visitors */
