@@ -503,6 +503,7 @@
       }
       if (c.regions && c.regions.length) merged[key].regions = c.regions;
       merged[key].count += c.count;
+      if (c.seen && !(merged[key].seen > c.seen)) merged[key].seen = c.seen;      /* optional: when a hand-typed visitor came, so it stays orange for 24 hours */
     });
     /* cities the visitors' browsers reported (live): they have a place on the map, so take them off the country-level dot */
     var liveCountry = {}, cityTotal = {};
@@ -536,6 +537,7 @@
     (res[1].recent_cities || []).forEach(function (c) { rcKey[c.lat + ',' + c.lon] = true; });
     recent.forEach(function (r) { if (r.code) rcCode[r.code] = true; });
     list.forEach(function (c) {
+      if (c.seen && Date.now() - Date.parse(c.seen) < 864e5) c.recent = true;
       if (c.lat != null && c.lon != null) { if (rcKey[c.lat + ',' + c.lon]) c.recent = true; }
       else if (c.code && rcCode[c.code]) c.recent = true;
     });
