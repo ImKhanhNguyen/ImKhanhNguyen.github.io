@@ -7,7 +7,7 @@
   { "name": "Brussels, Belgium", "code": "BE", "lat": 50.85, "lon": 4.35, "count": 1 },
   { "name": "Chungju, South Korea", "code": "KR", "lat": 36.9667, "lon": 127.95, "count": 1 },
   { "name": "Dak Nong, Vietnam", "code": "VN", "lat": 11.7833, "lon": 107.433, "count": 1 },
-  { "name": "Geroda, Germany", "code": "DE", "lat": 50.2759, "lon": 9.9103, "count": 1 },
+  { "name": "Platz, Germany", "code": "DE", "lat": 50.2759, "lon": 9.9103, "count": 1 },
   { "name": "Gwangmyeong, South Korea", "code": "KR", "lat": 37.4772, "lon": 126.8665, "count": 1 },
   { "name": "Gyeonggi-do, South Korea", "code": "KR", "lat": 37.3756, "lon": 127.6233, "count": 1 },
   { "name": "Ha Long, Vietnam", "code": "VN", "lat": 20.951, "lon": 107.0801, "count": 1 },
@@ -21,6 +21,8 @@
   { "name": "South Korea (unknown-city Korean visits, mostly the owner own tests, subtracted)", "code": "KR", "count": -19 },
   { "name": "Tuyen Quang, Vietnam", "code": "VN", "lat": 21.8233, "lon": 105.2181, "count": 1, "seen": "2026-12-20T13:50:00Z" },
   { "name": "Vietnam (the Tuyen Quang visit is already counted by GoatCounter, subtracted)", "code": "VN", "count": -1 },
+  { "name": "Dong Ha, Vietnam", "code": "VN", "lat": 16.8163, "lon": 107.1003, "count": 3, "seen": "2026-12-20T14:00:00Z" },
+  { "name": "Vietnam (the Dong Ha visits are already counted by GoatCounter, subtracted)", "code": "VN", "count": -3 },
   { "name": "Dong Hoi, Vietnam", "code": "VN", "lat": 17.4689, "lon": 106.6223, "count": 1 },
   { "name": "Vietnam (the Dong Hoi visit is already counted by GoatCounter, subtracted)", "code": "VN", "count": -1 },
   { "name": "Tehran, Iran", "code": "IR", "lat": 35.698, "lon": 51.4115, "count": 1 }
