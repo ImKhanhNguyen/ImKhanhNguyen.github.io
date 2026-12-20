@@ -33,4 +33,8 @@ jobs:
               git add assets/data/visitors.json
               git commit -m "Update visitor map"
               git pull --rebase || true
-
+              git push || true
+            fi
+            [ "$i" -lt 27 ] && sleep 120
+          done
+          echo "Done."
