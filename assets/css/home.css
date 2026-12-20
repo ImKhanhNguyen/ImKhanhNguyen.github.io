@@ -2772,3 +2772,9 @@ html .pv-vmap-stage > svg .pv-vmap-land, html[data-theme="dark"] .pv-vmap-stage 
 .pv-vmap-stage > svg .pv-vmap-land,html[data-theme="dark"] .pv-vmap-stage > svg .pv-vmap-land{stroke-width:.3px !important}
 
 .pv-vmap-stage > svg .pv-vmap-cname{fill:#0b2a45;font-weight:700;letter-spacing:.2px}
+
+.pv-vmap-stage > svg .pv-vmap-pt.now{fill:#ff8c00 !important;fill-opacity:1}
+.pv-vmap-stage > svg .pv-vmap-ring{fill:#ff8c00;fill-opacity:.55;stroke:none;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:pv-pulse 1.8s ease-out infinite}
+@keyframes pv-pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pv-vmap-stage > svg .pv-vmap-ring{animation:none;opacity:.4;transform:scale(1.8)}}
+.pv-vmap-stage > svg .pv-vmap-label{letter-spacing:0 !important;word-spacing:0 !important;text-transform:none !important}

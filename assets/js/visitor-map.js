@@ -69,7 +69,7 @@
     var places = [];
     list.forEach(function (c) {
       var p = (c.lat != null && c.lon != null) ? [c.lat, c.lon] : (world.countries[c.code] || world.countries[byName[String(c.name).toLowerCase()]]);
-      if (p) places.push({ c: c, lat: p[0], lon: p[1], k: Math.sqrt(c.count / max), hot: c.count >= 3 });
+      if (p) places.push({ c: c, lat: p[0], lon: p[1], k: Math.sqrt(c.count / max), recent: !!c.recent });
     });
 
     /* ---------- flat map (SVG) ---------- */
@@ -77,12 +77,13 @@
     svg.appendChild(el('path', { d: world.path, 'class': 'pv-vmap-land' }));
     var dots = [], active = null;
     places.forEach(function (pl) {
-      var r = 2.2 + 3.4 * pl.k + (pl.hot ? 0.8 : 0);
+      var r = 3 + 6.5 * pl.k;   /* more visitors = a bigger dot */
       var cx = pl.lon + 180, cy = 90 - pl.lat;
       var g = el('g', { 'class': 'pv-vmap-dot', tabindex: '0' });
       var hitC = el('circle', { cx: cx, cy: cy, r: Math.max(r + 4, 7), 'class': 'pv-vmap-hit' });
-      var ptC = el('circle', { cx: cx, cy: cy, r: r, 'class': 'pv-vmap-pt' + (pl.hot ? ' hot' : '') });
-      g.appendChild(hitC); g.appendChild(ptC);
+      var ptC = el('circle', { cx: cx, cy: cy, r: r, 'class': 'pv-vmap-pt' + (pl.recent ? ' now' : '') });
+      var ringC = pl.recent ? el('circle', { cx: cx, cy: cy, r: r, 'class': 'pv-vmap-ring' }) : null;   /* orange pulse = someone visited lately */
+      g.appendChild(hitC); if (ringC) g.appendChild(ringC); g.appendChild(ptC);
       var lab = null;
       if (pl.c.lat != null && pl.c.lon != null) {
         /* only a place with a city gets a name at its dot; the countries are named on the map itself */
@@ -91,7 +92,7 @@
         lab.style.display = 'none';
         g.appendChild(lab);
       }
-      dots.push({ hit: hitC, pt: ptC, hr: Math.max(r + 4, 7), r: r, lab: lab, cx: cx, cy: cy, pri: pl.c.count });
+      dots.push({ hit: hitC, ring: ringC, pt: ptC, hr: Math.max(r + 4, 7), r: r, lab: lab, cx: cx, cy: cy, pri: pl.c.count, cn: (world.countries[pl.c.code] ? world.countries[pl.c.code][2] : String(pl.c.name).split(',').pop().trim()) });
       function show() { if (active) active.classList.remove('on'); active = g; g.classList.add('on'); say(pl.c); }
       g.addEventListener('mouseenter', show);
       g.addEventListener('focus', show);
@@ -135,6 +136,7 @@
       });
       dots.forEach(function (d) {
         d.pt.setAttribute('r', d.r * k); d.hit.setAttribute('r', d.hr * k);
+        if (d.ring) d.ring.setAttribute('r', d.r * k);
       });
       dorder.forEach(function (d) {
         var fs = Math.min(13, 5.2 * Math.pow(z, 0.55)) / z;   /* the name grows a little when you zoom in */
@@ -143,6 +145,9 @@
         d.lab.style.fontSize = fs + 'px'; d.lab.style.strokeWidth = (fs * 0.28) + 'px';
         d.lab.style.display = free([x, y - fs * 0.9, x + ww, y + fs * 0.3]) ? '' : 'none';
       });
+      var near = null, nd = 1e9;
+      dots.forEach(function (d) { var q = (d.cx - cxv) * (d.cx - cxv) + (d.cy - cyv) * (d.cy - cyv); if (q < nd) { nd = q; near = d; } });
+      if (near && z >= 2.5) { where.textContent = near.cn; where.style.display = mode === 'map' ? '' : 'none'; } else where.style.display = 'none';
       svg.style.touchAction = z > 1 ? 'none' : 'pan-y';
       svg.style.cursor = z > 1 ? 'grab' : '';
       bIn.disabled = z >= MAXZ; bOut.disabled = z <= 1;
@@ -289,11 +294,16 @@
       gdots.forEach(function (d) {
         var p = proj(d.lat, d.lon);
         d.vis = p.c > 0.02; d.sx = gcx + gR * p.x; d.sy = gcy - gR * p.y;
-        d.r = 3 + 3.2 * d.pl.k;
+        d.r = 4 + 6 * d.pl.k;
         if (!d.vis) return;
         ctx.beginPath(); ctx.arc(d.sx, d.sy, d.r + (d === hoverDot ? 1.5 : 0), 0, 6.2832);
-        ctx.fillStyle = d === hoverDot ? '#7bff7b' : '#0f9d0f'; ctx.fill();
+        ctx.fillStyle = d.pl.recent ? '#ff8c00' : (d === hoverDot ? '#7bff7b' : '#0f9d0f'); ctx.fill();
         ctx.lineWidth = 1; ctx.strokeStyle = '#fff'; ctx.stroke();
+        if (d.pl.recent) {      /* pulse */
+          var ph = (Date.now() % 1800) / 1800;
+          ctx.beginPath(); ctx.arc(d.sx, d.sy, d.r + 2 + ph * 9, 0, 6.2832);
+          ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,140,0,' + (0.7 * (1 - ph)) + ')'; ctx.stroke();
+        }
       });
     }
     function tick(t) {
@@ -353,6 +363,10 @@
     var stage = document.createElement('div');
     stage.className = 'pv-vmap-stage';
     stage.appendChild(svg); stage.appendChild(ctl); stage.appendChild(canvas);
+    /* when zoomed in the middle of the country is out of sight, so its name is also shown in the corner */
+    var where = document.createElement('div');
+    where.style.cssText = 'position:absolute;top:6px;left:6px;z-index:3;display:none;padding:2px 9px;border-radius:10px;background:rgba(255,255,255,.9);color:#0b2a45;font:700 12px/1.5 Roboto,system-ui,sans-serif;pointer-events:none';
+    stage.appendChild(where);
 
     var bar = document.createElement('div');
     bar.className = 'pv-vmap-modes';
@@ -367,7 +381,7 @@
       mode = m; store('pv-vmap-mode', m);
       var flat = m === 'map';
       svg.style.display = flat ? '' : 'none';
-      if (!flat) { bIn.disabled = gz >= GMAX; bOut.disabled = gz <= 1; }
+      if (!flat) { bIn.disabled = gz >= GMAX; bOut.disabled = gz <= 1; where.style.display = 'none'; }
       canvas.style.display = flat ? 'none' : 'block';
       Object.keys(modeBtns).forEach(function (k) { modeBtns[k].setAttribute('aria-pressed', k === m ? 'true' : 'false'); });
       info.textContent = defaultText; hoverDot = null;
@@ -400,9 +414,7 @@
       side.className = 'pv-vmap-side';
       var head = document.createElement('p');
       head.className = 'pv-vmap-head';
-      var recentTotal = 0; Object.keys(recentBy).forEach(function (k) { recentTotal += recentBy[k]; });
       head.textContent = 'Visitors by country';
-      if (recentTotal) { var sm = document.createElement('small'); sm.textContent = '  +N = last 7 days'; head.appendChild(sm); }
       side.appendChild(head);
       var ul = document.createElement('ul');
       ul.className = 'pv-vmap-list';
@@ -417,8 +429,6 @@
         var n = document.createElement('span'); n.textContent = byCountry[k].name;
         var v = document.createElement('b'); v.textContent = byCountry[k].count;
         li.appendChild(n); li.appendChild(v);
-        var rc = recentBy[k];
-        if (rc) { var nw = document.createElement('i'); nw.className = 'pv-vmap-new'; nw.textContent = '+' + rc; nw.title = rc + ' in the last 7 days'; li.appendChild(nw); }
         ul.appendChild(li);
         var regions = byCountry[k].regions || [];
         if (cities.length || regions.length) {
@@ -442,24 +452,7 @@
       });
       side.appendChild(ul);
       side.appendChild(panel);
-      /* recent visitors: the countries seen in the last 7 days */
-      var recentList = ((data && data.recent) || []).slice().sort(function (a, b) { return b.count - a.count; });
-      var rec = document.createElement('p');
-      rec.className = 'pv-vmap-recent';
-      var strong = document.createElement('b'); strong.textContent = 'Recent visitors (last 7 days): ';
-      rec.appendChild(strong);
-      if (recentList.length) {
-        rec.appendChild(document.createTextNode(recentList.map(function (r) {
-          var code = r.code || byName[String(r.name).toLowerCase()];
-          return ((code && world.countries[code]) ? world.countries[code][2] : r.name) + ' ' + r.count;
-        }).join('  \u00B7  ')));
-      } else {
-        rec.appendChild(document.createTextNode('none yet'));
-      }
-      if (data && data.updated) {
-        var up = document.createElement('small'); up.textContent = '  (updated ' + String(data.updated).slice(0, 16).replace('T', ' ') + ' UTC)'; rec.appendChild(up);
-      }
-      side.appendChild(rec);      wrap.appendChild(side);
+      wrap.appendChild(side);
     }
 
     box.innerHTML = '';
@@ -511,6 +504,14 @@
       n = Math.min(n, sum[r.code] != null ? sum[r.code] : n);
       return { code: r.code, name: r.name, count: n };
     }).filter(function (r) { return r.count > 0; });
+    /* orange = somebody visited lately (last 24 hours): a city reported by a visitor's browser, or the middle of a country for a visit whose city is unknown */
+    var rcKey = {}, rcCode = {};
+    (res[1].recent_cities || []).forEach(function (c) { rcKey[c.lat + ',' + c.lon] = true; });
+    recent.forEach(function (r) { if (r.code) rcCode[r.code] = true; });
+    list.forEach(function (c) {
+      if (c.lat != null && c.lon != null) { if (rcKey[c.lat + ',' + c.lon]) c.recent = true; }
+      else if (c.code && rcCode[c.code]) c.recent = true;
+    });
     if (window.VISITOR_WORLD) build(window.VISITOR_WORLD, { countries: list, total: total, recent: recent, updated: res[1].updated });
   }).catch(function () { /* the map is optional; the footer simply stays empty */ });
 })();

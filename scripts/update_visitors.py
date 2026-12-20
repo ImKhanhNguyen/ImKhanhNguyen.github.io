@@ -16,7 +16,7 @@ import urllib.request
 SITE = "https://imkhanhnguyen.goatcounter.com"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "data", "visitors.json")
 START = "2020-01-01T00:00:00Z"
-RECENT_DAYS = 7
+RECENT_DAYS = 1      # "recent" = the last 24 hours (shown as orange dots)
 
 
 def get(path, token):
@@ -119,9 +119,12 @@ def main():
     cities = city_events(START, end_s, token)
     if cities is None:      # keep the cities we already had when the hits cannot be read
         cities = (old or {}).get("cities") or []
-    result = {"total": sum(c["count"] for c in countries), "countries": countries, "recent": recent, "cities": cities}
+    recent_cities = city_events((end - datetime.timedelta(days=RECENT_DAYS)).strftime(fmt), end_s, token)
+    if recent_cities is None:
+        recent_cities = (old or {}).get("recent_cities") or []
+    result = {"total": sum(c["count"] for c in countries), "countries": countries, "recent": recent, "cities": cities, "recent_cities": recent_cities}
 
-    if old is not None and old.get("countries") == countries and old.get("recent") == recent and old.get("cities") == cities:
+    if old is not None and old.get("countries") == countries and old.get("recent") == recent and old.get("cities") == cities and old.get("recent_cities") == recent_cities:
         print("No change.")
         return 0
     result["updated"] = end_s
