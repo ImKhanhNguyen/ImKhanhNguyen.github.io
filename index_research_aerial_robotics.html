@@ -178,6 +178,20 @@
 
 </div>
 <script>/* GoatCounter visit counter: published site only, not localhost or a local file */
-if (!/^(localhost|127\.|\[::1\]|$)/.test(location.hostname)) { var gc = document.createElement("script"); gc.async = true; gc.src = "//gc.zgo.at/count.js"; gc.setAttribute("data-goatcounter", "https://imkhanhnguyen.goatcounter.com/count"); document.head.appendChild(gc); }</script>
+if (!/^(localhost|127\.|\[::1\]|$)/.test(location.hostname)) { var gc = document.createElement("script"); gc.async = true; gc.src = "//gc.zgo.at/count.js"; gc.setAttribute("data-goatcounter", "https://imkhanhnguyen.goatcounter.com/count"); document.head.appendChild(gc); }
+/* mapmyvisitors: only records visitor places (city) for the owner; its own map is kept hidden */
+if (!/^(localhost|127\.|\[::1\]|$)/.test(location.hostname)) { var mh = document.createElement("div"); mh.setAttribute("aria-hidden", "true"); mh.style.cssText = "position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden"; var mm = document.createElement("script"); mm.id = "mapmyvisitors"; mm.async = true; mm.src = "//mapmyvisitors.com/map.js?d=fUs7guW67dOK0naT1ik2-G2M6OArXA1NUcZeNYxjAOM&cl=ffffff&w=a"; mh.appendChild(mm); document.body.appendChild(mh); }
+/* city of the visitor: looked up once per visit from the visitor's IP (ipwho.is) and counted as a GoatCounter event; own browsers with skipgc are left out */
+if (!/^(localhost|127\.|\[::1\]|$)/.test(location.hostname) && localStorage.getItem("skipgc") !== "t" && !sessionStorage.getItem("pvcity")) {
+  sessionStorage.setItem("pvcity", "1");
+  fetch("https://ipwho.is/?fields=success,city,country_code,latitude,longitude").then(function (r) { return r.json(); }).then(function (g) {
+    if (!g || !g.success || !g.city) return;
+    var p = "city:" + g.city + "|" + g.country_code + "|" + (+g.latitude).toFixed(2) + "|" + (+g.longitude).toFixed(2), n = 0;
+    var t = setInterval(function () {
+      if (window.goatcounter && window.goatcounter.count) { clearInterval(t); window.goatcounter.count({ path: p, title: "city", event: true }); }
+      else if (++n > 40) clearInterval(t);
+    }, 250);
+  }).catch(function () {});
+}</script>
 </body>
 </html>

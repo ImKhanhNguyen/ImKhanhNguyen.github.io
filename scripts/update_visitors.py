@@ -55,33 +55,48 @@ def countries_from(rows):
     return out
 
 
-def add_regions(countries, start, end, token):
-    """GoatCounter only knows the region (province / city area), never the street or the IP address.
-    Best effort: ask for the regions of every country; if the API refuses, just leave them out."""
-    shown = False
-    for c in countries:
-        rid = c.pop("_id", None)
+def city_events(start, end, token):
+    """The visitor's browser reports its city as a GoatCounter event named
+    "city:<City>|<CC>|<lat>|<lon>" (see the script at the bottom of every page).
+    Returns [{"city","code","lat","lon","count"}], or None when the hits cannot be read."""
+    found, seen = {}, []
+    for _ in range(20):
+        path = "/api/v0/stats/hits?limit=100&start=%s&end=%s" % (start, end)
+        if seen:
+            path += "&exclude_paths=" + ",".join(str(i) for i in seen)
         try:
-            data = get("/api/v0/stats/locations/%s?limit=50&start=%s&end=%s" % (urllib.parse.quote(str(rid)), start, end), token)
+            data = get(path, token)
         except Exception as err:
-            if not shown:
-                print("Regions are not available (%s)." % err)
-                shown = True
-            continue
-        regs = [{"name": r.get("name") or "", "count": int(r.get("count") or 0)} for r in (data.get("stats") or []) if int(r.get("count") or 0) > 0 and r.get("name")]
-        if regs:
-            c["regions"] = regs
-        if not shown:
-            print("Regions answer for %s: %s" % (c["name"], json.dumps(data)[:300]))
-            shown = True
-
+            print("City events are not readable (%s)." % err)
+            return None
+        hits = data.get("hits") or []
+        for h in hits:
+            if h.get("path_id") is not None:
+                seen.append(h["path_id"])
+            p = str(h.get("path") or "").lstrip("/")
+            if not p.startswith("city:"):
+                continue
+            parts = p[5:].split("|")
+            if len(parts) != 4:
+                continue
+            try:
+                lat, lon = round(float(parts[2]), 2), round(float(parts[3]), 2)
+            except ValueError:
+                continue
+            key = (parts[0].strip(), parts[1].strip().upper(), lat, lon)
+            found[key] = found.get(key, 0) + int(h.get("count") or 0)
+        if not data.get("more") or not hits:
+            break
+    out = [{"city": k[0], "code": k[1], "lat": k[2], "lon": k[3], "count": n} for k, n in found.items() if n > 0 and k[0]]
+    out.sort(key=lambda c: (-c["count"], c["city"]))
+    return out
 
 def main():
     token = os.environ.get("GOATCOUNTER_TOKEN", "").strip()
     if not token:
         print("GOATCOUNTER_TOKEN is not set; nothing to do.")
         return 0
-    end = datetime.datetime.now(datetime.timezone.utc).replace(minute=0, second=0, microsecond=0)
+    end = datetime.datetime.now(datetime.timezone.utc).replace(second=0, microsecond=0)
     fmt = "%Y-%m-%dT%H:%M:%SZ"
     end_s = end.strftime(fmt)
     all_rows = locations(START, end_s, token)
@@ -93,18 +108,20 @@ def main():
 
     countries = countries_from(all_rows)
     recent = countries_from(recent_rows)
-    add_regions(countries, START, end_s, token)
-    for c in recent:
+    for c in countries + recent:
         c.pop("_id", None)
-    result = {"total": sum(c["count"] for c in countries), "countries": countries, "recent": recent}
-
     old = None
     try:
         with open(OUT, encoding="utf-8") as fh:
             old = json.load(fh)
     except (OSError, ValueError):
         pass
-    if old is not None and old.get("countries") == countries and old.get("recent") == recent:
+    cities = city_events(START, end_s, token)
+    if cities is None:      # keep the cities we already had when the hits cannot be read
+        cities = (old or {}).get("cities") or []
+    result = {"total": sum(c["count"] for c in countries), "countries": countries, "recent": recent, "cities": cities}
+
+    if old is not None and old.get("countries") == countries and old.get("recent") == recent and old.get("cities") == cities:
         print("No change.")
         return 0
     result["updated"] = end_s

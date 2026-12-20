@@ -40,7 +40,8 @@
       var key = String(code || nm).toUpperCase();
       if (!byCountry[key]) { byCountry[key] = { name: nm, count: 0, cities: [], regions: [] }; names.push(key); }
       byCountry[key].count += c.count;
-      if (c.regions && c.regions.length) byCountry[key].regions = c.regions;
+      var known = (c.regions || []).filter(function (r) { return r && r.name && !/unknown/i.test(r.name); });
+      if (known.length) byCountry[key].regions = known;
       if (c.lat != null && c.lon != null && String(c.name).indexOf(',') > 0) {
         var cn0 = String(c.name).split(',')[0].trim(), cs = byCountry[key].cities, hit = null;
         cs.forEach(function (x) { if (x.name === cn0) hit = x; });
@@ -83,7 +84,8 @@
       var ptC = el('circle', { cx: cx, cy: cy, r: r, 'class': 'pv-vmap-pt' + (pl.hot ? ' hot' : '') });
       g.appendChild(hitC); g.appendChild(ptC);
       var lab = null;
-      if (pl.c.lat != null && pl.c.lon != null) {
+      {
+        /* a place with coordinates shows its city; a live GoatCounter visit knows only the country, so it shows the country */
         lab = el('text', { x: cx, y: cy, 'class': 'pv-vmap-label', 'pointer-events': 'none' });
         lab.textContent = String(pl.c.name).split(',')[0];
         lab.style.display = 'none';
@@ -100,7 +102,7 @@
     svg.addEventListener('mouseleave', clearDot);
     svg.addEventListener('click', clearDot);
 
-    var W = 360, H = 148, X0 = 0, Y0 = 6, MAXZ = 60;
+    var W = 360, H = 148, X0 = 0, Y0 = 6, MAXZ = 80;
     var z = 1, cxv = X0 + W / 2, cyv = Y0 + H / 2, moved = false;
     function apply() {
       var w = W / z, h = H / z;
@@ -114,8 +116,9 @@
           d.lab.style.display = z >= 2.5 ? '' : 'none';
           d.lab.setAttribute('x', d.cx + d.r * k + 1.5 / z);
           d.lab.setAttribute('y', d.cy + 1.6 / z);
-          d.lab.style.fontSize = (5.2 / z) + 'px';
-          d.lab.style.strokeWidth = (1.4 / z) + 'px';
+          var fs = Math.min(13, 5.2 * Math.pow(z, 0.55)) / z;   /* the name grows a little when you zoom in */
+          d.lab.style.fontSize = fs + 'px';
+          d.lab.style.strokeWidth = (fs * 0.28) + 'px';
         }
       });
       svg.style.touchAction = z > 1 ? 'none' : 'pan-y';
@@ -446,9 +449,33 @@
       if (c.regions && c.regions.length) merged[key].regions = c.regions;
       merged[key].count += c.count;
     });
+    /* cities the visitors' browsers reported (live): they have a place on the map, so take them off the country-level dot */
+    var liveCountry = {}, cityTotal = {};
+    (res[1].countries || []).forEach(function (c) { if (c.code) liveCountry[c.code] = c.count; });
+    (res[1].cities || []).forEach(function (c) {
+      var w = window.VISITOR_WORLD && window.VISITOR_WORLD.countries[c.code];
+      if (!w || c.lat == null || c.lon == null || !(c.count > 0)) return;
+      var key = c.lat + ',' + c.lon;
+      if (!merged[key]) { merged[key] = { code: c.code, name: c.city + ', ' + w[2], lat: c.lat, lon: c.lon, count: 0 }; order.push(key); }
+      merged[key].count += c.count;
+      cityTotal[c.code] = (cityTotal[c.code] || 0) + c.count;
+    });
+    Object.keys(cityTotal).forEach(function (code) {
+      var cut2 = Math.min(cityTotal[code], liveCountry[code] || 0);
+      if (merged[code]) merged[code].count -= cut2;
+    });
     var list = order.map(function (k) { return merged[k]; }).filter(function (c) { return c.count > 0; });
     list.sort(function (a, b) { return b.count - a.count; });
     var total = list.reduce(function (s, c) { return s + c.count; }, 0);
-    if (window.VISITOR_WORLD) build(window.VISITOR_WORLD, { countries: list, total: total, recent: res[1].recent || [], updated: res[1].updated });
+    /* the last-7-days numbers must follow the same corrections as the totals: take off the own visits (negative seed lines) and never exceed the country total */
+    var cut = {}, sum = {};
+    (res[2].countries || []).forEach(function (c) { if (c.count < 0 && c.code) cut[c.code] = (cut[c.code] || 0) + c.count; });
+    list.forEach(function (c) { if (c.code) sum[c.code] = (sum[c.code] || 0) + c.count; });
+    var recent = (res[1].recent || []).map(function (r) {
+      var n = r.count + (cut[r.code] || 0);
+      n = Math.min(n, sum[r.code] != null ? sum[r.code] : n);
+      return { code: r.code, name: r.name, count: n };
+    }).filter(function (r) { return r.count > 0; });
+    if (window.VISITOR_WORLD) build(window.VISITOR_WORLD, { countries: list, total: total, recent: recent, updated: res[1].updated });
   }).catch(function () { /* the map is optional; the footer simply stays empty */ });
 })();
