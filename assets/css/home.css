@@ -2720,3 +2720,44 @@ html .pv-vmap-stage > svg .pv-vmap-land, html[data-theme="dark"] .pv-vmap-stage 
 .pv-vmap-stage .pv-vmap-zoom button:first-child { border-radius: 3px 3px 0 0; }
 .pv-vmap-stage .pv-vmap-zoom button:last-child { border-radius: 0 0 3px 3px; }
 canvas.pv-vmap-globe { display: block; width: 100%; max-width: 260px; aspect-ratio: 1 / .98; cursor: grab; margin: 0 auto; }
+
+/* visitor map: map on the left, country list on the right (one row) */
+@media (min-width: 701px) {
+  .custom-background-end .footer-logos .pv-visit-footer, .pv-visit-footer { width: 560px !important; max-width: 560px !important; }
+  .pv-vmap { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 18px; align-items: start; }
+}
+@media (max-width: 700px) { .pv-vmap { display: block; } .pv-vmap-side { margin-top: 8px; } }
+.pv-vmap-main { min-width: 0; }
+.pv-vmap-side { min-width: 0; max-height: 262px; overflow-y: auto; padding-right: 4px; }
+.pv-vmap-side .pv-vmap-list { margin-top: 0; }
+.pv-vmap-head { margin: 0 0 4px; font-size: .78rem; font-weight: 700; color: #fff !important; line-height: 1.3; }
+.pv-vmap-head small { font-weight: 400; color: #d5dbe3; font-size: .68rem; }
+.pv-vmap-new { font-style: normal; font-weight: 700; font-size: .68rem; color: #7dff9a; margin-left: 6px; }
+.pv-vmap-modes button { font-family: 'Roboto', system-ui, sans-serif !important; }
+
+/* visitor map: countries as a row of chips (no scroll bar), cities of the clicked country in one line below */
+@media (min-width: 701px) {
+  .custom-background-end .footer-logos .pv-visit-footer, .pv-visit-footer { width: 760px !important; max-width: 760px !important; }
+  .pv-vmap { grid-template-columns: 260px minmax(0, 1fr); }
+}
+.pv-vmap-side { max-height: none !important; overflow: visible !important; padding-right: 0 !important; }
+.pv-vmap-list { display: flex !important; flex-wrap: wrap; gap: 6px 8px !important; }
+.pv-vmap-list li.pv-vmap-country { display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 10px; margin: 0 !important; border: 1px solid rgba(255,255,255,.3) !important; border-radius: 14px; background: rgba(255,255,255,.07); white-space: nowrap; }
+.pv-vmap-list li.pv-vmap-country.has-cities { cursor: pointer; }
+.pv-vmap-list li.pv-vmap-country.has-cities:hover { background: rgba(255,255,255,.16); }
+.pv-vmap-list li.pv-vmap-country[aria-expanded="true"] { background: #fff; border-color: #fff !important; }
+.pv-vmap-list li.pv-vmap-country[aria-expanded="true"], .pv-vmap-list li.pv-vmap-country[aria-expanded="true"] b { color: #750014 !important; }
+.pv-vmap-new { margin-left: 0; }
+.pv-vmap-cities { margin: 8px 0 0; font-size: .78rem; line-height: 1.5; color: #e8edf2 !important; }
+.pv-vmap-cities[hidden] { display: none; }
+.pv-vmap-recent { margin: 10px 0 0; font-size: .78rem; line-height: 1.5; color: #d5dbe3 !important; }
+.pv-vmap-recent b { color: #fff !important; }
+.pv-vmap-recent small { opacity: .75; font-size: .68rem; }
+.pv-vmap-modes button { font-family: 'Roboto', system-ui, sans-serif !important; }
+
+/* dark mode: visitor numbers in cyan */
+html[data-theme="dark"] .pv-vmap-list li.pv-vmap-country b, html[data-theme="dark"] .pv-vmap-recent b + *, html[data-theme="dark"] .pv-vmap-head small { color: #22d3ee !important; }
+html[data-theme="dark"] .pv-vmap-list li.pv-vmap-country[aria-expanded="true"] b { color: #0e7490 !important; }
+html[data-theme="dark"] .pv-vmap-info { color: #22d3ee !important; }
+
+.pv-vmap-cities { white-space: pre-line; }
