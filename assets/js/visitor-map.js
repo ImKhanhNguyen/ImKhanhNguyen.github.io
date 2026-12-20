@@ -409,7 +409,7 @@
     var key = document.createElement('p');   /* what the orange dot means */
     key.className = 'pv-vmap-info';   /* same colour as the line above it */
     key.style.cssText = 'margin:2px 0 0;font-size:12px';
-    key.innerHTML = '<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff8c00;box-shadow:0 0 0 3px rgba(255,140,0,.35);margin:0 7px 0 2px;vertical-align:middle"></span>Recent visitor';
+    key.innerHTML = '<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff8c00;box-shadow:0 0 0 3px rgba(255,140,0,.35);margin:0 7px 0 2px;vertical-align:middle"></span>Recent visitor (24h)';
     main.appendChild(key);
     var more = document.createElement('a');   /* shortcut to the mapmyvisitors page with the places of the visitors */
     more.href = 'https://mapmyvisitors.com/web/1c9yt'; more.target = '_blank'; more.rel = 'noopener';
@@ -463,18 +463,13 @@
       side.appendChild(ul);
       side.appendChild(panel);
       /* who visited lately (last 24 hours): the cities their browsers reported, plus countries whose city is not known */
-      var rItems = [], used = {};
-      ((data && data.recent_cities) || []).forEach(function (c) { rItems.push(c.city + ' ' + c.count); used[c.code] = (used[c.code] || 0) + c.count; });
-      ((data && data.recent) || []).forEach(function (r) {
-        var code = r.code || byName[String(r.name).toLowerCase()];
-        var left = r.count - (used[code] || 0);
-        if (left > 0) rItems.push(((code && world.countries[code]) ? world.countries[code][2] : r.name) + ' ' + left);
-      });
+      var rItems = [];
+      list.forEach(function (c) { if (c.recent) rItems.push((c.lat != null && c.lon != null ? String(c.name).split(',')[0] : c.name) + ' ' + (c.rcount || c.count)); });   /* the same places that have an orange dot */
       if (rItems.length) {
         var rec = document.createElement('p');
         rec.className = 'pv-vmap-recent';
         var dot = document.createElement('span'); dot.textContent = '\u25CF '; dot.style.color = '#ff8c00';
-        var strong = document.createElement('b'); strong.textContent = 'Recent visitors: ';
+        var strong = document.createElement('b'); strong.textContent = 'Recent visitors (24h): ';
         rec.appendChild(dot); rec.appendChild(strong);
         rec.appendChild(document.createTextNode(rItems.join('  \u00B7  ')));
         side.appendChild(rec);
@@ -534,12 +529,12 @@
     }).filter(function (r) { return r.count > 0; });
     /* orange = somebody visited lately (last 24 hours): a city reported by a visitor's browser, or the middle of a country for a visit whose city is unknown */
     var rcKey = {}, rcCode = {};
-    (res[1].recent_cities || []).forEach(function (c) { rcKey[c.lat + ',' + c.lon] = true; });
-    recent.forEach(function (r) { if (r.code) rcCode[r.code] = true; });
+    (res[1].recent_cities || []).forEach(function (c) { rcKey[c.lat + ',' + c.lon] = c.count; });
+    recent.forEach(function (r) { if (r.code) rcCode[r.code] = r.count; });
     list.forEach(function (c) {
-      if (c.seen && Date.now() - Date.parse(c.seen) < 864e5) c.recent = true;
-      if (c.lat != null && c.lon != null) { if (rcKey[c.lat + ',' + c.lon]) c.recent = true; }
-      else if (c.code && rcCode[c.code]) c.recent = true;
+      if (c.seen && Date.now() - Date.parse(c.seen) < 864e5) { c.recent = true; c.rcount = c.count; }
+      if (c.lat != null && c.lon != null) { if (rcKey[c.lat + ',' + c.lon]) { c.recent = true; c.rcount = rcKey[c.lat + ',' + c.lon]; } }
+      else if (c.code && rcCode[c.code]) { c.recent = true; c.rcount = Math.min(c.count, rcCode[c.code]); }
     });
     if (window.VISITOR_WORLD) build(window.VISITOR_WORLD, { countries: list, total: total, recent: recent, recent_cities: res[1].recent_cities || [], updated: res[1].updated });
   }).catch(function () { /* the map is optional; the footer simply stays empty */ });
