@@ -1,5 +1,5 @@
 {
- "total": 38,
+ "total": 40,
  "countries": [
   {
    "code": "KR",
@@ -9,7 +9,7 @@
   {
    "code": "VN",
    "name": "Vietnam",
-   "count": 4
+   "count": 6
   }
  ],
  "recent": [
@@ -21,8 +21,26 @@
   {
    "code": "VN",
    "name": "Vietnam",
-   "count": 4
+   "count": 6
   }
  ],
- "updated": "2026-12-20T12:00:00Z"
+ "cities": [
+  {
+   "city": "Viet Tri",
+   "code": "VN",
+   "lat": 21.32,
+   "lon": 105.4,
+   "count": 1
+  }
+ ],
+ "recent_cities": [
+  {
+   "city": "Viet Tri",
+   "code": "VN",
+   "lat": 21.32,
+   "lon": 105.4,
+   "count": 1
+  }
+ ],
+ "updated": "2026-12-20T13:55:00Z"
 }
