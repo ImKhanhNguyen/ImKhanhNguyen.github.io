@@ -1,15 +1,15 @@
 {
- "total": 87,
+ "total": 102,
  "countries": [
   {
    "code": "VN",
    "name": "Vietnam",
-   "count": 47
+   "count": 60
   },
   {
    "code": "KR",
    "name": "South Korea",
-   "count": 38
+   "count": 40
   },
   {
    "code": "BR",
@@ -26,22 +26,12 @@
   {
    "code": "VN",
    "name": "Vietnam",
-   "count": 47
+   "count": 54
   },
   {
    "code": "KR",
    "name": "South Korea",
-   "count": 27
-  },
-  {
-   "code": "BR",
-   "name": "Brazil",
-   "count": 1
-  },
-  {
-   "code": "SG",
-   "name": "Singapore",
-   "count": 1
+   "count": 6
   }
  ],
  "cities": [
@@ -50,27 +40,41 @@
    "code": "VN",
    "lat": 21.02,
    "lon": 105.84,
-   "count": 7
+   "count": 8
   },
   {
    "city": "Ho Chi Minh City",
    "code": "VN",
    "lat": 10.82,
    "lon": 106.63,
-   "count": 6
+   "count": 8
   },
   {
    "city": "Viet Tri",
    "code": "VN",
    "lat": 21.32,
    "lon": 105.4,
-   "count": 3
+   "count": 4
+  },
+  {
+   "city": "Pleiku",
+   "code": "VN",
+   "lat": 13.98,
+   "lon": 108.0,
+   "count": 2
   },
   {
    "city": "Ansan-si",
    "code": "KR",
    "lat": 37.32,
    "lon": 126.82,
+   "count": 1
+  },
+  {
+   "city": "Can Tho",
+   "code": "VN",
+   "lat": 10.04,
+   "lon": 105.79,
    "count": 1
   },
   {
@@ -81,17 +85,17 @@
    "count": 1
   },
   {
-   "city": "Pleiku",
-   "code": "VN",
-   "lat": 13.98,
-   "lon": 108.0,
-   "count": 1
-  },
-  {
    "city": "Seoul",
    "code": "KR",
    "lat": 37.57,
    "lon": 126.98,
+   "count": 1
+  },
+  {
+   "city": "Suwon",
+   "code": "KR",
+   "lat": 37.29,
+   "lon": 127.01,
    "count": 1
   },
   {
@@ -108,14 +112,14 @@
    "code": "VN",
    "lat": 21.02,
    "lon": 105.84,
-   "count": 7
+   "count": 8
   },
   {
    "city": "Ho Chi Minh City",
    "code": "VN",
    "lat": 10.82,
    "lon": 106.63,
-   "count": 6
+   "count": 8
   },
   {
    "city": "Viet Tri",
@@ -125,10 +129,24 @@
    "count": 3
   },
   {
+   "city": "Pleiku",
+   "code": "VN",
+   "lat": 13.98,
+   "lon": 108.0,
+   "count": 2
+  },
+  {
    "city": "Ansan-si",
    "code": "KR",
    "lat": 37.32,
    "lon": 126.82,
+   "count": 1
+  },
+  {
+   "city": "Can Tho",
+   "code": "VN",
+   "lat": 10.04,
+   "lon": 105.79,
    "count": 1
   },
   {
@@ -139,17 +157,17 @@
    "count": 1
   },
   {
-   "city": "Pleiku",
-   "code": "VN",
-   "lat": 13.98,
-   "lon": 108.0,
-   "count": 1
-  },
-  {
    "city": "Seoul",
    "code": "KR",
    "lat": 37.57,
    "lon": 126.98,
+   "count": 1
+  },
+  {
+   "city": "Suwon",
+   "code": "KR",
+   "lat": 37.29,
+   "lon": 127.01,
    "count": 1
   },
   {
@@ -160,5 +178,5 @@
    "count": 1
   }
  ],
- "updated": "2026-12-21T09:28:00Z"
+ "updated": "2026-12-21T18:51:00Z"
 }
