@@ -464,7 +464,17 @@
       side.appendChild(panel);
       /* who visited lately (last 24 hours): the cities their browsers reported, plus countries whose city is not known */
       var rItems = [];
-      list.forEach(function (c) { if (c.recent) rItems.push((c.lat != null && c.lon != null ? String(c.name).split(',')[0] : c.name) + ' ' + (c.rcount || c.count)); });   /* the same places that have an orange dot */
+      var rGroups = {};   /* the same places that have an orange dot, grouped by country (A-Z), cities A-Z inside each country */
+      list.forEach(function (c) {
+        if (!c.recent) return;
+        var hasCity = c.lat != null && c.lon != null, parts = String(c.name).split(','), country = hasCity ? parts[parts.length - 1].trim() : c.name;
+        (rGroups[country] = rGroups[country] || []).push({ city: hasCity ? parts[0].trim() : '', n: c.rcount || c.count });
+      });
+      Object.keys(rGroups).sort(function (a, b) { return a.localeCompare(b); }).forEach(function (country) {
+        var g = rGroups[country].sort(function (a, b) { return a.city.localeCompare(b.city); }), total = g.reduce(function (s, x) { return s + x.n; }, 0);
+        var named = g.filter(function (x) { return x.city; });
+        rItems.push(country + ' ' + total + (named.length ? ' (' + g.map(function (x) { return (x.city || 'other') + ' ' + x.n; }).join(', ') + ')' : ''));
+      });
       if (rItems.length) {
         var rec = document.createElement('p');
         rec.className = 'pv-vmap-recent';
