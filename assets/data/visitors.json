@@ -1,15 +1,15 @@
 {
- "total": 42,
+ "total": 83,
  "countries": [
-  {
-   "code": "KR",
-   "name": "South Korea",
-   "count": 34
-  },
   {
    "code": "VN",
    "name": "Vietnam",
-   "count": 6
+   "count": 43
+  },
+  {
+   "code": "KR",
+   "name": "South Korea",
+   "count": 38
   },
   {
    "code": "BR",
@@ -24,14 +24,14 @@
  ],
  "recent": [
   {
-   "code": "KR",
-   "name": "South Korea",
-   "count": 23
-  },
-  {
    "code": "VN",
    "name": "Vietnam",
-   "count": 6
+   "count": 43
+  },
+  {
+   "code": "KR",
+   "name": "South Korea",
+   "count": 27
   },
   {
    "code": "BR",
@@ -46,21 +46,105 @@
  ],
  "cities": [
   {
-   "city": "Viet Tri",
+   "city": "Hanoi",
    "code": "VN",
-   "lat": 21.32,
-   "lon": 105.4,
-   "count": 1
-  }
- ],
- "recent_cities": [
+   "lat": 21.02,
+   "lon": 105.84,
+   "count": 6
+  },
+  {
+   "city": "Ho Chi Minh City",
+   "code": "VN",
+   "lat": 10.82,
+   "lon": 106.63,
+   "count": 6
+  },
   {
    "city": "Viet Tri",
    "code": "VN",
    "lat": 21.32,
    "lon": 105.4,
+   "count": 3
+  },
+  {
+   "city": "Ansan-si",
+   "code": "KR",
+   "lat": 37.32,
+   "lon": 126.82,
+   "count": 1
+  },
+  {
+   "city": "Phuong Van Xuan",
+   "code": "VN",
+   "lat": 21.41,
+   "lon": 105.9,
+   "count": 1
+  },
+  {
+   "city": "Pleiku",
+   "code": "VN",
+   "lat": 13.98,
+   "lon": 108.0,
+   "count": 1
+  },
+  {
+   "city": "Seoul",
+   "code": "KR",
+   "lat": 37.57,
+   "lon": 126.98,
    "count": 1
   }
  ],
- "updated": "2026-12-21T01:07:00Z"
+ "recent_cities": [
+  {
+   "city": "Hanoi",
+   "code": "VN",
+   "lat": 21.02,
+   "lon": 105.84,
+   "count": 6
+  },
+  {
+   "city": "Ho Chi Minh City",
+   "code": "VN",
+   "lat": 10.82,
+   "lon": 106.63,
+   "count": 6
+  },
+  {
+   "city": "Viet Tri",
+   "code": "VN",
+   "lat": 21.32,
+   "lon": 105.4,
+   "count": 3
+  },
+  {
+   "city": "Ansan-si",
+   "code": "KR",
+   "lat": 37.32,
+   "lon": 126.82,
+   "count": 1
+  },
+  {
+   "city": "Phuong Van Xuan",
+   "code": "VN",
+   "lat": 21.41,
+   "lon": 105.9,
+   "count": 1
+  },
+  {
+   "city": "Pleiku",
+   "code": "VN",
+   "lat": 13.98,
+   "lon": 108.0,
+   "count": 1
+  },
+  {
+   "city": "Seoul",
+   "code": "KR",
+   "lat": 37.57,
+   "lon": 126.98,
+   "count": 1
+  }
+ ],
+ "updated": "2026-12-21T08:44:00Z"
 }
