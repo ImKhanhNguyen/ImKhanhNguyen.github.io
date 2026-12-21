@@ -1,10 +1,10 @@
 {
- "total": 85,
+ "total": 87,
  "countries": [
   {
    "code": "VN",
    "name": "Vietnam",
-   "count": 45
+   "count": 47
   },
   {
    "code": "KR",
@@ -26,7 +26,7 @@
   {
    "code": "VN",
    "name": "Vietnam",
-   "count": 45
+   "count": 47
   },
   {
    "code": "KR",
@@ -93,6 +93,13 @@
    "lat": 37.57,
    "lon": 126.98,
    "count": 1
+  },
+  {
+   "city": "Thanh Hoa",
+   "code": "VN",
+   "lat": 19.8,
+   "lon": 105.77,
+   "count": 1
   }
  ],
  "recent_cities": [
@@ -144,7 +151,14 @@
    "lat": 37.57,
    "lon": 126.98,
    "count": 1
+  },
+  {
+   "city": "Thanh Hoa",
+   "code": "VN",
+   "lat": 19.8,
+   "lon": 105.77,
+   "count": 1
   }
  ],
- "updated": "2026-12-21T08:51:00Z"
+ "updated": "2026-12-21T09:28:00Z"
 }
