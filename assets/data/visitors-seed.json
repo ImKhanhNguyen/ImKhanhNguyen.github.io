@@ -26,6 +26,7 @@
   { "name": "Dong Hoi, Vietnam", "code": "VN", "lat": 17.4689, "lon": 106.6223, "count": 1 },
   { "name": "Vietnam (the Dong Hoi visit is already counted by GoatCounter, subtracted)", "code": "VN", "count": -1 },
   { "name": "Tehran, Iran", "code": "IR", "lat": 35.698, "lon": 51.4115, "count": 1 },
+  { "name": "Singapore, Singapore", "code": "SG", "lat": 1.29, "lon": 103.8503, "count": 5, "seen": "2026-12-21T02:23:00Z" },
   { "name": "Brazil (the owner own VPN test, subtracted)", "code": "BR", "count": -1 },
   { "name": "Singapore (the owner own VPN test, subtracted)", "code": "SG", "count": -1 }
  ]
