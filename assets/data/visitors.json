@@ -26,12 +26,7 @@
   {
    "code": "VN",
    "name": "Vietnam",
-   "count": 58
-  },
-  {
-   "code": "KR",
-   "name": "South Korea",
-   "count": 6
+   "count": 4
   }
  ],
  "cities": [
@@ -112,43 +107,15 @@
    "code": "VN",
    "lat": 10.82,
    "lon": 106.63,
-   "count": 3
+   "count": 1
   },
   {
    "city": "Pleiku",
    "code": "VN",
    "lat": 13.98,
    "lon": 108.0,
-   "count": 2
-  },
-  {
-   "city": "Can Tho",
-   "code": "VN",
-   "lat": 10.04,
-   "lon": 105.79,
-   "count": 1
-  },
-  {
-   "city": "Hanoi",
-   "code": "VN",
-   "lat": 21.02,
-   "lon": 105.84,
-   "count": 1
-  },
-  {
-   "city": "Suwon",
-   "code": "KR",
-   "lat": 37.29,
-   "lon": 127.01,
-   "count": 1
-  },
-  {
-   "city": "Viet Tri",
-   "code": "VN",
-   "lat": 21.32,
-   "lon": 105.4,
    "count": 1
   }
  ],
- "updated": "2026-12-22T09:02:00Z"
+ "updated": "2026-12-22T16:38:00Z"
 }
