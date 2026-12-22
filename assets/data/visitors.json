@@ -1,10 +1,10 @@
 {
- "total": 102,
+ "total": 104,
  "countries": [
   {
    "code": "VN",
    "name": "Vietnam",
-   "count": 60
+   "count": 62
   },
   {
    "code": "KR",
@@ -26,7 +26,7 @@
   {
    "code": "VN",
    "name": "Vietnam",
-   "count": 54
+   "count": 56
   },
   {
    "code": "KR",
@@ -61,7 +61,7 @@
    "code": "VN",
    "lat": 13.98,
    "lon": 108.0,
-   "count": 2
+   "count": 3
   },
   {
    "city": "Ansan-si",
@@ -122,18 +122,18 @@
    "count": 8
   },
   {
+   "city": "Pleiku",
+   "code": "VN",
+   "lat": 13.98,
+   "lon": 108.0,
+   "count": 3
+  },
+  {
    "city": "Viet Tri",
    "code": "VN",
    "lat": 21.32,
    "lon": 105.4,
    "count": 3
-  },
-  {
-   "city": "Pleiku",
-   "code": "VN",
-   "lat": 13.98,
-   "lon": 108.0,
-   "count": 2
   },
   {
    "city": "Ansan-si",
@@ -178,5 +178,5 @@
    "count": 1
   }
  ],
- "updated": "2026-12-21T18:51:00Z"
+ "updated": "2026-12-22T01:18:00Z"
 }
