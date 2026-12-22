@@ -1,10 +1,10 @@
 {
- "total": 104,
+ "total": 106,
  "countries": [
   {
    "code": "VN",
    "name": "Vietnam",
-   "count": 62
+   "count": 64
   },
   {
    "code": "KR",
@@ -26,7 +26,7 @@
   {
    "code": "VN",
    "name": "Vietnam",
-   "count": 56
+   "count": 58
   },
   {
    "code": "KR",
@@ -36,17 +36,17 @@
  ],
  "cities": [
   {
-   "city": "Hanoi",
-   "code": "VN",
-   "lat": 21.02,
-   "lon": 105.84,
-   "count": 8
-  },
-  {
    "city": "Ho Chi Minh City",
    "code": "VN",
    "lat": 10.82,
    "lon": 106.63,
+   "count": 9
+  },
+  {
+   "city": "Hanoi",
+   "code": "VN",
+   "lat": 21.02,
+   "lon": 105.84,
    "count": 8
   },
   {
@@ -108,39 +108,18 @@
  ],
  "recent_cities": [
   {
-   "city": "Hanoi",
-   "code": "VN",
-   "lat": 21.02,
-   "lon": 105.84,
-   "count": 8
-  },
-  {
    "city": "Ho Chi Minh City",
    "code": "VN",
    "lat": 10.82,
    "lon": 106.63,
-   "count": 8
+   "count": 3
   },
   {
    "city": "Pleiku",
    "code": "VN",
    "lat": 13.98,
    "lon": 108.0,
-   "count": 3
-  },
-  {
-   "city": "Viet Tri",
-   "code": "VN",
-   "lat": 21.32,
-   "lon": 105.4,
-   "count": 3
-  },
-  {
-   "city": "Ansan-si",
-   "code": "KR",
-   "lat": 37.32,
-   "lon": 126.82,
-   "count": 1
+   "count": 2
   },
   {
    "city": "Can Tho",
@@ -150,17 +129,10 @@
    "count": 1
   },
   {
-   "city": "Phuong Van Xuan",
+   "city": "Hanoi",
    "code": "VN",
-   "lat": 21.41,
-   "lon": 105.9,
-   "count": 1
-  },
-  {
-   "city": "Seoul",
-   "code": "KR",
-   "lat": 37.57,
-   "lon": 126.98,
+   "lat": 21.02,
+   "lon": 105.84,
    "count": 1
   },
   {
@@ -176,7 +148,14 @@
    "lat": 19.8,
    "lon": 105.77,
    "count": 1
+  },
+  {
+   "city": "Viet Tri",
+   "code": "VN",
+   "lat": 21.32,
+   "lon": 105.4,
+   "count": 1
   }
  ],
- "updated": "2026-12-22T01:18:00Z"
+ "updated": "2026-12-22T08:43:00Z"
 }
