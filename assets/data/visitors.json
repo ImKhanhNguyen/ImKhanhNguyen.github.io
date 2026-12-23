@@ -101,14 +101,6 @@
    "count": 1
   }
  ],
- "recent_cities": [
-  {
-   "city": "Ho Chi Minh City",
-   "code": "VN",
-   "lat": 10.82,
-   "lon": 106.63,
-   "count": 1
-  }
- ],
- "updated": "2026-12-23T02:08:00Z"
+ "recent_cities": [],
+ "updated": "2026-12-23T09:50:00Z"
 }
