@@ -22,13 +22,7 @@
    "count": 1
   }
  ],
- "recent": [
-  {
-   "code": "VN",
-   "name": "Vietnam",
-   "count": 4
-  }
- ],
+ "recent": [],
  "cities": [
   {
    "city": "Ho Chi Minh City",
@@ -102,5 +96,5 @@
   }
  ],
  "recent_cities": [],
- "updated": "2026-12-23T09:50:00Z"
+ "updated": "2026-12-23T17:11:00Z"
 }
