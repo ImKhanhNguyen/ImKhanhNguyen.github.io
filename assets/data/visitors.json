@@ -1,10 +1,10 @@
 {
- "total": 106,
+ "total": 108,
  "countries": [
   {
    "code": "VN",
    "name": "Vietnam",
-   "count": 64
+   "count": 66
   },
   {
    "code": "KR",
@@ -22,21 +22,27 @@
    "count": 1
   }
  ],
- "recent": [],
+ "recent": [
+  {
+   "code": "VN",
+   "name": "Vietnam",
+   "count": 2
+  }
+ ],
  "cities": [
+  {
+   "city": "Hanoi",
+   "code": "VN",
+   "lat": 21.02,
+   "lon": 105.84,
+   "count": 9
+  },
   {
    "city": "Ho Chi Minh City",
    "code": "VN",
    "lat": 10.82,
    "lon": 106.63,
    "count": 9
-  },
-  {
-   "city": "Hanoi",
-   "code": "VN",
-   "lat": 21.02,
-   "lon": 105.84,
-   "count": 8
   },
   {
    "city": "Viet Tri",
@@ -95,6 +101,14 @@
    "count": 1
   }
  ],
- "recent_cities": [],
- "updated": "2026-12-23T17:11:00Z"
+ "recent_cities": [
+  {
+   "city": "Hanoi",
+   "code": "VN",
+   "lat": 21.02,
+   "lon": 105.84,
+   "count": 1
+  }
+ ],
+ "updated": "2026-12-24T03:09:00Z"
 }
