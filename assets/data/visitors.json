@@ -1,15 +1,15 @@
 {
- "total": 108,
+ "total": 113,
  "countries": [
   {
    "code": "VN",
    "name": "Vietnam",
-   "count": 66
+   "count": 69
   },
   {
    "code": "KR",
    "name": "South Korea",
-   "count": 40
+   "count": 42
   },
   {
    "code": "BR",
@@ -26,6 +26,11 @@
   {
    "code": "VN",
    "name": "Vietnam",
+   "count": 5
+  },
+  {
+   "code": "KR",
+   "name": "South Korea",
    "count": 2
   }
  ],
@@ -35,7 +40,7 @@
    "code": "VN",
    "lat": 21.02,
    "lon": 105.84,
-   "count": 9
+   "count": 10
   },
   {
    "city": "Ho Chi Minh City",
@@ -59,6 +64,13 @@
    "count": 3
   },
   {
+   "city": "Seoul",
+   "code": "KR",
+   "lat": 37.57,
+   "lon": 126.98,
+   "count": 2
+  },
+  {
    "city": "Ansan-si",
    "code": "KR",
    "lat": 37.32,
@@ -77,13 +89,6 @@
    "code": "VN",
    "lat": 21.41,
    "lon": 105.9,
-   "count": 1
-  },
-  {
-   "city": "Seoul",
-   "code": "KR",
-   "lat": 37.57,
-   "lon": 126.98,
    "count": 1
   },
   {
@@ -107,8 +112,15 @@
    "code": "VN",
    "lat": 21.02,
    "lon": 105.84,
+   "count": 2
+  },
+  {
+   "city": "Seoul",
+   "code": "KR",
+   "lat": 37.57,
+   "lon": 126.98,
    "count": 1
   }
  ],
- "updated": "2026-12-24T03:09:00Z"
+ "updated": "2026-12-24T11:23:00Z"
 }
