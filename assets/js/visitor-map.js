@@ -115,8 +115,14 @@
 
     var W = 360, H = 148, X0 = 0, Y0 = 6, MAXZ = 200;
     var z = 1, cxv = X0 + W / 2, cyv = Y0 + H / 2, moved = false;
+    /* the frame is wide (whole world) at zoom 1 and turns tall as you zoom in, up to 3:4,
+       so a long country such as Vietnam is seen top to bottom */
+    var TALL = 4 / 3;
+    function vw(zz) { return W / zz; }
+    function vh(zz) { return vw(zz) * Math.min(TALL, (H / W) * zz); }
     function apply() {
-      var w = W / z, h = H / z;
+      var w = vw(z), h = vh(z);
+      svg.style.aspectRatio = w + ' / ' + h;
       cxv = Math.min(X0 + W - w / 2, Math.max(X0 + w / 2, cxv));
       cyv = Math.min(Y0 + H - h / 2, Math.max(Y0 + h / 2, cyv));
       svg.setAttribute('viewBox', (cxv - w / 2) + ' ' + (cyv - h / 2) + ' ' + w + ' ' + h);
@@ -156,12 +162,12 @@
       var nz = Math.min(MAXZ, Math.max(1, z * f));
       if (nz === z) return;
       if (px == null) { px = cxv; py = cyv; }
-      var r = z / nz;
-      cxv = px - (px - cxv) * r; cyv = py - (py - cyv) * r;
+      var rx = vw(nz) / vw(z), ry = vh(nz) / vh(z);
+      cxv = px - (px - cxv) * rx; cyv = py - (py - cyv) * ry;
       z = nz; apply();
     }
     function toMap(e) {
-      var b = svg.getBoundingClientRect(), w = W / z, h = H / z;
+      var b = svg.getBoundingClientRect(), w = vw(z), h = vh(z);
       return [cxv - w / 2 + (e.clientX - b.left) / b.width * w, cyv - h / 2 + (e.clientY - b.top) / b.height * h];
     }
     function mkBtn(txt, label, fn) {
@@ -194,7 +200,7 @@
         var dx = ev.clientX - sx, dy = ev.clientY - sy;
         if (!moved && Math.abs(dx) + Math.abs(dy) < 4) return;
         moved = true; svg.style.cursor = 'grabbing';
-        cxv = ox - dx / b.width * (W / z); cyv = oy - dy / b.height * (H / z); apply();
+        cxv = ox - dx / b.width * vw(z); cyv = oy - dy / b.height * vh(z); apply();
       }
       function up() {
         window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up);

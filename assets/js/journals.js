@@ -7,7 +7,7 @@
         { name: 'Ocean Engineering', preview: 'assets/images/cover_OE.jpg', url: 'https://www.elsevier.com/locate/oceaneng', publisher: 'Elsevier', category: 'Marine Engineering', papers: 3,
           jcr: [[2026, '1/26', 'Q1'], [2023, '2/25', 'Q1']] },
         { name: 'Aerosp. Sci. Technol.', preview: 'assets/images/cover_AST.jpg', url: 'https://www.elsevier.com/locate/aescte', publisher: 'Elsevier', category: 'Aerospace Engineering', papers: 3,
-          jcr: [[2024, '6/55', 'Q1'], [2021, '2/34', 'Q1']] },
+          jcr: [[2021, '2/34', 'Q1'], [2024, '6/55', 'Q1']] },
         { name: 'Acta Astronautica', preview: 'assets/images/cover_ActaAstro.jpg', url: 'https://www.elsevier.com/locate/actaastro', publisher: 'Elsevier', category: 'Aerospace Engineering', papers: 1,
           jcr: [[2026, '10/59', 'Q1']] },
         { name: 'J. Aeronaut. Astronaut. Aviat.', preview: 'assets/images/cover_JAAA.jpg', url: 'https://www.ipress.tw/J0039', publisher: 'AASRC', category: 'Aerospace Engineering', papers: 1,

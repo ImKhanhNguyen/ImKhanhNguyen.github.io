@@ -1,6 +1,6 @@
 """Reads the public Google Scholar profile and writes assets/data/scholar.json.
 
-Run by the GitHub Action in .github/workflows/update-scholar.yml (weekly).
+Run by the GitHub Action in .github/workflows/update-scholar.yml (daily).
 Only the Python standard library is used. If Google answers with a check page or the
 layout is not what is expected, the script exits with an error and leaves the file as it is,
 so the website keeps showing the last good numbers.
