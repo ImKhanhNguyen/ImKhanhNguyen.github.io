@@ -1,10 +1,10 @@
 {
- "total": 147,
+ "total": 149,
  "countries": [
   {
    "code": "VN",
    "name": "Vietnam",
-   "count": 78
+   "count": 80
   },
   {
    "code": "KR",
@@ -46,7 +46,7 @@
   {
    "code": "VN",
    "name": "Vietnam",
-   "count": 7
+   "count": 9
   },
   {
    "code": "CA",
@@ -65,7 +65,7 @@
    "code": "VN",
    "lat": 21.02,
    "lon": 105.84,
-   "count": 13
+   "count": 14
   },
   {
    "city": "Ho Chi Minh City",
@@ -200,7 +200,7 @@
    "code": "VN",
    "lat": 21.02,
    "lon": 105.84,
-   "count": 2
+   "count": 3
   },
   {
    "city": "Los Angeles",
@@ -273,5 +273,5 @@
    "count": 1
   }
  ],
- "updated": "2026-12-25T19:43:00Z"
+ "updated": "2026-12-25T23:52:00Z"
 }
