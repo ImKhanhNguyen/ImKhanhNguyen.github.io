@@ -27,6 +27,17 @@
   { "name": "Vietnam (the Dong Hoi visit is already counted by GoatCounter, subtracted)", "code": "VN", "count": -1 },
   { "name": "Tehran, Iran", "code": "IR", "lat": 35.698, "lon": 51.4115, "count": 1 },
   { "name": "Singapore, Singapore", "code": "SG", "lat": 1.29, "lon": 103.8503, "count": 5, "seen": "2026-12-21T02:23:00Z" },
+  { "name": "Ashburn, United States", "code": "US", "lat": 39.0438, "lon": -77.4874, "detail": "Amazon AWS", "count": 1, "seen": "2026-12-25T07:30:00Z" },
+  { "name": "Ashburn, United States", "code": "US", "lat": 39.0438, "lon": -77.4874, "detail": "QuickPacket", "count": 1, "seen": "2026-12-25T07:30:00Z" },
+  { "name": "Boardman, United States", "code": "US", "lat": 45.8399, "lon": -119.7006, "detail": "Amazon AWS", "count": 1, "seen": "2026-12-25T07:30:00Z" },
+  { "name": "Council Bluffs, United States", "code": "US", "lat": 41.2619, "lon": -95.8608, "detail": "Google Cloud", "count": 1, "seen": "2026-12-25T07:30:00Z" },
+  { "name": "Los Angeles, United States", "code": "US", "lat": 34.0522, "lon": -118.2437, "detail": "B2 Net", "count": 1, "seen": "2026-12-25T07:30:00Z" },
+  { "name": "Los Angeles, United States", "code": "US", "lat": 34.0522, "lon": -118.2437, "detail": "HostRoyale", "count": 1, "seen": "2026-12-25T07:30:00Z" },
+  { "name": "New York, United States", "code": "US", "lat": 40.7128, "lon": -74.006, "detail": "M247", "count": 1, "seen": "2026-12-25T07:30:00Z" },
+  { "name": "Jersey City, United States", "code": "US", "lat": 40.7178, "lon": -74.0431, "detail": "Vultr", "count": 1, "seen": "2026-12-25T07:30:00Z" },
+  { "name": "San Jose, United States", "code": "US", "lat": 37.3382, "lon": -121.8863, "detail": "Palo Alto Networks", "count": 1, "seen": "2026-12-25T07:30:00Z" },
+  { "name": "Tampa, United States", "code": "US", "lat": 27.9475, "lon": -82.4584, "detail": "Solid Systems", "count": 1, "seen": "2026-12-25T07:30:00Z" },
+  { "name": "Nuremberg, Germany", "code": "DE", "lat": 49.4521, "lon": 11.0767, "detail": "Hetzner", "count": 1, "seen": "2026-12-25T07:30:00Z" },
   { "name": "Brazil (the owner own VPN test, subtracted)", "code": "BR", "count": -1 },
   { "name": "Singapore (the owner own VPN test, subtracted)", "code": "SG", "count": -1 }
  ]
