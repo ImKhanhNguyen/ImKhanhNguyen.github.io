@@ -1,5 +1,5 @@
 {
- "total": 143,
+ "total": 147,
  "countries": [
   {
    "code": "VN",
@@ -14,12 +14,12 @@
   {
    "code": "US",
    "name": "United States",
-   "count": 15
+   "count": 17
   },
   {
    "code": "CA",
    "name": "Canada",
-   "count": 2
+   "count": 4
   },
   {
    "code": "GB",
@@ -41,22 +41,17 @@
   {
    "code": "US",
    "name": "United States",
-   "count": 15
+   "count": 17
   },
   {
    "code": "VN",
    "name": "Vietnam",
-   "count": 14
-  },
-  {
-   "code": "KR",
-   "name": "South Korea",
-   "count": 4
+   "count": 7
   },
   {
    "code": "CA",
    "name": "Canada",
-   "count": 2
+   "count": 4
   },
   {
    "code": "GB",
@@ -101,6 +96,13 @@
    "count": 3
   },
   {
+   "city": "Los Angeles",
+   "code": "US",
+   "lat": 34.05,
+   "lon": -118.24,
+   "count": 2
+  },
+  {
    "city": "New York City",
    "code": "US",
    "lat": 40.71,
@@ -136,10 +138,10 @@
    "count": 1
   },
   {
-   "city": "Los Angeles",
-   "code": "US",
-   "lat": 34.05,
-   "lon": -118.24,
+   "city": "Metro Vancouver Regional",
+   "code": "CA",
+   "lat": 49.28,
+   "lon": -123.11,
    "count": 1
   },
   {
@@ -201,6 +203,13 @@
    "count": 2
   },
   {
+   "city": "Los Angeles",
+   "code": "US",
+   "lat": 34.05,
+   "lon": -118.24,
+   "count": 2
+  },
+  {
    "city": "New York City",
    "code": "US",
    "lat": 40.71,
@@ -229,10 +238,10 @@
    "count": 1
   },
   {
-   "city": "Los Angeles",
-   "code": "US",
-   "lat": 34.05,
-   "lon": -118.24,
+   "city": "Metro Vancouver Regional",
+   "code": "CA",
+   "lat": 49.28,
+   "lon": -123.11,
    "count": 1
   },
   {
@@ -264,5 +273,5 @@
    "count": 1
   }
  ],
- "updated": "2026-12-25T14:01:00Z"
+ "updated": "2026-12-25T19:43:00Z"
 }
