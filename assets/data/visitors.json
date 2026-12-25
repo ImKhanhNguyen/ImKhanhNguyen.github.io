@@ -198,7 +198,7 @@
    "code": "VN",
    "lat": 21.02,
    "lon": 105.84,
-   "count": 3
+   "count": 2
   },
   {
    "city": "New York City",
@@ -264,5 +264,5 @@
    "count": 1
   }
  ],
- "updated": "2026-12-25T13:33:00Z"
+ "updated": "2026-12-25T14:01:00Z"
 }
