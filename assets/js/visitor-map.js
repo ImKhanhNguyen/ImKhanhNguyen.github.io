@@ -114,12 +114,12 @@
     svg.addEventListener('click', clearDot);
 
     var W = 360, H = 148, X0 = 0, Y0 = 6, MAXZ = 200;
-    var z = 1, cxv = X0 + W / 2, cyv = Y0 + H / 2, moved = false;
-    /* the frame is wide (whole world) at zoom 1 and turns tall as you zoom in, up to 3:4,
-       so a long country such as Vietnam is seen top to bottom */
-    var TALL = 4 / 3;
-    function vw(zz) { return W / zz; }
-    function vh(zz) { return vw(zz) * Math.min(TALL, (H / W) * zz); }
+    /* the frame always keeps one shape (ASPECT = height / width, 1 = square), whatever the zoom;
+       at zoom 1 it shows the full height of the world, starting on Vietnam; drag sideways to see the rest */
+    var ASPECT = 1;
+    var z = 1, cxv = 106 + 180, cyv = Y0 + H / 2, moved = false;
+    function vh(zz) { return H / zz; }
+    function vw(zz) { return vh(zz) / ASPECT; }
     function apply() {
       var w = vw(z), h = vh(z);
       svg.style.aspectRatio = w + ' / ' + h;
@@ -155,7 +155,7 @@
       dots.forEach(function (d) { var q = (d.cx - cxv) * (d.cx - cxv) + (d.cy - cyv) * (d.cy - cyv); if (q < nd) { nd = q; near = d; } });
       if (near && z >= 2.5) { where.textContent = near.cn; where.style.display = mode === 'map' ? '' : 'none'; } else where.style.display = 'none';
       svg.style.touchAction = z > 1 ? 'none' : 'pan-y';
-      svg.style.cursor = z > 1 ? 'grab' : '';
+      svg.style.cursor = 'grab';
       bIn.disabled = z >= MAXZ; bOut.disabled = z <= 1;
     }
     function zoomAt(f, px, py) {
@@ -193,7 +193,7 @@
     }, { passive: false });
     svg.addEventListener('dblclick', function (e) { var p = toMap(e); zoomAt(2, p[0], p[1]); });
     svg.addEventListener('pointerdown', function (e) {
-      if (z <= 1 || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
       var sx = e.clientX, sy = e.clientY, ox = cxv, oy = cyv, b = svg.getBoundingClientRect();
       moved = false;
       function mv(ev) {
@@ -205,7 +205,7 @@
       function up() {
         window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up);
         window.removeEventListener('pointercancel', up);
-        svg.style.cursor = z > 1 ? 'grab' : '';
+        svg.style.cursor = 'grab';
         setTimeout(function () { moved = false; }, 0);
       }
       window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
