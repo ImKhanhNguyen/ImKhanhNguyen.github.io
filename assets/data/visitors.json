@@ -222,20 +222,6 @@
    "count": 2
   },
   {
-   "city": "New York City",
-   "code": "US",
-   "lat": 40.71,
-   "lon": -74.01,
-   "count": 2
-  },
-  {
-   "city": "Detroit",
-   "code": "US",
-   "lat": 42.33,
-   "lon": -83.05,
-   "count": 1
-  },
-  {
    "city": "London",
    "code": "GB",
    "lat": 51.51,
@@ -247,13 +233,6 @@
    "code": "CA",
    "lat": 49.28,
    "lon": -123.11,
-   "count": 1
-  },
-  {
-   "city": "Philadelphia",
-   "code": "US",
-   "lat": 39.95,
-   "lon": -75.16,
    "count": 1
   },
   {
@@ -278,13 +257,6 @@
    "count": 1
   },
   {
-   "city": "Tampa",
-   "code": "US",
-   "lat": 27.95,
-   "lon": -82.46,
-   "count": 1
-  },
-  {
    "city": "Toronto",
    "code": "CA",
    "lat": 43.71,
@@ -292,5 +264,5 @@
    "count": 1
   }
  ],
- "updated": "2026-12-26T05:45:00Z"
+ "updated": "2026-12-26T06:02:00Z"
 }
