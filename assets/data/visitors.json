@@ -1,5 +1,5 @@
 {
- "total": 154,
+ "total": 158,
  "countries": [
   {
    "code": "VN",
@@ -14,7 +14,7 @@
   {
    "code": "US",
    "name": "United States",
-   "count": 19
+   "count": 23
   },
   {
    "code": "CA",
@@ -41,7 +41,7 @@
   {
    "code": "US",
    "name": "United States",
-   "count": 19
+   "count": 23
   },
   {
    "code": "VN",
@@ -98,6 +98,13 @@
    "code": "VN",
    "lat": 13.98,
    "lon": 108.0,
+   "count": 3
+  },
+  {
+   "city": "San Jose",
+   "code": "US",
+   "lat": 37.34,
+   "lon": -121.89,
    "count": 3
   },
   {
@@ -171,13 +178,6 @@
    "count": 1
   },
   {
-   "city": "San Jose",
-   "code": "US",
-   "lat": 37.34,
-   "lon": -121.89,
-   "count": 1
-  },
-  {
    "city": "Suwon",
    "code": "KR",
    "lat": 37.29,
@@ -207,6 +207,13 @@
   }
  ],
  "recent_cities": [
+  {
+   "city": "San Jose",
+   "code": "US",
+   "lat": 37.34,
+   "lon": -121.89,
+   "count": 3
+  },
   {
    "city": "Hanoi",
    "code": "VN",
@@ -243,13 +250,6 @@
    "count": 1
   },
   {
-   "city": "San Jose",
-   "code": "US",
-   "lat": 37.34,
-   "lon": -121.89,
-   "count": 1
-  },
-  {
    "city": "Seoul",
    "code": "KR",
    "lat": 37.57,
@@ -264,5 +264,5 @@
    "count": 1
   }
  ],
- "updated": "2026-12-26T06:02:00Z"
+ "updated": "2026-12-26T06:04:00Z"
 }
