@@ -1,5 +1,5 @@
 {
- "total": 149,
+ "total": 153,
  "countries": [
   {
    "code": "VN",
@@ -9,12 +9,12 @@
   {
    "code": "KR",
    "name": "South Korea",
-   "count": 44
+   "count": 46
   },
   {
    "code": "US",
    "name": "United States",
-   "count": 17
+   "count": 19
   },
   {
    "code": "CA",
@@ -41,7 +41,7 @@
   {
    "code": "US",
    "name": "United States",
-   "count": 17
+   "count": 19
   },
   {
    "code": "VN",
@@ -52,6 +52,11 @@
    "code": "CA",
    "name": "Canada",
    "count": 4
+  },
+  {
+   "code": "KR",
+   "name": "South Korea",
+   "count": 2
   },
   {
    "code": "GB",
@@ -75,6 +80,13 @@
    "count": 10
   },
   {
+   "city": "Seoul",
+   "code": "KR",
+   "lat": 37.57,
+   "lon": 126.98,
+   "count": 4
+  },
+  {
    "city": "Viet Tri",
    "code": "VN",
    "lat": 21.32,
@@ -86,13 +98,6 @@
    "code": "VN",
    "lat": 13.98,
    "lon": 108.0,
-   "count": 3
-  },
-  {
-   "city": "Seoul",
-   "code": "KR",
-   "lat": 37.57,
-   "lon": 126.98,
    "count": 3
   },
   {
@@ -166,6 +171,13 @@
    "count": 1
   },
   {
+   "city": "San Jose",
+   "code": "US",
+   "lat": 37.34,
+   "lon": -121.89,
+   "count": 1
+  },
+  {
    "city": "Suwon",
    "code": "KR",
    "lat": 37.29,
@@ -200,7 +212,7 @@
    "code": "VN",
    "lat": 21.02,
    "lon": 105.84,
-   "count": 3
+   "count": 2
   },
   {
    "city": "Los Angeles",
@@ -221,13 +233,6 @@
    "code": "US",
    "lat": 42.33,
    "lon": -83.05,
-   "count": 1
-  },
-  {
-   "city": "Ho Chi Minh City",
-   "code": "VN",
-   "lat": 10.82,
-   "lon": 106.63,
    "count": 1
   },
   {
@@ -259,6 +264,20 @@
    "count": 1
   },
   {
+   "city": "San Jose",
+   "code": "US",
+   "lat": 37.34,
+   "lon": -121.89,
+   "count": 1
+  },
+  {
+   "city": "Seoul",
+   "code": "KR",
+   "lat": 37.57,
+   "lon": 126.98,
+   "count": 1
+  },
+  {
    "city": "Tampa",
    "code": "US",
    "lat": 27.95,
@@ -273,5 +292,5 @@
    "count": 1
   }
  ],
- "updated": "2026-12-25T23:52:00Z"
+ "updated": "2026-12-26T05:39:00Z"
 }
