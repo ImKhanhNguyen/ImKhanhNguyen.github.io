@@ -236,20 +236,6 @@
    "count": 1
   },
   {
-   "city": "Los Angeles",
-   "code": "US",
-   "lat": 34.05,
-   "lon": -118.24,
-   "count": 1
-  },
-  {
-   "city": "Metro Vancouver Regional",
-   "code": "CA",
-   "lat": 49.28,
-   "lon": -123.11,
-   "count": 1
-  },
-  {
    "city": "Paris",
    "code": "FR",
    "lat": 48.85,
@@ -278,5 +264,5 @@
    "count": 1
   }
  ],
- "updated": "2026-12-26T17:59:00Z"
+ "updated": "2026-12-26T18:02:00Z"
 }
