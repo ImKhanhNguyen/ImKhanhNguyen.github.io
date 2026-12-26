@@ -1,5 +1,5 @@
 {
- "total": 158,
+ "total": 160,
  "countries": [
   {
    "code": "VN",
@@ -9,7 +9,7 @@
   {
    "code": "KR",
    "name": "South Korea",
-   "count": 47
+   "count": 49
   },
   {
    "code": "US",
@@ -49,14 +49,14 @@
    "count": 9
   },
   {
+   "code": "KR",
+   "name": "South Korea",
+   "count": 5
+  },
+  {
    "code": "CA",
    "name": "Canada",
    "count": 4
-  },
-  {
-   "code": "KR",
-   "name": "South Korea",
-   "count": 3
   },
   {
    "code": "GB",
@@ -122,6 +122,13 @@
    "count": 2
   },
   {
+   "city": "Suwon",
+   "code": "KR",
+   "lat": 37.29,
+   "lon": 127.01,
+   "count": 2
+  },
+  {
    "city": "Ansan-si",
    "code": "KR",
    "lat": 37.32,
@@ -175,13 +182,6 @@
    "code": "US",
    "lat": 43.07,
    "lon": -77.88,
-   "count": 1
-  },
-  {
-   "city": "Suwon",
-   "code": "KR",
-   "lat": 37.29,
-   "lon": 127.01,
    "count": 1
   },
   {
@@ -257,6 +257,13 @@
    "count": 1
   },
   {
+   "city": "Suwon",
+   "code": "KR",
+   "lat": 37.29,
+   "lon": 127.01,
+   "count": 1
+  },
+  {
    "city": "Toronto",
    "code": "CA",
    "lat": 43.71,
@@ -264,5 +271,5 @@
    "count": 1
   }
  ],
- "updated": "2026-12-26T06:04:00Z"
+ "updated": "2026-12-26T06:27:00Z"
 }
