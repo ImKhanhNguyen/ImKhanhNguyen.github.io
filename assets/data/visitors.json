@@ -46,12 +46,7 @@
   {
    "code": "US",
    "name": "United States",
-   "count": 29
-  },
-  {
-   "code": "VN",
-   "name": "Vietnam",
-   "count": 11
+   "count": 12
   },
   {
    "code": "KR",
@@ -59,18 +54,13 @@
    "count": 5
   },
   {
-   "code": "CA",
-   "name": "Canada",
-   "count": 4
-  },
-  {
    "code": "FR",
    "name": "France",
    "count": 2
   },
   {
-   "code": "GB",
-   "name": "United Kingdom",
+   "code": "VN",
+   "name": "Vietnam",
    "count": 2
   }
  ],
@@ -288,5 +278,5 @@
    "count": 1
   }
  ],
- "updated": "2026-12-26T13:29:00Z"
+ "updated": "2026-12-26T17:59:00Z"
 }
