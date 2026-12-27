@@ -1,5 +1,5 @@
 {
- "total": 170,
+ "total": 178,
  "countries": [
   {
    "code": "VN",
@@ -14,7 +14,7 @@
   {
    "code": "US",
    "name": "United States",
-   "count": 29
+   "count": 33
   },
   {
    "code": "CA",
@@ -24,6 +24,11 @@
   {
    "code": "FR",
    "name": "France",
+   "count": 4
+  },
+  {
+   "code": "AT",
+   "name": "Austria",
    "count": 2
   },
   {
@@ -46,7 +51,7 @@
   {
    "code": "US",
    "name": "United States",
-   "count": 12
+   "count": 16
   },
   {
    "code": "KR",
@@ -56,6 +61,11 @@
   {
    "code": "FR",
    "name": "France",
+   "count": 4
+  },
+  {
+   "code": "AT",
+   "name": "Austria",
    "count": 2
   },
   {
@@ -84,7 +94,7 @@
    "code": "US",
    "lat": 37.34,
    "lon": -121.89,
-   "count": 6
+   "count": 8
   },
   {
    "city": "Seoul",
@@ -122,6 +132,13 @@
    "count": 2
   },
   {
+   "city": "Paris",
+   "code": "FR",
+   "lat": 48.85,
+   "lon": 2.35,
+   "count": 2
+  },
+  {
    "city": "Suwon",
    "code": "KR",
    "lat": 37.29,
@@ -133,6 +150,13 @@
    "code": "KR",
    "lat": 37.32,
    "lon": 126.82,
+   "count": 1
+  },
+  {
+   "city": "Buffalo",
+   "code": "US",
+   "lat": 42.89,
+   "lon": -78.88,
    "count": 1
   },
   {
@@ -161,13 +185,6 @@
    "code": "CA",
    "lat": 49.28,
    "lon": -123.11,
-   "count": 1
-  },
-  {
-   "city": "Paris",
-   "code": "FR",
-   "lat": 48.85,
-   "lon": 2.35,
    "count": 1
   },
   {
@@ -222,40 +239,26 @@
  ],
  "recent_cities": [
   {
-   "city": "San Jose",
-   "code": "US",
-   "lat": 37.34,
-   "lon": -121.89,
-   "count": 6
-  },
-  {
    "city": "Paris",
    "code": "FR",
    "lat": 48.85,
    "lon": 2.35,
-   "count": 1
+   "count": 2
   },
   {
-   "city": "Seoul",
-   "code": "KR",
-   "lat": 37.57,
-   "lon": 126.98,
-   "count": 1
+   "city": "San Jose",
+   "code": "US",
+   "lat": 37.34,
+   "lon": -121.89,
+   "count": 2
   },
   {
-   "city": "Suwon",
-   "code": "KR",
-   "lat": 37.29,
-   "lon": 127.01,
-   "count": 1
-  },
-  {
-   "city": "Xa Suoi Hai",
-   "code": "VN",
-   "lat": 21.12,
-   "lon": 105.38,
+   "city": "Buffalo",
+   "code": "US",
+   "lat": 42.89,
+   "lon": -78.88,
    "count": 1
   }
  ],
- "updated": "2026-12-27T01:22:00Z"
+ "updated": "2026-12-27T08:40:00Z"
 }
