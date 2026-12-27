@@ -1,5 +1,5 @@
 {
- "total": 190,
+ "total": 192,
  "countries": [
   {
    "code": "VN",
@@ -19,7 +19,7 @@
   {
    "code": "CA",
    "name": "Canada",
-   "count": 4
+   "count": 6
   },
   {
    "code": "FR",
@@ -61,6 +61,11 @@
   {
    "code": "AT",
    "name": "Austria",
+   "count": 2
+  },
+  {
+   "code": "CA",
+   "name": "Canada",
    "count": 2
   },
   {
@@ -157,6 +162,13 @@
    "code": "US",
    "lat": 42.89,
    "lon": -78.88,
+   "count": 1
+  },
+  {
+   "city": "Burnaby",
+   "code": "CA",
+   "lat": 49.27,
+   "lon": -122.95,
    "count": 1
   },
   {
@@ -267,6 +279,13 @@
    "count": 1
   },
   {
+   "city": "Burnaby",
+   "code": "CA",
+   "lat": 49.27,
+   "lon": -122.95,
+   "count": 1
+  },
+  {
    "city": "Chelmsford",
    "code": "GB",
    "lat": 51.74,
@@ -281,5 +300,5 @@
    "count": 1
   }
  ],
- "updated": "2026-12-27T16:02:00Z"
+ "updated": "2026-12-27T20:35:00Z"
 }
