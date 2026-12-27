@@ -77,7 +77,7 @@
     svg.appendChild(el('path', { d: world.path, 'class': 'pv-vmap-land' }));
     var dots = [], active = null;
     places.forEach(function (pl) {
-      var r = 3 + 6.5 * pl.k;   /* more visitors = a bigger dot */
+      var r = 2.5;   /* every dot the same size */
       var cx = pl.lon + 180, cy = 90 - pl.lat;
       var g = el('g', { 'class': 'pv-vmap-dot', tabindex: '0' });
       var hitC = el('circle', { cx: cx, cy: cy, r: Math.max(r + 4, 7), 'class': 'pv-vmap-hit' });
@@ -116,7 +116,7 @@
     var W = 360, H = 148, X0 = 0, Y0 = 6, MAXZ = 200;
     /* the frame always keeps one shape (ASPECT = height / width, 1 = square), whatever the zoom;
        at zoom 1 it shows the full height of the world, starting on Vietnam; drag sideways to see the rest */
-    var ASPECT = 1;
+    var ASPECT = 0.8;
     var z = 1, cxv = 106 + 180, cyv = Y0 + H / 2, moved = false;
     function vh(zz) { return H / zz; }
     function vw(zz) { return vh(zz) / ASPECT; }
@@ -300,7 +300,7 @@
       gdots.forEach(function (d) {
         var p = proj(d.lat, d.lon);
         d.vis = p.c > 0.02; d.sx = gcx + gR * p.x; d.sy = gcy - gR * p.y;
-        d.r = 4 + 6 * d.pl.k;
+        d.r = 3.5;   /* every dot the same size */
         if (!d.vis) return;
         ctx.beginPath(); ctx.arc(d.sx, d.sy, d.r + (d === hoverDot ? 1.5 : 0), 0, 6.2832);
         ctx.fillStyle = d.pl.recent ? '#ff8c00' : (d === hoverDot ? '#7bff7b' : '#0f9d0f'); ctx.fill();
