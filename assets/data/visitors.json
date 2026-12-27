@@ -229,13 +229,6 @@
    "count": 6
   },
   {
-   "city": "Hanoi",
-   "code": "VN",
-   "lat": 21.02,
-   "lon": 105.84,
-   "count": 1
-  },
-  {
    "city": "Paris",
    "code": "FR",
    "lat": 48.85,
@@ -264,5 +257,5 @@
    "count": 1
   }
  ],
- "updated": "2026-12-26T18:02:00Z"
+ "updated": "2026-12-27T01:22:00Z"
 }
