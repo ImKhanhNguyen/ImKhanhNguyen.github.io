@@ -1,10 +1,10 @@
 {
- "total": 178,
+ "total": 190,
  "countries": [
   {
    "code": "VN",
    "name": "Vietnam",
-   "count": 82
+   "count": 88
   },
   {
    "code": "KR",
@@ -14,7 +14,7 @@
   {
    "code": "US",
    "name": "United States",
-   "count": 33
+   "count": 37
   },
   {
    "code": "CA",
@@ -27,13 +27,13 @@
    "count": 4
   },
   {
-   "code": "AT",
-   "name": "Austria",
-   "count": 2
-  },
-  {
    "code": "GB",
    "name": "United Kingdom",
+   "count": 4
+  },
+  {
+   "code": "AT",
+   "name": "Austria",
    "count": 2
   },
   {
@@ -51,17 +51,12 @@
   {
    "code": "US",
    "name": "United States",
-   "count": 16
+   "count": 8
   },
   {
-   "code": "KR",
-   "name": "South Korea",
-   "count": 5
-  },
-  {
-   "code": "FR",
-   "name": "France",
-   "count": 4
+   "code": "VN",
+   "name": "Vietnam",
+   "count": 6
   },
   {
    "code": "AT",
@@ -69,8 +64,13 @@
    "count": 2
   },
   {
-   "code": "VN",
-   "name": "Vietnam",
+   "code": "FR",
+   "name": "France",
+   "count": 2
+  },
+  {
+   "code": "GB",
+   "name": "United Kingdom",
    "count": 2
   }
  ],
@@ -80,7 +80,7 @@
    "code": "VN",
    "lat": 21.02,
    "lon": 105.84,
-   "count": 14
+   "count": 16
   },
   {
    "city": "Ho Chi Minh City",
@@ -94,7 +94,7 @@
    "code": "US",
    "lat": 37.34,
    "lon": -121.89,
-   "count": 8
+   "count": 10
   },
   {
    "city": "Seoul",
@@ -164,6 +164,13 @@
    "code": "VN",
    "lat": 10.04,
    "lon": 105.79,
+   "count": 1
+  },
+  {
+   "city": "Chelmsford",
+   "code": "GB",
+   "lat": 51.74,
+   "lon": 0.47,
    "count": 1
   },
   {
@@ -239,17 +246,17 @@
  ],
  "recent_cities": [
   {
-   "city": "Paris",
-   "code": "FR",
-   "lat": 48.85,
-   "lon": 2.35,
-   "count": 2
-  },
-  {
    "city": "San Jose",
    "code": "US",
    "lat": 37.34,
    "lon": -121.89,
+   "count": 4
+  },
+  {
+   "city": "Hanoi",
+   "code": "VN",
+   "lat": 21.02,
+   "lon": 105.84,
    "count": 2
   },
   {
@@ -258,7 +265,21 @@
    "lat": 42.89,
    "lon": -78.88,
    "count": 1
+  },
+  {
+   "city": "Chelmsford",
+   "code": "GB",
+   "lat": 51.74,
+   "lon": 0.47,
+   "count": 1
+  },
+  {
+   "city": "Paris",
+   "code": "FR",
+   "lat": 48.85,
+   "lon": 2.35,
+   "count": 1
   }
  ],
- "updated": "2026-12-27T08:40:00Z"
+ "updated": "2026-12-27T16:02:00Z"
 }
