@@ -118,24 +118,6 @@
       g.addEventListener('click', function (e) { e.stopPropagation(); show(); });
       svg.appendChild(g);
     });
-    var clabs = [];
-    names.forEach(function (k) {
-      var w = world.countries[k];
-      if (!w) return;
-      var fl = el('g', { 'pointer-events': 'none', role: 'img', 'aria-label': byCountry[k].name });
-      var im = el('image', { href: flagSrc(k), width: 1.5, height: 1, preserveAspectRatio: 'none' });
-      var edge = el('rect', { width: 1.5, height: 1, 'class': 'pv-vmap-flagedge' });
-      fl.appendChild(im); fl.appendChild(edge); svg.appendChild(fl);
-      var lb = { g: fl, im: im, edge: edge, ratio: 1.5, x: w[1] + 180, y: 90 - w[0] };
-      clabs.push(lb);
-      var probe = new Image();   /* flags have different shapes: use the real one */
-      probe.onload = function () {
-        lb.ratio = probe.naturalWidth / probe.naturalHeight;
-        im.setAttribute('width', lb.ratio); edge.setAttribute('width', lb.ratio);
-        if (mode === 'map') apply();
-      };
-      probe.src = flagSrc(k);
-    });
     var dorder = dots.filter(function (d) { return d.lab; }).sort(function (a, b) { return b.pri - a.pri; });
     function clearDot() { if (active) active.classList.remove('on'); active = null; info.textContent = defaultText; }
     svg.addEventListener('mouseleave', clearDot);
@@ -160,13 +142,7 @@
         for (var i = 0; i < boxes.length; i++) { var o = boxes[i]; if (b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]) return false; }
         boxes.push(b); return true;
       }
-      /* country flags first, then the city names (most visitors first); a name that would sit on another one stays hidden until you zoom in */
-      clabs.forEach(function (c) {
-        var s = Math.min(9, 5.4 * Math.pow(z, 0.45)) / z, y = c.y - 3.2 / z * Math.min(z, 2.2) - 2.2 / z, ww = c.ratio * s;
-        c.g.setAttribute('transform', 'translate(' + (c.x - ww / 2) + ' ' + (y - s) + ') scale(' + s + ')');
-        var on = free([c.x - ww / 2, y - s, c.x + ww / 2, y]);
-        c.g.style.display = on ? '' : 'none';
-      });
+      /* city names (most visitors first); a name that would sit on another one stays hidden until you zoom in */
       dots.forEach(function (d) {
         d.pt.setAttribute('r', d.r * k); d.hit.setAttribute('r', d.hr * k);
         if (d.ring) d.ring.setAttribute('r', d.r * k);
@@ -178,9 +154,6 @@
         d.lab.style.fontSize = fs + 'px'; d.lab.style.strokeWidth = (fs * 0.28) + 'px';
         d.lab.style.display = free([x, y - fs * 0.9, x + ww, y + fs * 0.3]) ? '' : 'none';
       });
-      var near = null, nd = 1e9;
-      dots.forEach(function (d) { var q = (d.cx - cxv) * (d.cx - cxv) + (d.cy - cyv) * (d.cy - cyv); if (q < nd) { nd = q; near = d; } });
-      if (near && z >= 2.5) { if (where.getAttribute('data-c') !== near.cn) { where.setAttribute('data-c', near.cn); where.textContent = ''; where.appendChild(flag(near.code, near.cn)); } where.style.display = mode === 'map' ? '' : 'none'; } else where.style.display = 'none';
       svg.style.touchAction = z > 1 ? 'none' : 'pan-y';
       svg.style.cursor = 'grab';
       bIn.disabled = z >= MAXZ; bOut.disabled = z <= 1;
@@ -396,11 +369,6 @@
     var stage = document.createElement('div');
     stage.className = 'pv-vmap-stage';
     stage.appendChild(svg); stage.appendChild(ctl); stage.appendChild(canvas);
-    /* when zoomed in the middle of the country is out of sight, so its flag is also shown in the corner */
-    var where = document.createElement('div');
-    where.style.cssText = 'position:absolute;top:6px;left:6px;z-index:3;display:none;padding:2px 9px;border-radius:10px;background:rgba(255,255,255,.9);color:#0b2a45;font:700 12px/1.5 Roboto,system-ui,sans-serif;pointer-events:none';
-    stage.appendChild(where);
-
     var bar = document.createElement('div');
     bar.className = 'pv-vmap-modes';
     var modeBtns = {};
@@ -414,7 +382,7 @@
       mode = m; store('pv-vmap-mode', m);
       var flat = m === 'map';
       svg.style.display = flat ? '' : 'none';
-      if (!flat) { bIn.disabled = gz >= GMAX; bOut.disabled = gz <= 1; where.style.display = 'none'; }
+      if (!flat) { bIn.disabled = gz >= GMAX; bOut.disabled = gz <= 1; }
       canvas.style.display = flat ? 'none' : 'block';
       Object.keys(modeBtns).forEach(function (k) { modeBtns[k].setAttribute('aria-pressed', k === m ? 'true' : 'false'); });
       info.textContent = defaultText; hoverDot = null;
