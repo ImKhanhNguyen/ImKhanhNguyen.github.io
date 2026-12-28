@@ -32,6 +32,19 @@
     var byName = {};
     Object.keys(world.countries).forEach(function (c) { byName[world.countries[c][2].toLowerCase()] = c; });
 
+    /* countries are shown by their flag (assets/images/flags/xx.png); the name stays as tooltip and for screen readers,
+       and is written out if there is no flag */
+    function codeOf(c) { return c.code || byName[String(c.name).split(',').pop().trim().toLowerCase()] || ''; }
+    function flagSrc(code) { return 'assets/images/flags/' + String(code).toLowerCase() + '.png'; }
+    function flag(code, name) {
+      if (!code) return document.createTextNode(name);
+      var im = document.createElement('img');
+      im.className = 'pv-flag'; im.alt = name; im.title = name;
+      im.onerror = function () { if (im.parentNode) im.parentNode.replaceChild(document.createTextNode(name), im); };
+      im.src = flagSrc(code);
+      return im;
+    }
+
     /* places are grouped by country: the caption and the list below count countries, not places */
     var byCountry = {}, names = [];
     list.forEach(function (c) {
@@ -62,7 +75,13 @@
     info.className = 'pv-vmap-info';
     var defaultText = total ? total + ' visitors from ' + names.length + (names.length === 1 ? ' country' : ' countries') : 'Visitor map';
     info.textContent = defaultText;
-    function say(c) { info.textContent = c.name + ': ' + c.count + (c.count === 1 ? ' visitor' : ' visitors'); }
+    function say(c) {
+      var code = codeOf(c), w = world.countries[code], parts = String(c.name).split(',');
+      info.textContent = '';
+      if (parts.length > 1) info.appendChild(document.createTextNode(parts.slice(0, -1).join(',').trim() + ' '));
+      info.appendChild(flag(code, w ? w[2] : parts[parts.length - 1].trim()));
+      info.appendChild(document.createTextNode(': ' + c.count + (c.count === 1 ? ' visitor' : ' visitors')));
+    }
 
     /* every place that gets a dot: [lat, lon] from its own coordinates, else the middle of its country */
     var max = list.reduce(function (m, c) { return Math.max(m, c.count); }, 1);
@@ -92,7 +111,7 @@
         lab.style.display = 'none';
         g.appendChild(lab);
       }
-      dots.push({ hit: hitC, ring: ringC, pt: ptC, hr: Math.max(r + 4, 7), r: r, lab: lab, cx: cx, cy: cy, pri: pl.c.count, cn: (world.countries[pl.c.code] ? world.countries[pl.c.code][2] : String(pl.c.name).split(',').pop().trim()) });
+      dots.push({ hit: hitC, ring: ringC, pt: ptC, hr: Math.max(r + 4, 7), r: r, lab: lab, cx: cx, cy: cy, pri: pl.c.count, code: codeOf(pl.c), cn: (world.countries[pl.c.code] ? world.countries[pl.c.code][2] : String(pl.c.name).split(',').pop().trim()) });
       function show() { if (active) active.classList.remove('on'); active = g; g.classList.add('on'); say(pl.c); }
       g.addEventListener('mouseenter', show);
       g.addEventListener('focus', show);
@@ -103,10 +122,19 @@
     names.forEach(function (k) {
       var w = world.countries[k];
       if (!w) return;
-      var tx = el('text', { x: w[1] + 180, y: 90 - w[0], 'class': 'pv-vmap-label pv-vmap-cname', 'text-anchor': 'middle', 'pointer-events': 'none' });
-      tx.textContent = byCountry[k].name;
-      svg.appendChild(tx);
-      clabs.push({ t: tx, x: w[1] + 180, y: 90 - w[0] });
+      var fl = el('g', { 'pointer-events': 'none', role: 'img', 'aria-label': byCountry[k].name });
+      var im = el('image', { href: flagSrc(k), width: 1.5, height: 1, preserveAspectRatio: 'none' });
+      var edge = el('rect', { width: 1.5, height: 1, 'class': 'pv-vmap-flagedge' });
+      fl.appendChild(im); fl.appendChild(edge); svg.appendChild(fl);
+      var lb = { g: fl, im: im, edge: edge, ratio: 1.5, x: w[1] + 180, y: 90 - w[0] };
+      clabs.push(lb);
+      var probe = new Image();   /* flags have different shapes: use the real one */
+      probe.onload = function () {
+        lb.ratio = probe.naturalWidth / probe.naturalHeight;
+        im.setAttribute('width', lb.ratio); edge.setAttribute('width', lb.ratio);
+        if (mode === 'map') apply();
+      };
+      probe.src = flagSrc(k);
     });
     var dorder = dots.filter(function (d) { return d.lab; }).sort(function (a, b) { return b.pri - a.pri; });
     function clearDot() { if (active) active.classList.remove('on'); active = null; info.textContent = defaultText; }
@@ -132,13 +160,12 @@
         for (var i = 0; i < boxes.length; i++) { var o = boxes[i]; if (b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]) return false; }
         boxes.push(b); return true;
       }
-      /* country names first, then the city names (most visitors first); a name that would sit on another one stays hidden until you zoom in */
+      /* country flags first, then the city names (most visitors first); a name that would sit on another one stays hidden until you zoom in */
       clabs.forEach(function (c) {
-        var s = Math.min(9, 5.4 * Math.pow(z, 0.45)) / z, y = c.y - 3.2 / z * Math.min(z, 2.2) - 2.2 / z, ww = c.t.textContent.length * 0.6 * s;
-        c.t.setAttribute('x', c.x); c.t.setAttribute('y', y);
-        c.t.style.fontSize = s + 'px'; c.t.style.strokeWidth = (s * 0.28) + 'px';
-        var on = free([c.x - ww / 2, y - s, c.x + ww / 2, y + s * 0.3]);
-        c.t.style.display = on ? '' : 'none';
+        var s = Math.min(9, 5.4 * Math.pow(z, 0.45)) / z, y = c.y - 3.2 / z * Math.min(z, 2.2) - 2.2 / z, ww = c.ratio * s;
+        c.g.setAttribute('transform', 'translate(' + (c.x - ww / 2) + ' ' + (y - s) + ') scale(' + s + ')');
+        var on = free([c.x - ww / 2, y - s, c.x + ww / 2, y]);
+        c.g.style.display = on ? '' : 'none';
       });
       dots.forEach(function (d) {
         d.pt.setAttribute('r', d.r * k); d.hit.setAttribute('r', d.hr * k);
@@ -153,7 +180,7 @@
       });
       var near = null, nd = 1e9;
       dots.forEach(function (d) { var q = (d.cx - cxv) * (d.cx - cxv) + (d.cy - cyv) * (d.cy - cyv); if (q < nd) { nd = q; near = d; } });
-      if (near && z >= 2.5) { where.textContent = near.cn; where.style.display = mode === 'map' ? '' : 'none'; } else where.style.display = 'none';
+      if (near && z >= 2.5) { if (where.getAttribute('data-c') !== near.cn) { where.setAttribute('data-c', near.cn); where.textContent = ''; where.appendChild(flag(near.code, near.cn)); } where.style.display = mode === 'map' ? '' : 'none'; } else where.style.display = 'none';
       svg.style.touchAction = z > 1 ? 'none' : 'pan-y';
       svg.style.cursor = 'grab';
       bIn.disabled = z >= MAXZ; bOut.disabled = z <= 1;
@@ -369,7 +396,7 @@
     var stage = document.createElement('div');
     stage.className = 'pv-vmap-stage';
     stage.appendChild(svg); stage.appendChild(ctl); stage.appendChild(canvas);
-    /* when zoomed in the middle of the country is out of sight, so its name is also shown in the corner */
+    /* when zoomed in the middle of the country is out of sight, so its flag is also shown in the corner */
     var where = document.createElement('div');
     where.style.cssText = 'position:absolute;top:6px;left:6px;z-index:3;display:none;padding:2px 9px;border-radius:10px;background:rgba(255,255,255,.9);color:#0b2a45;font:700 12px/1.5 Roboto,system-ui,sans-serif;pointer-events:none';
     stage.appendChild(where);
@@ -442,7 +469,8 @@
         var cities = byCountry[k].cities.sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name); });
         var li = document.createElement('li');
         li.className = 'pv-vmap-country';
-        var n = document.createElement('span'); n.textContent = byCountry[k].name;
+        var code = world.countries[k] ? k : '';
+        var n = document.createElement('span'); n.appendChild(flag(code, byCountry[k].name));
         var v = document.createElement('b'); v.textContent = byCountry[k].count;
         li.appendChild(n); li.appendChild(v);
         ul.appendChild(li);
@@ -456,10 +484,13 @@
             openLi = open ? li : null;
             panel.hidden = !open;
             if (open) {
-              panel.textContent = byCountry[k].name + ':  ' + cities.map(function (ct) {
+              var txt = ':  ' + cities.map(function (ct) {
                 return ct.name + (ct.details.length ? ' \u2013 ' + ct.details.join(', ') : '') + ' ' + ct.count;
               }).join('   \u00B7   ');
-              if (regions.length) panel.textContent += (cities.length ? '\n' : '') + 'Regions (live): ' + regions.map(function (r) { return r.name + ' ' + r.count; }).join('   \u00B7   ');
+              if (regions.length) txt += (cities.length ? '\n' : '') + 'Regions (live): ' + regions.map(function (r) { return r.name + ' ' + r.count; }).join('   \u00B7   ');
+              panel.textContent = '';
+              panel.appendChild(flag(code, byCountry[k].name));
+              panel.appendChild(document.createTextNode(txt));
             }
           };
           li.addEventListener('click', toggle);
@@ -479,7 +510,7 @@
       Object.keys(rGroups).sort(function (a, b) { return a.localeCompare(b); }).forEach(function (country) {
         var g = rGroups[country].sort(function (a, b) { return a.city.localeCompare(b.city); }), total = g.reduce(function (s, x) { return s + x.n; }, 0);
         var named = g.filter(function (x) { return x.city; });
-        rItems.push(country + ' ' + total + (named.length ? ' (' + g.map(function (x) { return (x.city || 'other') + ' ' + x.n; }).join(', ') + ')' : ''));
+        rItems.push({ name: country, code: byName[country.toLowerCase()] || '', txt: ' ' + total + (named.length ? ' (' + g.map(function (x) { return (x.city || 'other') + ' ' + x.n; }).join(', ') + ')' : '') });
       });
       if (rItems.length) {
         var rec = document.createElement('p');
@@ -487,7 +518,11 @@
         var dot = document.createElement('span'); dot.textContent = '\u25CF '; dot.style.color = '#ff8c00';
         var strong = document.createElement('b'); strong.textContent = 'Recent visitors (24h): ';
         rec.appendChild(dot); rec.appendChild(strong);
-        rec.appendChild(document.createTextNode(rItems.join('  \u00B7  ')));
+        rItems.forEach(function (it, i) {
+          if (i) rec.appendChild(document.createTextNode('  \u00B7  '));
+          rec.appendChild(flag(it.code, it.name));
+          rec.appendChild(document.createTextNode(it.txt));
+        });
         side.appendChild(rec);
       }
       wrap.appendChild(side);
