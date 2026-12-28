@@ -1,5 +1,5 @@
 {
- "total": 197,
+ "total": 207,
  "countries": [
   {
    "code": "VN",
@@ -9,12 +9,12 @@
   {
    "code": "KR",
    "name": "South Korea",
-   "count": 51
+   "count": 55
   },
   {
    "code": "US",
    "name": "United States",
-   "count": 40
+   "count": 42
   },
   {
    "code": "CA",
@@ -34,6 +34,16 @@
   {
    "code": "AT",
    "name": "Austria",
+   "count": 2
+  },
+  {
+   "code": "NL",
+   "name": "Netherlands",
+   "count": 2
+  },
+  {
+   "code": "TW",
+   "name": "Taiwan",
    "count": 2
   },
   {
@@ -49,38 +59,23 @@
  ],
  "recent": [
   {
-   "code": "US",
-   "name": "United States",
-   "count": 11
-  },
-  {
-   "code": "VN",
-   "name": "Vietnam",
+   "code": "KR",
+   "name": "South Korea",
    "count": 6
   },
   {
-   "code": "AT",
-   "name": "Austria",
+   "code": "US",
+   "name": "United States",
+   "count": 5
+  },
+  {
+   "code": "NL",
+   "name": "Netherlands",
    "count": 2
   },
   {
-   "code": "CA",
-   "name": "Canada",
-   "count": 2
-  },
-  {
-   "code": "FR",
-   "name": "France",
-   "count": 2
-  },
-  {
-   "code": "KR",
-   "name": "South Korea",
-   "count": 2
-  },
-  {
-   "code": "GB",
-   "name": "United Kingdom",
+   "code": "TW",
+   "name": "Taiwan",
    "count": 2
   }
  ],
@@ -111,7 +106,7 @@
    "code": "KR",
    "lat": 37.57,
    "lon": 126.98,
-   "count": 5
+   "count": 7
   },
   {
    "city": "Viet Tri",
@@ -119,6 +114,13 @@
    "lat": 21.32,
    "lon": 105.4,
    "count": 4
+  },
+  {
+   "city": "Paris",
+   "code": "FR",
+   "lat": 48.85,
+   "lon": 2.35,
+   "count": 3
   },
   {
    "city": "Pleiku",
@@ -139,13 +141,6 @@
    "code": "US",
    "lat": 40.71,
    "lon": -74.01,
-   "count": 2
-  },
-  {
-   "city": "Paris",
-   "code": "FR",
-   "lat": 48.85,
-   "lon": 2.35,
    "count": 2
   },
   {
@@ -233,6 +228,13 @@
    "count": 1
   },
   {
+   "city": "Taipei",
+   "code": "TW",
+   "lat": 25.05,
+   "lon": 121.53,
+   "count": 1
+  },
+  {
    "city": "Tampa",
    "code": "US",
    "lat": 27.95,
@@ -254,6 +256,13 @@
    "count": 1
   },
   {
+   "city": "Washington",
+   "code": "US",
+   "lat": 38.9,
+   "lon": -77.04,
+   "count": 1
+  },
+  {
    "city": "Xa Suoi Hai",
    "code": "VN",
    "lat": 21.12,
@@ -263,18 +272,11 @@
  ],
  "recent_cities": [
   {
-   "city": "San Jose",
-   "code": "US",
-   "lat": 37.34,
-   "lon": -121.89,
+   "city": "Seoul",
+   "code": "KR",
+   "lat": 37.57,
+   "lon": 126.98,
    "count": 3
-  },
-  {
-   "city": "Hanoi",
-   "code": "VN",
-   "lat": 21.02,
-   "lon": 105.84,
-   "count": 2
   },
   {
    "city": "Burnaby",
@@ -284,19 +286,33 @@
    "count": 1
   },
   {
-   "city": "Chelmsford",
-   "code": "GB",
-   "lat": 51.74,
-   "lon": 0.47,
+   "city": "Paris",
+   "code": "FR",
+   "lat": 48.85,
+   "lon": 2.35,
    "count": 1
   },
   {
-   "city": "Seoul",
-   "code": "KR",
-   "lat": 37.57,
-   "lon": 126.98,
+   "city": "San Jose",
+   "code": "US",
+   "lat": 37.34,
+   "lon": -121.89,
+   "count": 1
+  },
+  {
+   "city": "Taipei",
+   "code": "TW",
+   "lat": 25.05,
+   "lon": 121.53,
+   "count": 1
+  },
+  {
+   "city": "Washington",
+   "code": "US",
+   "lat": 38.9,
+   "lon": -77.04,
    "count": 1
   }
  ],
- "updated": "2026-12-28T07:57:00Z"
+ "updated": "2026-12-28T18:55:00Z"
 }
