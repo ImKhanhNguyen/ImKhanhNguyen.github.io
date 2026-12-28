@@ -1,5 +1,5 @@
 {
- "total": 192,
+ "total": 195,
  "countries": [
   {
    "code": "VN",
@@ -14,7 +14,7 @@
   {
    "code": "US",
    "name": "United States",
-   "count": 37
+   "count": 40
   },
   {
    "code": "CA",
@@ -51,7 +51,7 @@
   {
    "code": "US",
    "name": "United States",
-   "count": 8
+   "count": 11
   },
   {
    "code": "VN",
@@ -88,17 +88,17 @@
    "count": 16
   },
   {
-   "city": "Ho Chi Minh City",
-   "code": "VN",
-   "lat": 10.82,
-   "lon": 106.63,
-   "count": 10
-  },
-  {
    "city": "San Jose",
    "code": "US",
    "lat": 37.34,
    "lon": -121.89,
+   "count": 11
+  },
+  {
+   "city": "Ho Chi Minh City",
+   "code": "VN",
+   "lat": 10.82,
+   "lon": 106.63,
    "count": 10
   },
   {
@@ -262,7 +262,7 @@
    "code": "US",
    "lat": 37.34,
    "lon": -121.89,
-   "count": 4
+   "count": 5
   },
   {
    "city": "Hanoi",
@@ -300,5 +300,5 @@
    "count": 1
   }
  ],
- "updated": "2026-12-27T20:35:00Z"
+ "updated": "2026-12-28T01:05:00Z"
 }
