@@ -35,14 +35,21 @@
     /* countries are shown by their flag (assets/images/flags/xx.png); the name stays as tooltip and for screen readers,
        and is written out if there is no flag */
     function codeOf(c) { return c.code || byName[String(c.name).split(',').pop().trim().toLowerCase()] || ''; }
-    function flagSrc(code) { return 'assets/images/flags/' + String(code).toLowerCase() + '.png'; }
+    function flagSrc(code) {
+      var normalized = String(code).toLowerCase();
+      return 'assets/images/flags/' + normalized + (normalized === 'ir' ? '.svg' : '.png');
+    }
     function flag(code, name) {
       if (!code) return document.createTextNode(name);
+      var wrap = document.createElement('span');
+      wrap.className = 'pv-flag-wrap';
+      wrap.setAttribute('data-tooltip', name);
       var im = document.createElement('img');
-      im.className = 'pv-flag'; im.alt = name; im.title = name;
+      im.className = 'pv-flag'; im.alt = name;
       im.onerror = function () { if (im.parentNode) im.parentNode.replaceChild(document.createTextNode(name), im); };
       im.src = flagSrc(code);
-      return im;
+      wrap.appendChild(im);
+      return wrap;
     }
 
     /* places are grouped by country: the caption and the list below count countries, not places */

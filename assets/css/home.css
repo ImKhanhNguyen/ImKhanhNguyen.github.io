@@ -2737,16 +2737,18 @@ canvas.pv-vmap-globe { display: block; width: 100%; max-width: 260px; aspect-rat
 
 /* visitor map: countries as a row of chips (no scroll bar), cities of the clicked country in one line below */
 @media (min-width: 701px) {
-  .custom-background-end .footer-logos .pv-visit-footer, .pv-visit-footer { width: 900px !important; max-width: 100% !important; }
+  .custom-background-end .footer-logos .pv-visit-footer, .pv-visit-footer { width: 960px !important; max-width: 100% !important; }
   .pv-vmap { grid-template-columns: 500px minmax(0, 1fr); }   /* wide map: the whole world fits at 100% */
 }
 .pv-vmap-side { max-height: none !important; overflow: visible !important; padding-right: 0 !important; }
-.pv-vmap-list { display: flex !important; flex-wrap: wrap; gap: 6px 8px !important; }
-.pv-vmap-list li.pv-vmap-country { display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 10px; margin: 0 !important; border: 1px solid rgba(255,255,255,.3) !important; border-radius: 14px; background: rgba(255,255,255,.07); white-space: nowrap; }
+/* plain flag + number, never more than 10 in a row (fewer on narrow screens) */
+.pv-vmap-list { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(max(48px, (100% - 54px) / 10), 1fr)) !important; gap: 6px !important; }
+@media (min-width: 1000px) { .pv-vmap-list { grid-template-columns: repeat(10, max-content) !important; column-gap: 8px !important; } }
+/* medium windows: the list goes below the map, so nothing runs off the page */
+@media (min-width: 701px) and (max-width: 1040px) { .custom-background-end .footer-logos .pv-visit-footer, .pv-visit-footer { width: 500px !important; } .pv-vmap { display: block; } .pv-vmap-side { margin-top: 10px; } }
+.pv-vmap-list li.pv-vmap-country { display: inline-flex; align-items: center; justify-content: flex-start; gap: 3px; padding: 2px 0; margin: 0 !important; border: 0 !important; background: none; white-space: nowrap; }
 .pv-vmap-list li.pv-vmap-country.has-cities { cursor: pointer; }
-.pv-vmap-list li.pv-vmap-country.has-cities:hover { background: rgba(255,255,255,.16); }
-.pv-vmap-list li.pv-vmap-country[aria-expanded="true"] { background: #fff; border-color: #fff !important; }
-.pv-vmap-list li.pv-vmap-country[aria-expanded="true"], .pv-vmap-list li.pv-vmap-country[aria-expanded="true"] b { color: #750014 !important; }
+.pv-vmap-list li.pv-vmap-country.has-cities:hover b, .pv-vmap-list li.pv-vmap-country[aria-expanded="true"] b { text-decoration: underline; text-underline-offset: 3px; }
 .pv-vmap-new { margin-left: 0; }
 .pv-vmap-cities { margin: 8px 0 0; font-size: .78rem; line-height: 1.5; color: #e8edf2 !important; }
 .pv-vmap-cities[hidden] { display: none; }
@@ -2778,3 +2780,10 @@ html .pv-vmap-stage > svg .pv-vmap-land, html[data-theme="dark"] .pv-vmap-stage 
 @keyframes pv-pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(3);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pv-vmap-stage > svg .pv-vmap-ring{animation:none;opacity:.4;transform:scale(1.8)}}
 .pv-vmap-stage > svg .pv-vmap-label{letter-spacing:0 !important;word-spacing:0 !important;text-transform:none !important}
+
+/* visitor map: flags instead of country names (the thin edge keeps white flags visible) */
+.pv-vmap .pv-flag-wrap { position: relative; display: inline-flex; align-items: center; vertical-align: middle; }
+.pv-vmap .pv-flag-wrap::after { content: attr(data-tooltip); position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 100; transform: translateX(-50%) translateY(4px); padding: 4px 7px; border-radius: 4px; background: #10263a; color: #fff; font-size: .72rem; line-height: 1.2; white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .12s ease, transform .12s ease; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.pv-vmap .pv-flag-wrap:hover::after { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.pv-vmap img.pv-flag { display: inline-block !important; height: 1em !important; max-height: 1em !important; width: auto !important; max-width: none !important; margin: 0 2px !important; padding: 0 !important; border-radius: 1px; box-shadow: 0 0 0 1px rgba(0,0,0,.25); vertical-align: -0.12em; }
+.pv-vmap-stage > svg .pv-vmap-flagedge { fill: none; stroke: rgba(16,38,58,.55); stroke-width: .8px; vector-effect: non-scaling-stroke; }
