@@ -2737,8 +2737,8 @@ canvas.pv-vmap-globe { display: block; width: 100%; max-width: 260px; aspect-rat
 
 /* visitor map: countries as a row of chips (no scroll bar), cities of the clicked country in one line below */
 @media (min-width: 701px) {
-  .custom-background-end .footer-logos .pv-visit-footer, .pv-visit-footer { width: 760px !important; max-width: 760px !important; }
-  .pv-vmap { grid-template-columns: 260px minmax(0, 1fr); }
+  .custom-background-end .footer-logos .pv-visit-footer, .pv-visit-footer { width: 900px !important; max-width: 100% !important; }
+  .pv-vmap { grid-template-columns: 500px minmax(0, 1fr); }   /* wide map: the whole world fits at 100% */
 }
 .pv-vmap-side { max-height: none !important; overflow: visible !important; padding-right: 0 !important; }
 .pv-vmap-list { display: flex !important; flex-wrap: wrap; gap: 6px 8px !important; }

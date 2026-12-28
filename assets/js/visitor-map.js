@@ -113,10 +113,10 @@
     svg.addEventListener('mouseleave', clearDot);
     svg.addEventListener('click', clearDot);
 
-    var W = 360, H = 148, X0 = 0, Y0 = 6, MAXZ = 200;
-    /* the frame always keeps one shape (ASPECT = height / width, 1 = square), whatever the zoom;
-       at zoom 1 it shows the full height of the world, starting on Vietnam; drag sideways to see the rest */
-    var ASPECT = 0.8;
+    var W = 360, H = 144, X0 = 0, Y0 = 2, MAXZ = 200;   /* latitude 88 N to 56 S: a little room above the Arctic, no empty sea far south */
+    /* the frame always keeps one shape (ASPECT = height / width), whatever the zoom;
+       at zoom 1 it shows the whole world */
+    var ASPECT = H / W;
     var z = 1, cxv = 106 + 180, cyv = Y0 + H / 2, moved = false;
     function vh(zz) { return H / zz; }
     function vw(zz) { return vh(zz) / ASPECT; }
