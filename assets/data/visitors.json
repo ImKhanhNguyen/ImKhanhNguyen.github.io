@@ -279,13 +279,6 @@
    "count": 3
   },
   {
-   "city": "Burnaby",
-   "code": "CA",
-   "lat": 49.27,
-   "lon": -122.95,
-   "count": 1
-  },
-  {
    "city": "Paris",
    "code": "FR",
    "lat": 48.85,
@@ -314,5 +307,5 @@
    "count": 1
   }
  ],
- "updated": "2026-12-28T18:55:00Z"
+ "updated": "2026-12-28T19:02:00Z"
 }
