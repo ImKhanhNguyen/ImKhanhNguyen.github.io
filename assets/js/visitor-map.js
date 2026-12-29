@@ -72,12 +72,6 @@
     });
     names.sort(function (a, b) { return byCountry[b].count - byCountry[a].count || byCountry[a].name.localeCompare(byCountry[b].name); });
 
-    var recentBy = {};
-    ((data && data.recent) || []).forEach(function (r) {
-      var code = r.code || byName[String(r.name).toLowerCase()];
-      var key = String(code || r.name).toUpperCase();
-      recentBy[key] = (recentBy[key] || 0) + r.count;
-    });
     var info = document.createElement('p');
     info.className = 'pv-vmap-info';
     var defaultText = total ? total + ' visitors from ' + names.length + (names.length === 1 ? ' country' : ' countries') : 'Visitor map';
@@ -452,42 +446,31 @@
     links.appendChild(openBtn);
     main.appendChild(links);
 
-    /* rows of the table: live numbers since the first city event (data.detail) plus the earlier visitors typed in by hand (data.seed).
-       Without data.detail (not written yet) only the visitors per city are known. */
+    /* rows of the table: the visitors are those of the map (list); data.detail adds page visits, trend and last visit once it is written */
     var opened = {};
     function placeRows() {
       var dt = data.detail || {}, live = dt.cities && dt.countries, by = {};
-      function land(code, name) { return by[code] || (by[code] = { code: code, name: name || (world.countries[code] ? world.countries[code][2] : code), visits: live ? 0 : null, uniq: 0, located: 0, cities: [], last: '', lastCity: '', trend: null }); }
-      function put(code, name, n, last, trend) {
-        var c = land(code), x = c.cities.filter(function (q) { return q.name === name; })[0];
-        if (!x) { x = { name: name, visits: null, uniq: 0, last: '', trend: null }; c.cities.push(x); }
-        x.uniq += n;
-        if (trend) { x.trend = trend; c.trend = trend.map(function (v, i) { return v + (c.trend ? c.trend[i] : 0); }); }
-        if (last && last > x.last) x.last = last;
-        if (last && last > c.last) { c.last = last; c.lastCity = name; }
-      }
-      if (live) {
-        dt.cities.forEach(function (c) { put(c.code, c.city, c.n, c.last, c.trend); land(c.code).located += c.n; });
-        dt.countries.forEach(function (c) { var q = land(c.code); q.visits = c.visits; q.uniq = c.uniques; });
-        /* the city service and GoatCounter sometimes place one visitor in different countries: never fewer visitors than their cities add up to */
-        Object.keys(by).forEach(function (k) {
-          var q = by[k]; q.uniq = Math.max(q.uniq, q.located); q.visits = Math.max(q.visits, q.uniq);
-          if (q.uniq > q.located) q.cities.push({ name: '', visits: null, uniq: q.uniq - q.located, last: '', trend: null });
-        });
-        (data.seed || []).forEach(function (c) {
-          if (c.seen && dt.since && c.seen.slice(0, 10) >= dt.since) return;      /* already in the live numbers */
-          put(c.code, String(c.name).split(',')[0].trim(), c.count, c.seen);
-          by[c.code].uniq += c.count; by[c.code].visits += c.count;
-        });
-      } else {
-        list.forEach(function (c) {
-          var code = codeOf(c), city = c.lat != null && c.lon != null && String(c.name).indexOf(',') > 0;
-          land(code, c.name);
-          if (city) { put(code, String(c.name).split(',')[0].trim(), c.count, c.seen); by[code].uniq += c.count; }
-        });
-      }
-      return Object.keys(by).map(function (k) { by[k].cities.sort(function (a, b) { return (a.name ? 0 : 1) - (b.name ? 0 : 1) || b.uniq - a.uniq || a.name.localeCompare(b.name); }); return by[k]; })
-        .sort(function (a, b) { return (b.visits || 0) - (a.visits || 0) || b.uniq - a.uniq || a.name.localeCompare(b.name); });
+      list.forEach(function (c) {
+        var code = codeOf(c), city = c.lat != null && c.lon != null && String(c.name).indexOf(',') > 0 ? String(c.name).split(',')[0].trim() : '';
+        var q = by[code] || (by[code] = { code: code, name: world.countries[code] ? world.countries[code][2] : c.name, visits: null, uniq: 0, cities: [], last: '', lastCity: '', trend: null });
+        var x = q.cities.filter(function (y) { return y.name === city; })[0];
+        if (!x) { x = { name: city, visits: null, uniq: 0, last: '', trend: null }; q.cities.push(x); }
+        x.uniq += c.count; q.uniq += c.count;
+        if (c.seen && c.seen > x.last) x.last = c.seen;
+      });
+      if (live) dt.cities.forEach(function (c) {
+        var x = by[c.code] && by[c.code].cities.filter(function (y) { return y.name === c.city; })[0];
+        if (!x) return;
+        x.trend = c.trend; if (c.last > x.last) x.last = c.last;
+        by[c.code].trend = c.trend.map(function (v, i) { return v + (by[c.code].trend ? by[c.code].trend[i] : 0); });
+      });
+      return Object.keys(by).map(function (k) {
+        var q = by[k];
+        if (live) q.visits = Math.max(q.uniq, (data.pages[k] || 0));
+        q.cities.forEach(function (x) { if (x.last > q.last) { q.last = x.last; q.lastCity = x.name; } });
+        q.cities.sort(function (a, b) { return (a.name ? 0 : 1) - (b.name ? 0 : 1) || b.uniq - a.uniq || a.name.localeCompare(b.name); });
+        return q;
+      }).sort(function (a, b) { return b.uniq - a.uniq || a.name.localeCompare(b.name); });
     }
 
     function fillPage() {
@@ -520,7 +503,7 @@
       /* countries; a click on "5 locations" opens the cities */
       var sp = section(w.places), T = table([w.country, w.locs, w.visits, w.uniq, w.depth, w.trend, w.last]);
       T.table.className = 'pv-vp-places';
-      function num(x) { return x == null ? '\u2013' : x.toLocaleString(L); }
+      function num(x) { return x == null ? '' : x.toLocaleString(L); }   /* not known = empty cell, in every column */
       function ago(iso) {
         if (!iso) return '';
         var rt = new Intl.RelativeTimeFormat(L, { numeric: 'always' });
@@ -543,7 +526,7 @@
       }
       function cells(tr, x) {
         tr.appendChild(mk('td', '', num(x.visits))); tr.appendChild(mk('td', '', num(x.uniq || null)));
-        tr.appendChild(mk('td', '', x.visits != null && x.uniq ? num(Math.round(x.visits / x.uniq * 100) / 100) : '\u2013'));
+        tr.appendChild(mk('td', '', x.visits != null && x.uniq ? num(Math.round(x.visits / x.uniq * 100) / 100) : ''));
         tr.appendChild(line(x.trend));
       }
       P.forEach(function (c) {
@@ -721,54 +704,46 @@
     fetch(base + 'visitors.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : { countries: [], total: 0 }; }).catch(function () { return { countries: [], total: 0 }; }),
     fetch(base + 'visitors-seed.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : { countries: [] }; }).catch(function () { return { countries: [] }; })
   ]).then(function (res) {
-    /* earlier visitors (typed in by hand in visitors-seed.json) are added to the live GoatCounter numbers */
-    var merged = {}, order = [];
-    (res[2].countries || []).concat(res[1].countries || []).forEach(function (c) {
-      var key = (c.lat != null && c.lon != null) ? c.lat + ',' + c.lon + (c.detail ? '|' + c.detail : '') : String(c.code || c.name).toUpperCase();
-      if (!merged[key]) {
-        var wc = (c.lat == null && c.code && window.VISITOR_WORLD) ? window.VISITOR_WORLD.countries[c.code] : null;   /* a dot without a city is named after its country */
-        merged[key] = { code: c.code, name: wc ? wc[2] : c.name, lat: c.lat, lon: c.lon, detail: c.detail, count: 0 }; order.push(key);
-      }
-      if (c.regions && c.regions.length) merged[key].regions = c.regions;
-      merged[key].count += c.count;
-      if (c.seen && !(merged[key].seen > c.seen)) merged[key].seen = c.seen;      /* optional: when a hand-typed visitor came, so it stays orange for 24 hours */
+    /* How visitors are counted (map, flags and table alike): GoatCounter's country numbers add page visits and city events together, so one
+       visitor counts at least twice there. Visitors are therefore the city events, plus the earlier visitors typed in by hand
+       (visitors-seed.json), plus - once data.detail is written - the visitors whose city is not known. */
+    var world0 = window.VISITOR_WORLD, dt = res[1].detail || {}, live = dt.cities && dt.countries, merged = {}, order = [];
+    var located = {}, minus = {}, pages = {};
+    function add(key, c, count) {
+      if (!merged[key]) { merged[key] = { code: c.code, name: c.name, lat: c.lat, lon: c.lon, detail: c.detail, count: 0 }; order.push(key); }
+      merged[key].count += count;
+      if (c.seen && !(merged[key].seen > c.seen)) merged[key].seen = c.seen;      /* when a hand-typed visitor came: orange for 24 hours */
+    }
+    (res[2].countries || []).forEach(function (c) {
+      if (c.count < 0) { minus[c.code] = (minus[c.code] || 0) - c.count; return; }      /* own visits and visits listed twice: only ever visits without a city */
+      if (c.lat == null || c.lon == null) return;
+      add(c.lat + ',' + c.lon + (c.detail ? '|' + c.detail : ''), c, c.count);
+      if (!(live && c.seen && dt.since && c.seen.slice(0, 10) >= dt.since)) pages[c.code] = (pages[c.code] || 0) + c.count;      /* else GoatCounter has the page visit, only not the city */
     });
-    /* cities the visitors' browsers reported (live): they have a place on the map, so take them off the country-level dot */
-    var liveCountry = {}, cityTotal = {};
-    (res[1].countries || []).forEach(function (c) { if (c.code) liveCountry[c.code] = c.count; });
     (res[1].cities || []).forEach(function (c) {
-      var w = window.VISITOR_WORLD && window.VISITOR_WORLD.countries[c.code];
+      var w = world0 && world0.countries[c.code];
       if (!w || c.lat == null || c.lon == null || !(c.count > 0)) return;
-      var key = c.lat + ',' + c.lon;
-      if (!merged[key]) { merged[key] = { code: c.code, name: c.city + ', ' + w[2], lat: c.lat, lon: c.lon, count: 0 }; order.push(key); }
-      merged[key].count += c.count;
-      cityTotal[c.code] = (cityTotal[c.code] || 0) + c.count;
+      add(c.lat + ',' + c.lon, { code: c.code, name: c.city + ', ' + w[2], lat: c.lat, lon: c.lon }, c.count);
+      located[c.code] = (located[c.code] || 0) + c.count;
     });
-    Object.keys(cityTotal).forEach(function (code) {
-      var cut2 = Math.min(cityTotal[code], liveCountry[code] || 0);
-      if (merged[code]) merged[code].count -= cut2;
+    if (live) dt.countries.forEach(function (c) {
+      var w = world0 && world0.countries[c.code], rest = c.uniques - (located[c.code] || 0) - (minus[c.code] || 0);
+      if (!w) return;
+      if (rest > 0) add(c.code, { code: c.code, name: w[2] }, rest);
+      pages[c.code] = (pages[c.code] || 0) + c.visits;
     });
-    var list = order.map(function (k) { return merged[k]; }).filter(function (c) { return c.count > 0; });
+    var list = order.map(function (k) { return merged[k]; });
     list.sort(function (a, b) { return b.count - a.count; });
     var total = list.reduce(function (s, c) { return s + c.count; }, 0);
-    /* the last-7-days numbers must follow the same corrections as the totals: take off the own visits (negative seed lines) and never exceed the country total */
-    var cut = {}, sum = {};
-    (res[2].countries || []).forEach(function (c) { if (c.count < 0 && c.code) cut[c.code] = (cut[c.code] || 0) + c.count; });
-    list.forEach(function (c) { if (c.code) sum[c.code] = (sum[c.code] || 0) + c.count; });
-    var recent = (res[1].recent || []).map(function (r) {
-      var n = r.count + (cut[r.code] || 0);
-      n = Math.min(n, sum[r.code] != null ? sum[r.code] : n);
-      return { code: r.code, name: r.name, count: n };
-    }).filter(function (r) { return r.count > 0; });
     /* orange = somebody visited lately (last 24 hours): a city reported by a visitor's browser, or the middle of a country for a visit whose city is unknown */
-    var rcKey = {}, rcCode = {};
-    (res[1].recent_cities || []).forEach(function (c) { rcKey[c.lat + ',' + c.lon] = c.count; });
-    recent.forEach(function (r) { if (r.code) rcCode[r.code] = r.count; });
+    var rcKey = {}, rcCode = {}, rcCity = {};
+    (res[1].recent_cities || []).forEach(function (c) { rcKey[c.lat + ',' + c.lon] = c.count; rcCity[c.code] = true; });
+    (res[1].recent || []).forEach(function (r) { if (r.code && !rcCity[r.code]) rcCode[r.code] = Math.ceil(r.count / 2); });      /* page visit + city event = one visitor */
     list.forEach(function (c) {
       if (c.seen && Date.now() - Date.parse(c.seen) < 864e5) { c.recent = true; c.rcount = c.count; }
       if (c.lat != null && c.lon != null) { if (rcKey[c.lat + ',' + c.lon]) { c.recent = true; c.rcount = rcKey[c.lat + ',' + c.lon]; } }
       else if (c.code && rcCode[c.code]) { c.recent = true; c.rcount = Math.min(c.count, rcCode[c.code]); }
     });
-    if (window.VISITOR_WORLD) build(window.VISITOR_WORLD, { countries: list, total: total, recent: recent, recent_cities: res[1].recent_cities || [], detail: res[1].detail, seed: (res[2].countries || []).filter(function (c) { return c.count > 0 && c.lat != null; }), updated: res[1].updated });
+    if (world0) build(world0, { countries: list, total: total, pages: pages, detail: res[1].detail });
   }).catch(function () { /* the map is optional; the footer simply stays empty */ });
 })();
