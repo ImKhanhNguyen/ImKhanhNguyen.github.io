@@ -1,10 +1,10 @@
 window.PUBLICATIONS_DATA = [
   {
-    text: "<strong>Khanh Nguyen</strong>, Hoon Cheol Park. Scaling-Based Design Approach for Tailbeat Fish-Inspired Robots Swimming at High Speed and Propulsive Efficiency. Ocean Engineering, 368 128377, 2026. (JCR 2026, Q1, IF = 6.3, Rank: 1/26, Top 4% in Engineering, Marine and Oceanography)",
+    text: "<strong>Khanh Nguyen</strong>, Hoon Cheol Park. Scaling-Based Design Approach for Tailbeat Fish-Inspired Robots Swimming at High Speed and Propulsive Efficiency. Ocean Engineering, 368 128377, 2026. (JCR 2025, Q1, IF = 6.3, Rank: 1/26, Top 4% in Engineering, Marine and Oceanography)",
     pdf: "assets/docs/Paper/1st_OE_2026_KUFish_II.pdf"
   },
   {
-    "text": "Giheon Ha, <strong>Khanh Nguyen</strong>, Jiyeon Yu, Teasam Kang, Hoon Cheol Park. Aerodynamic characteristics of flapping wings at takeoff under very low air density and low gravity. Acta Astronautica, 249 1223-1235, 2026. (JCR 2026, Q1, IF = 3.7, Rank: 10/59, Top 17% in Engineering, Aerospace)",
+    "text": "Giheon Ha, <strong>Khanh Nguyen</strong>, Jiyeon Yu, Teasam Kang, Hoon Cheol Park. Aerodynamic characteristics of flapping wings at takeoff under very low air density and low gravity. Acta Astronautica, 249 1223-1235, 2026. (JCR 2025, Q1, IF = 3.7, Rank: 10/59, Top 17% in Engineering, Aerospace)",
     "pdf": "assets/docs/Paper/2nd_AT_2026.pdf"
   },
   {
@@ -28,7 +28,7 @@ window.PUBLICATIONS_DATA = [
     pdf: "assets/docs/Paper/1st_AST_2021_Stability.pdf"
   },
   {
-    text: "<strong>Khanh Nguyen</strong>, Loan Thi Kim Au, Hoang-Vu Phan, Soo Hyung Park, Hoon Cheol Park. Effects of wing kinematics, corrugation, and clap-and-fling on aerodynamic efficiency of a hovering insect-inspired flapping-wing micro air vehicle. Aerospace Science and Technology 2021. (JCR 2021, Q1, IF = 5.5, Rank: 2/34, Top 6% in Engineering, Aerospace; <strong class='pv-jtop' title='Among the top 10% most cited publications worldwide (SciVal)'>Top 10% most cited publications worldwide</strong>, SciVal) <span class='pv-star' title='Top 10% most cited publications worldwide (SciVal)'>&#9733;</span> <strong class='pv-hc'>Highly cited research article</strong>",
+    text: "<strong>Khanh Nguyen</strong>, Loan Thi Kim Au, Hoang-Vu Phan, Soo Hyung Park, Hoon Cheol Park. Effects of wing kinematics, corrugation, and clap-and-fling on aerodynamic efficiency of a hovering insect-inspired flapping-wing micro air vehicle. Aerospace Science and Technology 2021. (JCR 2021, Q1, IF = 5.5, Rank: 2/34, Top 6% in Engineering, Aerospace; <strong class='pv-jtop' title='Among the top 10% most cited publications worldwide (field-weighted, SciVal)'>Top 10% most cited publications worldwide (field-weighted)</strong>, SciVal) <span class='pv-star' title='Top 10% most cited publications worldwide (field-weighted, SciVal)'>&#9733;</span> <strong class='pv-hc'>Highly cited research article</strong>",
     pdf: "assets/docs/Paper/1st_AST_2021_Aerodynamics.pdf"
   },
   {

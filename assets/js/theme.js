@@ -200,9 +200,9 @@ document.addEventListener('DOMContentLoaded', () => {
         ['CV', 'index_cv.html', []],
         ['CONTACT', 'index_contact.html', []]
     ]
-        // listed in alphabetical order, not in the order of the sections on the page
+        // listed in alphabetical order, not in the order of the sections on the page; CV and CONTACT have no subsections and come last
         .map(([title, href, links]) => [title, href, links.slice().sort((a, b) => a[0].localeCompare(b[0]))])
-        .sort((a, b) => a[0].localeCompare(b[0]));
+        .sort((a, b) => (b[2].length > 0) - (a[2].length > 0) || (a[2].length ? a[0].localeCompare(b[0]) : 0));
 
 
     const button = document.createElement('button');
@@ -388,7 +388,7 @@ document.addEventListener('DOMContentLoaded', () => {
         + '<circle cx="37" cy="18" r="4.4" fill="#fff"/><circle class="pv-mark-body" cx="37" cy="18" r="1.8"/></svg>');
 });
 
-// Footer like publisher and institution sites: what NaRoM is, every section, contact and copyright.
+// Footer like publisher and institution sites: what NaRoM is, every section, links to Contact and CV, and copyright.
 // Built before i18n.js runs, so the link names are translated like the menus.
 document.addEventListener('DOMContentLoaded', () => {
     const funders = document.querySelector('.funders');
@@ -404,32 +404,29 @@ document.addEventListener('DOMContentLoaded', () => {
         .sort((a, b) => a[0].localeCompare(b[0]));
 
     const about = {
-        en: ['Nature-inspired Robotic Motion', 'NaRoM is the personal research website of Khanh Nguyen, on bioinspired flapping-wing, aquatic and multi-modal robots.', 'Contact', 'Republic of Korea'],
-        vi: ['Chuy\u1ec3n \u0111\u1ed9ng Robot L\u1ea5y c\u1ea3m h\u1ee9ng t\u1eeb T\u1ef1 nhi\u00ean', 'NaRoM l\u00e0 trang web nghi\u00ean c\u1ee9u c\u00e1 nh\u00e2n c\u1ee7a Nguy\u1ec5n Kh\u00e1nh, v\u1ec1 robot ph\u1ecfng sinh h\u1ecdc bay c\u00e1nh v\u1ed7, b\u01a1i d\u01b0\u1edbi n\u01b0\u1edbc v\u00e0 \u0111a ph\u01b0\u01a1ng th\u1ee9c.', 'Li\u00ean h\u1ec7', 'H\u00e0n Qu\u1ed1c'],
-        ko: ['\uc790\uc5f0 \ubaa8\ubc29 \ub85c\ubd07 \uc6b4\ub3d9', 'NaRoM\uc740 Khanh Nguyen\uc758 \uac1c\uc778 \uc5f0\uad6c \uc6f9\uc0ac\uc774\ud2b8\ub85c, \uc0dd\uccb4\ubaa8\ubc29 \ub0a0\uac2f\uc9d3\u00b7\uc218\uc911\u00b7\ub2e4\uc911 \uc774\ub3d9 \ub85c\ubd07\uc744 \ub2e4\ub8f9\ub2c8\ub2e4.', '\uc5f0\ub77d\ucc98', '\ub300\ud55c\ubbfc\uad6d']
+        en: ['Nature-inspired Robotic Motion', 'Contact'],
+        vi: ['Chuy\u1ec3n \u0111\u1ed9ng Robot L\u1ea5y c\u1ea3m h\u1ee9ng t\u1eeb T\u1ef1 nhi\u00ean', 'Li\u00ean h\u1ec7'],
+        ko: ['\uc790\uc5f0 \ubaa8\ubc29 \ub85c\ubd07 \uc6b4\ub3d9', '\uc5f0\ub77d\ucc98']
     };
     const footer = document.createElement('div');
     footer.className = 'pv-foot';
-    footer.innerHTML = '<div class="pv-foot-about"><p class="pv-foot-name">NaRoM</p><p class="pv-foot-tag"></p><p class="pv-foot-text"></p></div>'
+    footer.innerHTML = '<div class="pv-foot-about"><p class="pv-foot-name">NaRoM</p><p class="pv-foot-tag"></p></div>'
         + columns.map(([title, links]) => `<div class="pv-foot-col"><a class="pv-foot-title" href="${links[0][0].split('#')[0].startsWith('assets') ? 'index.html' : links[0][0].split('#')[0]}">${title}</a>`
             + links.map(([href, label]) => `<a href="${href}">${label}</a>`).join('') + '</div>').join('')
-        + '<div class="pv-foot-col pv-foot-contact"><span class="pv-foot-title"></span><span>120 Neungdong-ro, Gwangjin-gu</span><span class="pv-foot-city"></span>'
-        + '<a href="mailto:nkhanh1895@gmail.com">nkhanh1895 (at) gmail (dot) com</a></div>'
+        + '<div class="pv-foot-col pv-foot-contact"><a class="pv-foot-title" href="index_contact.html"></a><a class="pv-foot-title" href="index_cv.html">CV</a></div>'
         + `<p class="pv-foot-copy">\u00a9 ${new Date().getFullYear()} Khanh Nguyen \u00b7 NaRoM</p>`;
     funders.after(footer);
 
     const write = () => {
         const words = about[document.documentElement.lang] || about.en;
         footer.querySelector('.pv-foot-tag').textContent = words[0];
-        footer.querySelector('.pv-foot-text').textContent = words[1];
-        footer.querySelector('.pv-foot-contact .pv-foot-title').textContent = words[2];
-        footer.querySelector('.pv-foot-city').textContent = 'Seoul 05029, ' + words[3];
+        footer.querySelector('.pv-foot-contact .pv-foot-title').textContent = words[1];
     };
     write();
     new MutationObserver(write).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 });
 
-// Footer: the Konkuk seal stands beside the NaRoM name; the copyright line keeps the last row.
+// Footer: only the NaRoM name, without the Konkuk seal; the copyright line keeps the last row.
 document.addEventListener('DOMContentLoaded', () => {
     const seal = document.querySelector('.ku-seal-bottom');
     const foot = document.querySelector('.pv-foot');
@@ -447,22 +444,23 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     nm.textContent = 'NaRoM';
     drawN();
-    document.addEventListener('pv-n-ready', drawN);    head.append(seal, nm);
+    document.addEventListener('pv-n-ready', drawN);    head.append(nm);
     about.prepend(head);
+    seal.remove(); // the university seal is shown on the Contact page, by the address
     const row = document.createElement('div');
     row.className = 'pv-foot-last';
     row.append(foot.querySelector('.pv-foot-copy'));
     foot.appendChild(row);
 });
 
-// Footer credit: how the website was made, in the language of the page.
+// Footer credit: what the site is and how it was made, in the language of the page.
 document.addEventListener('DOMContentLoaded', () => {
     const copy = document.querySelector('.pv-foot-copy');
     if (!copy) return;
     const words = {
-        en: 'Website built with the help of Claude Sonnet (Anthropic).',
-        vi: 'Trang web \u0111\u01b0\u1ee3c x\u00e2y d\u1ef1ng v\u1edbi s\u1ef1 h\u1ed7 tr\u1ee3 c\u1ee7a Claude Sonnet (Anthropic).',
-        ko: '\uc774 \uc6f9\uc0ac\uc774\ud2b8\ub294 Claude Sonnet(Anthropic)\uc758 \ub3c4\uc6c0\uc73c\ub85c \uc81c\uc791\ub418\uc5c8\uc2b5\ub2c8\ub2e4.'
+        en: 'Personal research website on bioinspired robots \u00b7 Built with Claude Sonnet and Opus 5.6',
+        vi: 'Trang web nghi\u00ean c\u1ee9u c\u00e1 nh\u00e2n v\u1ec1 robot ph\u1ecfng sinh h\u1ecdc \u00b7 X\u00e2y d\u1ef1ng c\u00f9ng Claude Sonnet v\u00e0 Opus 5.6',
+        ko: '\uc0dd\uccb4\ubaa8\ubc29 \ub85c\ubd07 \uac1c\uc778 \uc5f0\uad6c \uc6f9\uc0ac\uc774\ud2b8 \u00b7 Claude Sonnet \ubc0f Opus 5.6\uc73c\ub85c \uc81c\uc791'
     };
     const credit = document.createElement('span');
     credit.className = 'pv-foot-credit';
@@ -947,3 +945,33 @@ document.addEventListener('DOMContentLoaded', () => {
         else window.addEventListener('load', enableTouchHover);
     }
 })();
+// Home page: the "i" button beside H-INDEX opens a short explanation, in the language of the page.
+document.addEventListener('DOMContentLoaded', () => {
+    const button = document.querySelector('.pv-h-btn');
+    const tip = document.getElementById('pv-h-tip');
+    const value = document.getElementById('pv-gs-h');
+    if (!button || !tip || !value) return;
+    const words = {
+        en: ['What is the h-index?', 'An h-index of {h} means that {h} papers have each been cited at least {h} times. It reflects both the number of papers and how often they are cited. Source: Google Scholar.'],
+        vi: ['Ch\u1ec9 s\u1ed1 h (h-index) l\u00e0 g\u00ec?', 'Ch\u1ec9 s\u1ed1 h b\u1eb1ng {h} ngh\u0129a l\u00e0 c\u00f3 {h} b\u00e0i b\u00e1o, m\u1ed7i b\u00e0i \u0111\u01b0\u1ee3c tr\u00edch d\u1eabn \u00edt nh\u1ea5t {h} l\u1ea7n. Ch\u1ec9 s\u1ed1 n\u00e0y ph\u1ea3n \u00e1nh c\u1ea3 s\u1ed1 l\u01b0\u1ee3ng b\u00e0i b\u00e1o l\u1eabn m\u1ee9c \u0111\u1ed9 \u0111\u01b0\u1ee3c tr\u00edch d\u1eabn. Ngu\u1ed3n: Google Scholar.'],
+        ko: ['h-index\ub780?', 'h-index\uac00 {h}\ub77c\ub294 \uac83\uc740 \uac01\uac01 {h}\ud68c \uc774\uc0c1 \uc778\uc6a9\ub41c \ub17c\ubb38\uc774 {h}\ud3b8 \uc788\ub2e4\ub294 \ub73b\uc785\ub2c8\ub2e4. \ub17c\ubb38 \uc218\uc640 \ud53c\uc778\uc6a9 \uc815\ub3c4\ub97c \ud568\uaed8 \ub098\ud0c0\ub0c5\ub2c8\ub2e4. \ucd9c\ucc98: Google Scholar.']
+    };
+    const write = () => {
+        const [title, text] = words[document.documentElement.lang] || words.en;
+        button.setAttribute('aria-label', title);
+        button.title = title;
+        const head = document.createElement('strong');
+        head.textContent = title;
+        tip.replaceChildren(head, text.replace(/\{h\}/g, value.textContent.trim()));
+    };
+    const show = (open) => {
+        if (open) write(); // the number may have been refreshed from Google Scholar meanwhile
+        tip.hidden = !open;
+        button.setAttribute('aria-expanded', String(open));
+    };
+    write();
+    button.addEventListener('click', () => show(tip.hidden));
+    document.addEventListener('click', (event) => { if (!event.target.closest('.pv-h-btn, .pv-h-tip')) show(false); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') show(false); });
+    new MutationObserver(write).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+});

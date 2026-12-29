@@ -1384,8 +1384,8 @@ header.site-header .custom-background .narom { font-size: 2.3rem !important; }
 header.site-header .custom-background .narom i { color: inherit !important; }
 
 /* logo a little smaller (R and M were too tall) */
-header.site-header .custom-background .narom { font-size: 2rem !important; }
-@media (max-width: 760px) { header.site-header .custom-background .narom { font-size: 1.55rem !important; } }
+header.site-header .custom-background .narom { font-size: 1.6rem !important; }
+@media (max-width: 760px) { header.site-header .custom-background .narom { font-size: 1.3rem !important; } }
 
 /* scientific layer: insect trajectory with a Gaussian-process band, and a small neural network */
 .pv-wordfish .pv-wf-band { fill: rgba(238, 135, 151, 0.30); stroke: none; }
@@ -2787,3 +2787,115 @@ html .pv-vmap-stage > svg .pv-vmap-land, html[data-theme="dark"] .pv-vmap-stage 
 .pv-vmap .pv-flag-wrap:hover::after { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
 .pv-vmap img.pv-flag { display: inline-block !important; height: 1em !important; max-height: 1em !important; width: auto !important; max-width: none !important; margin: 0 2px !important; padding: 0 !important; border-radius: 1px; box-shadow: 0 0 0 1px rgba(0,0,0,.25); vertical-align: -0.12em; }
 .pv-vmap-stage > svg .pv-vmap-flagedge { fill: none; stroke: rgba(16,38,58,.55); stroke-width: .8px; vector-effect: non-scaling-stroke; }
+
+/* Footer: soft blue-grey in the light theme, so the supporter logos stand directly on it without white tiles */
+.custom-background-end .funders-row .funder, .custom-background-end .funders-row a.funder { background: transparent !important; border-radius: 0; }
+html:not([data-theme="dark"]) .custom-background-end { background-color: #d8e2e7; }
+html:not([data-theme="dark"]) .custom-background-end :is(.funders-title, .pv-foot-name, .pv-foot-tag, .pv-foot-title) { color: #22303a !important; }
+html:not([data-theme="dark"]) .pv-foot :is(p, a, span) { color: #34434e; }
+html:not([data-theme="dark"]) .pv-foot-col a:hover { color: #750014; }
+html:not([data-theme="dark"]) .pv-foot :is(.pv-foot-copy, .pv-foot-credit) { color: #4a5963; }
+html:not([data-theme="dark"]) :is(.pv-foot, .pv-foot-last) { border-top-color: rgba(34, 48, 58, 0.25); }
+html:not([data-theme="dark"]) .pv-foot .pv-foot-name .pv-foot-n :is(.pv-wf-wing, .pv-wf-body) { fill: #22303a !important; stroke: #d8e2e7 !important; }
+html:not([data-theme="dark"]) .pv-foot .pv-foot-name .pv-foot-n :is(.pv-wf-vein, .pv-wf-fine, .pv-wf-ray, .pv-wf-spine) { stroke: #d8e2e7 !important; }
+html:not([data-theme="dark"]) .custom-background-end .ku-seal-bottom { mix-blend-mode: multiply; }
+/* visitor map texts on the light footer */
+html:not([data-theme="dark"]) .pv-visit-footer :is(.pv-vmap-info, .pv-vmap-list li, .pv-vmap-head small, .pv-vmap-cities, .pv-vmap-recent) { color: #34434e !important; }
+html:not([data-theme="dark"]) .pv-visit-footer :is(.pv-vmap-list b, .pv-vmap-head, .pv-vmap-recent b) { color: #22303a !important; }
+html:not([data-theme="dark"]) .pv-visit-footer .pv-vmap-new { color: #0b6b2b; }
+html:not([data-theme="dark"]) .pv-visit-footer .pv-vmap-modes button { color: #34434e; border-color: rgba(34, 48, 58, 0.4); }
+html:not([data-theme="dark"]) .pv-visit-footer .pv-vmap-modes button[aria-pressed="true"] { background: #750014; color: #fff; border-color: #750014; }
+/* dark theme: the footer stays dark; logos switch to versions with light lettering */
+html[data-theme="dark"] .funder img[src$="ADD.png"] { content: url("../images/funders/dark/ADD.png"); }
+html[data-theme="dark"] .funder img[src$="BK21_FOUR.png"] { content: url("../images/funders/dark/BK21_FOUR.png"); }
+html[data-theme="dark"] .funder img[src$="DAPA.png"] { content: url("../images/funders/dark/DAPA.png"); }
+html[data-theme="dark"] .funder img[src$="HCMUT.png"] { content: url("../images/funders/dark/HCMUT.png"); }
+html[data-theme="dark"] .funder img[src$="HCMUT_FTE.png"] { content: url("../images/funders/dark/HCMUT_FTE.png"); }
+html[data-theme="dark"] .funder img[src$="HPCC.png"] { content: url("../images/funders/dark/HPCC.png"); }
+html[data-theme="dark"] .funder img[src$="ISAE_ENSMA.png"] { content: url("../images/funders/dark/ISAE_ENSMA.png"); }
+html[data-theme="dark"] .funder img[src$="KRIT.png"] { content: url("../images/funders/dark/KRIT.png"); }
+html[data-theme="dark"] .funder img[src$="MSIT.png"] { content: url("../images/funders/dark/MSIT.png"); }
+html[data-theme="dark"] .funder img[src$="NRF_logo.png"] { content: url("../images/funders/dark/NRF_logo.png"); }
+html[data-theme="dark"] .funder img[src$="ANSYS.svg"] { content: url("../images/funders/dark/ANSYS.svg"); }
+/* Contact page: the Konkuk seal above the address, in line with its text */
+.pv-contact-col .pv-contact-seal { display: block; width: 84px; height: 84px; margin: 0 0 12px 22px; border-radius: 50%; object-fit: contain; }
+/* menu: space between the first row and CV / CONTACT below it */
+@media (min-width: 761px) { .pv-drawer { row-gap: 30px; } }
+/* Contact page: ORCID and Scopus icons, in the style of the other profile icons */
+.pv .pv-links a[href*="orcid.org"]::before { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cmask id='m'%3E%3Crect width='24' height='24' fill='white'/%3E%3Ctext x='12' y='16.500' font-family='Arial' font-size='12.500' font-weight='bold' text-anchor='middle' fill='black'%3EiD%3C/text%3E%3C/mask%3E%3Ccircle cx='12' cy='12' r='10.500' mask='url(%23m)'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cmask id='m'%3E%3Crect width='24' height='24' fill='white'/%3E%3Ctext x='12' y='16.500' font-family='Arial' font-size='12.500' font-weight='bold' text-anchor='middle' fill='black'%3EiD%3C/text%3E%3C/mask%3E%3Ccircle cx='12' cy='12' r='10.500' mask='url(%23m)'/%3E%3C/svg%3E") center / contain no-repeat; width: 16px !important; height: 16px !important; }
+.pv .pv-links a[href*="scopus.com"]::before { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cmask id='m'%3E%3Crect width='24' height='24' fill='white'/%3E%3Ctext x='12' y='16.500' font-family='Arial' font-size='12' font-weight='bold' text-anchor='middle' fill='black'%3ESC%3C/text%3E%3C/mask%3E%3Crect x='2' y='2' width='20' height='20' rx='2' mask='url(%23m)'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cmask id='m'%3E%3Crect width='24' height='24' fill='white'/%3E%3Ctext x='12' y='16.500' font-family='Arial' font-size='12' font-weight='bold' text-anchor='middle' fill='black'%3ESC%3C/text%3E%3C/mask%3E%3Crect x='2' y='2' width='20' height='20' rx='2' mask='url(%23m)'/%3E%3C/svg%3E") center / contain no-repeat; width: 16px !important; height: 16px !important; }
+/* footer: CV under CONTACT, both as headings */
+.pv-foot-contact .pv-foot-title + .pv-foot-title { margin-top: 8px; }
+/* journal list: narrow category (two lines), rank with its source and year on one line */
+@media (min-width: 1200px) {
+  .pv-st-two > .pv-st-table { grid-template-columns: fit-content(230px) repeat(5, max-content) !important; justify-content: space-between !important; column-gap: 0 !important; }  /* columns as wide as their text, equal space between them */
+  .pv-st-table .pv-st-cat { display: inline-block; max-width: 6.2em; }
+}
+@media (max-width: 1199px) { .pv-st-table .pv-jcr { white-space: normal !important; } }
+@media (max-width: 600px) {
+  .pv-st-table th:nth-child(1), .pv-st-table td:nth-child(1) { width: 42% !important; }
+  .pv-st-table th:nth-child(4), .pv-st-table td:nth-child(4) { width: 10% !important; }
+  .pv-st-table th:nth-child(5), .pv-st-table td:nth-child(5) { width: 34% !important; }
+  .pv-st-table th:nth-child(6), .pv-st-table td:nth-child(6) { width: 14% !important; padding-right: 0; }
+}
+@media (min-width: 901px) and (max-width: 1199px) { .pv-st-two > .pv-st-table { grid-template-columns: minmax(0, 1fr) 4.8em 6.2em 1.8em 6em 3.6em !important; column-gap: 9px !important; } .pv-st-two > .pv-st-table th, .pv-st-two > .pv-st-table td { letter-spacing: 0 !important; } }
+/* journal quartile and author position: the full (100%) bar has the same length in both; the label column leaves room for "Corresp. author" */
+.pv-st-two .pv-st-stack { grid-template-columns: 138px 172px !important; column-gap: 14px !important; }
+.pv-st-two .pv-st-stack .pv-st:first-child .pv-st-row { grid-template-columns: 22px 50px 12px !important; }
+.pv-st-two .pv-st-stack .pv-st:last-child .pv-st-row { grid-template-columns: 90px 50px 12px !important; }
+.pv-st-two .pv-st-stack .pv-st:last-child { margin-left: 0 !important; }
+.pv-st-table .pv-jcr { line-height: inherit; }
+@media (min-width: 1200px) { html[lang="vi"] .pv-st-table .pv-st-cat { max-width: 7.6em; } html[lang="ko"] .pv-st-table .pv-st-cat { word-break: keep-all; } }
+/* citations, h-index, journal papers: same look as the Top percentiles numbers below (left-aligned, same sizes, on the same three columns), no dividers */
+.pv-st-left .pv-st-scholar .pv-gs-nums { grid-template-columns: 38.5% 32.7% minmax(0, 1fr) !important; text-align: left !important; }
+.pv-st-left .pv-st-scholar .pv-gs-nums > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; border: 0 !important; padding: 0 !important; }  /* label above the number, like BY JOURNAL */
+.pv-st-left .pv-st-scholar .pv-gs-nums b { font-size: 1.35rem !important; font-weight: 700; line-height: 1; }
+.pv-st-left .pv-st-scholar .pv-gs-nums span { margin: 0 0 6px; font-size: .66rem !important; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+.pv-st-left .pv-st-scholar .pv-gs-nums span { line-height: 14px !important; }
+.pv-st-left .pv-st-scholar .pv-gs-nums > div:nth-child(3) span { letter-spacing: .02em; }  /* longest label: stays within the column */
+/* h-index: "i" button and its explanation */
+.pv-gs-nums { position: relative; }
+.pv-h-lab { display: flex; align-items: center; gap: 5px; height: 14px; margin: 0 0 6px; }
+.pv-st-left .pv-st-scholar .pv-gs-nums .pv-h-lab span { margin: 0; }
+.pv-h-btn { position: relative; flex: 0 0 auto; width: 14px; height: 14px; padding: 0; border: 1px solid #750014; border-radius: 50%; background: transparent; color: #750014; font: italic 700 10px/12px Georgia, serif; text-align: center; cursor: pointer; }
+.pv-h-btn::after { content: ""; position: absolute; inset: -9px; }  /* larger touch area */
+.pv-h-btn:hover, .pv-h-btn[aria-expanded="true"] { background: #750014; color: #fff; }
+.pv-h-tip { position: absolute; top: calc(100% + 8px); left: 0; z-index: 20; box-sizing: border-box; width: 100%; max-width: 340px; margin: 0; padding: 10px 12px; border: 1px solid #c5ccd4; border-left: 3px solid #750014; background: #fff; color: #222; box-shadow: 0 6px 18px rgba(0, 0, 0, .16); font-size: .8rem; line-height: 1.5; text-align: left; }
+.pv-h-tip[hidden] { display: none; }
+.pv-h-tip strong { display: block; margin-bottom: 3px; color: #750014; }
+html[data-theme="dark"] .pv-h-btn { border-color: #5fd0c5; color: #5fd0c5; }
+html[data-theme="dark"] .pv-h-btn:hover, html[data-theme="dark"] .pv-h-btn[aria-expanded="true"] { background: #5fd0c5; color: #1f272d; }
+html[data-theme="dark"] .pv-h-tip { border-color: #3a4656; border-left-color: #5fd0c5; background: #2b3544; color: #f1f1f1; }
+html[data-theme="dark"] .pv-h-tip strong { color: #5fd0c5; }
+/* "Visitor details" under the visitor map: button and table (no IP addresses) */
+.pv-vd-links { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 4px 0 0; font-size: 12px; line-height: 1.5; }
+.pv-vd-links :is(button, a) { padding: 0; border: 0; background: none; color: #34434e !important; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.pv-vd-links :is(button, a):hover { color: #750014 !important; }
+html[data-theme="dark"] .pv-vd-links :is(button, a) { color: #d5dbe3 !important; }
+html[data-theme="dark"] .pv-vd-links :is(button, a):hover { color: #22d3ee !important; }
+.pv-vd { box-sizing: border-box; width: min(520px, calc(100vw - 24px)); max-width: none; max-height: min(640px, calc(100vh - 32px)); margin: auto; padding: 0; border: 1px solid #c5ccd4; border-top: 3px solid #750014; background: #fff; color: #222; overflow: hidden; }
+.pv-vd::backdrop { background: rgba(0, 0, 0, .5); }
+.pv-vd-box { display: flex; flex-direction: column; box-sizing: border-box; max-height: calc(min(640px, 100vh - 32px) - 4px); padding: 14px 18px 18px; }
+.pv-vd-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pv-vd h2 { margin: 0; padding: 0; border: 0; color: #750014; font-size: 1.1rem; line-height: 1.4; }
+.pv-vd-x { width: 36px; height: 36px; margin-right: -8px; padding: 0; border: 0; background: none; color: inherit; font: 400 26px/1 system-ui, sans-serif; cursor: pointer; }
+.pv-vd-x:hover { color: #750014; }
+.pv-vd-note { margin: 0 0 8px; color: #5b6673; font-size: .78rem; line-height: 1.4; }
+.pv-vd-dot { display: inline-block; width: 8px; height: 8px; margin: 0 7px; border-radius: 50%; background: #ff8c00; }
+.pv-vd-note .pv-vd-dot { margin-left: 0; }
+.pv-vd-scroll { min-height: 0; overflow-y: auto; }
+.pv-vd table { width: 100%; margin: 0; border-collapse: collapse; font-size: .86rem; line-height: 1.4; }
+.pv-vd :is(table, th, td) { font-family: 'Roboto', system-ui, sans-serif !important; }
+.pv-vd :is(th, td) { padding: 5px 8px; border: 0; background: none; color: inherit; text-align: left; vertical-align: top; }
+.pv-vd tbody th { font-weight: 600; }
+.pv-vd :is(.pv-vd-first, tfoot tr) > :is(th, td) { border-top: 1px solid #d9dee3; }
+.pv-vd thead th { position: sticky; top: 0; background: #eef2f4; font-weight: 700; }
+.pv-vd tfoot :is(th, td) { font-weight: 700; }
+.pv-vd tr > :last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pv-vd tbody th img { display: inline-block; width: auto; height: 1em; margin: 0 7px 0 0; vertical-align: -.12em; box-shadow: 0 0 0 1px rgba(0, 0, 0, .2); }
+.pv-vd-other { opacity: .7; }
+html[data-theme="dark"] .pv-vd { border-color: #3a4656; border-top-color: #5fd0c5; background: #2b3544; color: #f1f1f1; }
+html[data-theme="dark"] .pv-vd :is(h2, .pv-vd-x:hover) { color: #5fd0c5; }
+html[data-theme="dark"] .pv-vd-note { color: #c6cdd6; }
+html[data-theme="dark"] .pv-vd thead th { background: #364254; }
+html[data-theme="dark"] .pv-vd :is(.pv-vd-first, tfoot tr) > :is(th, td) { border-top-color: #465468; }
