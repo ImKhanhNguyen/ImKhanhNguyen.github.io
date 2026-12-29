@@ -2805,18 +2805,18 @@ html:not([data-theme="dark"]) .pv-visit-footer :is(.pv-vmap-list b, .pv-vmap-hea
 html:not([data-theme="dark"]) .pv-visit-footer .pv-vmap-new { color: #0b6b2b; }
 html:not([data-theme="dark"]) .pv-visit-footer .pv-vmap-modes button { color: #34434e; border-color: rgba(34, 48, 58, 0.4); }
 html:not([data-theme="dark"]) .pv-visit-footer .pv-vmap-modes button[aria-pressed="true"] { background: #750014; color: #fff; border-color: #750014; }
-/* dark theme: the footer stays dark; logos switch to versions with light lettering */
-html[data-theme="dark"] .funder img[src$="ADD.png"] { content: url("../images/funders/dark/ADD.png"); }
-html[data-theme="dark"] .funder img[src$="BK21_FOUR.png"] { content: url("../images/funders/dark/BK21_FOUR.png"); }
-html[data-theme="dark"] .funder img[src$="DAPA.png"] { content: url("../images/funders/dark/DAPA.png"); }
-html[data-theme="dark"] .funder img[src$="HCMUT.png"] { content: url("../images/funders/dark/HCMUT.png"); }
-html[data-theme="dark"] .funder img[src$="HCMUT_FTE.png"] { content: url("../images/funders/dark/HCMUT_FTE.png"); }
-html[data-theme="dark"] .funder img[src$="HPCC.png"] { content: url("../images/funders/dark/HPCC.png"); }
-html[data-theme="dark"] .funder img[src$="ISAE_ENSMA.png"] { content: url("../images/funders/dark/ISAE_ENSMA.png"); }
-html[data-theme="dark"] .funder img[src$="KRIT.png"] { content: url("../images/funders/dark/KRIT.png"); }
-html[data-theme="dark"] .funder img[src$="MSIT.png"] { content: url("../images/funders/dark/MSIT.png"); }
-html[data-theme="dark"] .funder img[src$="NRF_logo.png"] { content: url("../images/funders/dark/NRF_logo.png"); }
-html[data-theme="dark"] .funder img[src$="ANSYS.svg"] { content: url("../images/funders/dark/ANSYS.svg"); }
+/* dark theme: the footer stays dark; logos switch to one-colour white versions */
+html[data-theme="dark"] .funder img[src$="ADD.png"] { content: url("../images/funders/dark/ADD.png?v=20270109d"); }
+html[data-theme="dark"] .funder img[src$="BK21_FOUR.png"] { content: url("../images/funders/dark/BK21_FOUR.png?v=20270109d"); }
+html[data-theme="dark"] .funder img[src$="DAPA.png"] { content: url("../images/funders/dark/DAPA.png?v=20270109d"); }
+html[data-theme="dark"] .funder img[src$="HCMUT.png"] { content: url("../images/funders/dark/HCMUT.png?v=20270109d"); }
+html[data-theme="dark"] .funder img[src$="HCMUT_FTE.png"] { content: url("../images/funders/dark/HCMUT_FTE.png?v=20270109d"); }
+html[data-theme="dark"] .funder img[src$="HPCC.png"] { content: url("../images/funders/dark/HPCC.png?v=20270109d"); }
+html[data-theme="dark"] .funder img[src$="ISAE_ENSMA.png"] { content: url("../images/funders/dark/ISAE_ENSMA.png?v=20270109d"); }
+html[data-theme="dark"] .funder img[src$="KRIT.png"] { content: url("../images/funders/dark/KRIT.png?v=20270109d"); }
+html[data-theme="dark"] .funder img[src$="MSIT.png"] { content: url("../images/funders/dark/MSIT.png?v=20270109d"); }
+html[data-theme="dark"] .funder img[src$="NRF_logo.png"] { content: url("../images/funders/dark/NRF_logo.png?v=20270109d"); }
+html[data-theme="dark"] .funder img[src$="ANSYS.svg"] { content: url("../images/funders/dark/ANSYS.svg?v=20270109d"); }
 /* Contact page: the Konkuk seal above the address, in line with its text */
 .pv-contact-col .pv-contact-seal { display: block; width: 84px; height: 84px; margin: 0 0 12px 22px; border-radius: 50%; object-fit: contain; }
 /* menu: space between the first row and CV / CONTACT below it */
@@ -2947,3 +2947,23 @@ html[data-theme="dark"] .pv-vp-more { color: #22d3ee; }
 }
 /* Contact page: photo above the name, as tall as the seal in the Address column */
 .pv-contact-col .pv-contact-photo { display: block; width: auto; height: 84px; margin: 0 0 12px; border-radius: 4px; }
+/* Footer logos: all on one line on computers */
+@media (min-width: 1000px) { .custom-background-end .funders-row { flex-wrap: nowrap; justify-content: space-between; gap: 4px; zoom: 0.6; } .custom-background-end .funders-row .funder { flex: none; } }
+/* Home: the photo has the same size as on the Contact page (84px high) */
+.pv .pv-hero .pv-photo { width: 64px !important; }
+.pv .pv-hero .pv-photo img { width: auto !important; height: 84px !important; border-radius: 4px; }
+@media (min-width: 701px) and (max-width: 900px) { .pv .pv-hero { grid-template-columns: 64px minmax(0, 1fr) !important; } }
+@media (min-width: 901px) { .pv .pv-hero { grid-template-columns: 64px minmax(0, 336px) minmax(0, 1fr) !important; } }
+/* Header: smaller logo; on tablets the menu gets its own line, so nothing runs off the screen (the Vietnamese menu is longer) */
+header.site-header .custom-background .narom { font-size: 1.35rem !important; }
+@media (max-width: 760px) { header.site-header .custom-background .narom { font-size: 1.12rem !important; } }
+@media (min-width: 761px) and (max-width: 940px) {
+  html header.site-header .custom-background { flex-wrap: wrap !important; height: auto !important; padding: 10px calc((100% - min(var(--layout-width), var(--layout-max-width))) / 2) 8px !important; }
+  html header.site-header .custom-background > .header-tools { margin-left: auto !important; }
+  html header.site-header .custom-background > nav { order: 4; display: flex !important; flex: 0 0 100% !important; flex-wrap: wrap !important; justify-content: center !important; margin: 0 !important; }
+}
+@media (min-width: 941px) and (max-width: 1099px) {
+  html[lang="vi"] header.site-header .custom-background { flex-wrap: wrap !important; height: auto !important; padding: 10px calc((100% - min(var(--layout-width), var(--layout-max-width))) / 2) 8px !important; }
+  html[lang="vi"] header.site-header .custom-background > .header-tools { margin-left: auto !important; }
+  html[lang="vi"] header.site-header .custom-background > nav { order: 4; display: flex !important; flex: 0 0 100% !important; flex-wrap: wrap !important; justify-content: center !important; margin: 0 !important; }
+}
