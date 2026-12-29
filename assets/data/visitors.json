@@ -1,10 +1,10 @@
 {
- "total": 207,
+ "total": 209,
  "countries": [
   {
    "code": "VN",
    "name": "Vietnam",
-   "count": 88
+   "count": 90
   },
   {
    "code": "KR",
@@ -77,6 +77,11 @@
    "code": "TW",
    "name": "Taiwan",
    "count": 2
+  },
+  {
+   "code": "VN",
+   "name": "Vietnam",
+   "count": 2
   }
  ],
  "cities": [
@@ -85,7 +90,7 @@
    "code": "VN",
    "lat": 21.02,
    "lon": 105.84,
-   "count": 16
+   "count": 17
   },
   {
    "city": "San Jose",
@@ -276,20 +281,20 @@
    "code": "KR",
    "lat": 37.57,
    "lon": 126.98,
-   "count": 3
+   "count": 2
+  },
+  {
+   "city": "Hanoi",
+   "code": "VN",
+   "lat": 21.02,
+   "lon": 105.84,
+   "count": 1
   },
   {
    "city": "Paris",
    "code": "FR",
    "lat": 48.85,
    "lon": 2.35,
-   "count": 1
-  },
-  {
-   "city": "San Jose",
-   "code": "US",
-   "lat": 37.34,
-   "lon": -121.89,
    "count": 1
   },
   {
@@ -307,5 +312,5 @@
    "count": 1
   }
  ],
- "updated": "2026-12-28T19:02:00Z"
+ "updated": "2026-12-29T02:18:00Z"
 }
