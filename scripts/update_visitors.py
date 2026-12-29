@@ -21,7 +21,8 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "
 START = "2020-01-01T00:00:00Z"
 RECENT_DAYS = 1      # "recent" = the last 24 hours (shown as orange dots)
 DETAIL_DAYS = 30     # "Visitor details": days in the chart
-DETAIL_VISITS = 40   # "Visitor details": length of the "latest visits" list
+TABLE_START = "2026-12-01T00:00:00Z"   # "Visitor details": the table looks for city events from here on
+TREND_DAYS = 14      # "Visitor details": length of the small trend lines
 
 
 def get(path, token):
@@ -108,66 +109,92 @@ def site_zone(token):
         return None
 
 
+def by_country(paths, start, end, token):
+    """{country code: count} of the given path ids only (pages and city events must not be added together)."""
+    out = {}
+    for i in range(0, len(paths), 80):
+        ids, offset = ",".join(map(str, paths[i:i + 80])), 0
+        while True:
+            data = get("/api/v0/stats/locations?limit=100&offset=%d&start=%s&end=%s&include_paths=%s" % (offset, start, end, ids), token)
+            stats = data.get("stats") or []
+            for r in stats:
+                code = str(r.get("id") or "").strip().upper()
+                out[code] = out.get(code, 0) + int(r.get("count") or 0)
+            if not data.get("more") or not stats:
+                break
+            offset += len(stats)
+    return out
+
+
 def details(end, token):
-    """Numbers for "Visitor details" on the home page, last DETAIL_DAYS days: page visits per day, pages, browsers, systems and
-    the latest visits (hour and city). GoatCounter has no IP addresses, so there are none here.
-    Returns None when something cannot be read."""
+    """Numbers for "Visitor details" on the home page: page visits per day, pages, browsers and systems of the last
+    DETAIL_DAYS days, and the table of countries and cities since the first city event.
+    GoatCounter has no IP addresses, so there are none here. Returns None when something cannot be read."""
     zone = site_zone(token)
     today = end.astimezone(zone or datetime.timezone.utc).date()
     dates = [(today - datetime.timedelta(days=i)).isoformat() for i in range(DETAIL_DAYS - 1, -1, -1)]
+    trend_days = dates[-TREND_DAYS:]
     fmt = "%Y-%m-%dT%H:00:00Z"
-    span = "start=%s&end=%s" % ((end - datetime.timedelta(days=DETAIL_DAYS + 1)).strftime(fmt), (end + datetime.timedelta(hours=1)).strftime(fmt))
-    days, pages, visits, seen = dict.fromkeys(dates, 0), {}, [], []
+    stop = (end + datetime.timedelta(hours=1)).strftime(fmt)
+    month = "start=%s&end=%s" % ((end - datetime.timedelta(days=DETAIL_DAYS)).strftime(fmt), stop)
+    days, pages, cities, seen, page_ids, city_ids, since = dict.fromkeys(dates, 0), {}, {}, [], [], [], None
     try:
         for _ in range(20):
-            data = get("/api/v0/stats/hits?limit=100&" + span + ("&exclude_paths=" + ",".join(map(str, seen)) if seen else ""), token)
+            data = get("/api/v0/stats/hits?limit=100&start=%s&end=%s" % (TABLE_START, stop) + ("&exclude_paths=" + ",".join(map(str, seen)) if seen else ""), token)
             hits = data.get("hits") or []
             for h in hits:
                 if h.get("path_id") is not None:
                     seen.append(h["path_id"])
                 path = str(h.get("path") or "").lstrip("/")
-                stats = [s for s in (h.get("stats") or []) if str(s.get("day"))[:10] in days]
+                stats = [(str(s.get("day"))[:10], s) for s in (h.get("stats") or []) if s.get("daily")]
                 if path.startswith("city:"):
                     parts = path[5:].split("|")
-                    if len(parts) != 4 or not parts[0].strip():
+                    if len(parts) != 4 or not parts[0].strip() or not stats:
                         continue
-                    for s in stats:
-                        day = str(s["day"])[:10]
-                        for hour, n in enumerate(s.get("hourly") or []):
-                            if not n:
-                                continue
-                            when = day
-                            if zone:
-                                local = datetime.datetime.fromisoformat(day).replace(hour=hour, tzinfo=zone)
-                                when = local.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-                            visits.append({"t": when, "city": parts[0].strip(), "code": parts[1].strip().upper(), "n": int(n)})
+                    city_ids.append(h["path_id"])
+                    key = (parts[0].strip(), parts[1].strip().upper())
+                    c = cities.setdefault(key, {"n": 0, "last": "", "trend": [0] * TREND_DAYS})
+                    for day, s in stats:
+                        n, when = int(s["daily"]), day
+                        c["n"] += n
+                        since = min(since or day, day)
+                        if day in trend_days:
+                            c["trend"][trend_days.index(day)] += n
+                        hours = [i for i, x in enumerate(s.get("hourly") or []) if x]
+                        if zone and hours:
+                            local = datetime.datetime.fromisoformat(day).replace(hour=hours[-1], tzinfo=zone)
+                            when = local.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                        c["last"] = max(c["last"], when)
                     continue
                 page = re.split(r"[?#]", path)[0] or "index.html"
                 if h.get("event") or not re.fullmatch(r"index\w*\.html", page):      # only the pages of this site
                     continue
-                for s in stats:
-                    n = int(s.get("daily") or 0)
-                    days[str(s["day"])[:10]] += n
-                    pages[page] = pages.get(page, 0) + n
+                page_ids.append(h["path_id"])
+                for day, s in stats:
+                    if day in days:
+                        days[day] += int(s["daily"])
+                        pages[page] = pages.get(page, 0) + int(s["daily"])
             if not data.get("more") or not hits:
                 break
         top = {}
         for kind in ("browsers", "systems"):
-            rows = get("/api/v0/stats/%s?limit=6&%s" % (kind, span), token).get("stats") or []
+            only = "&include_paths=" + ",".join(map(str, page_ids)) if page_ids else ""
+            rows = get("/api/v0/stats/%s?limit=6&%s%s" % (kind, month, only), token).get("stats") or []
             top[kind] = [{"name": r.get("name") or "", "count": int(r.get("count") or 0)} for r in rows if r.get("count")]
+        visits, uniques = {}, {}
+        if since:      # before the first city event there is no way to tell visits and visitors apart
+            visits = by_country(page_ids, since + "T00:00:00Z", stop, token)
+            uniques = by_country(city_ids, since + "T00:00:00Z", stop, token)
     except Exception as err:
         print("Details are not readable (%s)." % err)
         return None
-    merged = {}
-    for v in visits:      # without hours the same city can come twice on one day
-        k = (v["t"], v["city"], v["code"])
-        merged[k] = merged.get(k, 0) + v["n"]
-    latest = sorted(({"t": k[0], "city": k[1], "code": k[2], "n": n} for k, n in merged.items()), key=lambda v: (v["t"], v["city"]), reverse=True)
     return {
         "days": [{"d": d, "n": days[d]} for d in dates],
         "pages": [{"page": k, "count": n} for k, n in sorted(pages.items(), key=lambda x: (-x[1], x[0])) if n],
         "browsers": top["browsers"], "systems": top["systems"],
-        "visits": latest[:DETAIL_VISITS],
+        "since": since,
+        "countries": [{"code": k, "visits": visits.get(k, 0), "uniques": uniques.get(k, 0)} for k in sorted(set(visits) | set(uniques)) if k],
+        "cities": [dict(city=k[0], code=k[1], **c) for k, c in sorted(cities.items(), key=lambda x: (-x[1]["n"], x[0]))],
     }
 
 

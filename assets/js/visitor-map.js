@@ -419,17 +419,17 @@
     key.style.cssText = 'margin:2px 0 0;font-size:12px';
     key.innerHTML = '<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff8c00;box-shadow:0 0 0 3px rgba(255,140,0,.35);margin:0 7px 0 2px;vertical-align:middle"></span>Recent visitor (24h)';
     main.appendChild(key);
-    /* "Visitor details", opened under the map by its button: places, latest visits, visits per day, pages, browsers. Nothing here has IP addresses. */
+    /* "Visitor details", a window opened by the button under the map: places, latest visits, visits per day, pages, browsers. Nothing here has IP addresses. */
     var WORDS = {
-      en: { open: 'Visitor details', country: 'Country', city: 'City', n: 'Visitors', other: 'Not specified', recent: 'Recent visitor (24h)', total: 'Total', own: 'IP list (only you see this)',
-        today: 'Today', yest: 'Yesterday', d7: 'Last 7 days', d30: 'Last 30 days', people: 'Visitors in total', lands: 'Countries', chart: 'Page visits per day', latest: 'Latest visits', time: 'Time', places: 'Countries and cities', pages: 'Pages', browsers: 'Browsers', systems: 'Systems',
-        note: 'Today, yesterday, 7 and 30 days count page visits: a visitor who opens two pages counts twice. Times are in your time zone, to the hour. This list shows no IP addresses.' },
-      vi: { open: 'Chi ti\u1EBFt kh\u00E1ch truy c\u1EADp', country: 'Qu\u1ED1c gia', city: 'Th\u00E0nh ph\u1ED1', n: 'S\u1ED1 kh\u00E1ch', other: 'Kh\u00F4ng r\u00F5', recent: 'Kh\u00E1ch g\u1EA7n \u0111\u00E2y (24 gi\u1EDD)', total: 'T\u1ED5ng', own: 'Danh s\u00E1ch IP (ch\u1EC9 b\u1EA1n th\u1EA5y)',
-        today: 'H\u00F4m nay', yest: 'H\u00F4m qua', d7: '7 ng\u00E0y qua', d30: '30 ng\u00E0y qua', people: 'T\u1ED5ng s\u1ED1 kh\u00E1ch', lands: 'Qu\u1ED1c gia', chart: 'L\u01B0\u1EE3t xem trang m\u1ED7i ng\u00E0y', latest: 'L\u01B0\u1EE3t gh\u00E9 g\u1EA7n nh\u1EA5t', time: 'Th\u1EDDi gian', places: 'Qu\u1ED1c gia v\u00E0 th\u00E0nh ph\u1ED1', pages: 'Trang', browsers: 'Tr\u00ECnh duy\u1EC7t', systems: 'H\u1EC7 \u0111i\u1EC1u h\u00E0nh',
-        note: 'H\u00F4m nay, h\u00F4m qua, 7 v\u00E0 30 ng\u00E0y t\u00EDnh theo l\u01B0\u1EE3t xem trang: m\u1ED9t kh\u00E1ch m\u1EDF hai trang \u0111\u01B0\u1EE3c t\u00EDnh hai l\u01B0\u1EE3t. Th\u1EDDi gian theo m\u00FAi gi\u1EDD c\u1EE7a b\u1EA1n, ch\u00EDnh x\u00E1c \u0111\u1EBFn gi\u1EDD. Danh s\u00E1ch n\u00E0y kh\u00F4ng hi\u1EC3n th\u1ECB \u0111\u1ECBa ch\u1EC9 IP.' },
-      ko: { open: '\uBC29\uBB38\uC790 \uC0C1\uC138', country: '\uAD6D\uAC00', city: '\uB3C4\uC2DC', n: '\uBC29\uBB38\uC790 \uC218', other: '\uBBF8\uD655\uC778', recent: '\uCD5C\uADFC \uBC29\uBB38\uC790 (24\uC2DC\uAC04)', total: '\uD569\uACC4', own: 'IP \uBAA9\uB85D (\uBCF8\uC778\uC5D0\uAC8C\uB9CC \uD45C\uC2DC)',
-        today: '\uC624\uB298', yest: '\uC5B4\uC81C', d7: '\uCD5C\uADFC 7\uC77C', d30: '\uCD5C\uADFC 30\uC77C', people: '\uCD1D \uBC29\uBB38\uC790', lands: '\uAD6D\uAC00', chart: '\uC77C\uBCC4 \uD398\uC774\uC9C0 \uBC29\uBB38', latest: '\uCD5C\uADFC \uBC29\uBB38', time: '\uC2DC\uAC04', places: '\uAD6D\uAC00 \uBC0F \uB3C4\uC2DC', pages: '\uD398\uC774\uC9C0', browsers: '\uBE0C\uB77C\uC6B0\uC800', systems: '\uC6B4\uC601\uCCB4\uC81C',
-        note: '\uC624\uB298, \uC5B4\uC81C, 7\uC77C, 30\uC77C\uC740 \uD398\uC774\uC9C0 \uBC29\uBB38 \uC218\uC785\uB2C8\uB2E4. \uD55C \uBC29\uBB38\uC790\uAC00 \uB450 \uD398\uC774\uC9C0\uB97C \uC5F4\uBA74 \uB450 \uBC88\uC73C\uB85C \uC9D1\uACC4\uB429\uB2C8\uB2E4. \uC2DC\uAC04\uC740 \uC0AC\uC6A9\uC790\uC758 \uC2DC\uAC04\uB300 \uAE30\uC900\uC774\uBA70 \uC2DC \uB2E8\uC704\uB85C \uD45C\uC2DC\uB429\uB2C8\uB2E4. \uC774 \uD398\uC774\uC9C0\uC5D0\uB294 IP \uC8FC\uC18C\uAC00 \uD45C\uC2DC\uB418\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.' }
+      en: { ip: 'IP address', ipTip: 'Only you see this. Opens the visitor list on mapmyvisitors.com', locs: 'Locations', many: 'locations', visits: 'Visits', uniq: 'Uniques', depth: 'Visit depth', trend: 'Trend (14 days)', last: 'Last visit', from: '{t} from {c}', now: 'Less than an hour ago', unknown: 'Unknown location', tnote: 'Visits = pages opened. Uniques = visitors. Visit depth = visits per visitor, known for whole countries only.', uniqAll: 'Unique visitors', close: 'Close', open: 'Visitor details', country: 'Country', other: 'Not specified', own: 'IP list (only you see this)',
+        today: 'Today', yest: 'Yesterday', d7: 'Last 7 days', d30: 'Last 30 days', lands: 'Countries', chart: 'Page visits per day', places: 'Countries and cities', pages: 'Pages', browsers: 'Browsers', systems: 'Systems',
+        note: 'Today, yesterday, 7 and 30 days count page visits: a visitor who opens two pages counts twice. This list shows no IP addresses.' },
+      vi: { ip: '\u0110\u1ECBa ch\u1EC9 IP', ipTip: 'Ch\u1EC9 b\u1EA1n th\u1EA5y m\u1EE5c n\u00E0y. M\u1EDF danh s\u00E1ch kh\u00E1ch tr\u00EAn mapmyvisitors.com', locs: '\u0110\u1ECBa \u0111i\u1EC3m', many: '\u0111\u1ECBa \u0111i\u1EC3m', visits: 'L\u01B0\u1EE3t xem', uniq: 'Kh\u00E1ch', depth: 'L\u01B0\u1EE3t xem/kh\u00E1ch', trend: 'Xu h\u01B0\u1EDBng (14 ng\u00E0y)', last: 'L\u1EA7n gh\u00E9 cu\u1ED1i', from: '{t}, t\u1EEB {c}', now: 'Ch\u01B0a \u0111\u1EBFn 1 gi\u1EDD tr\u01B0\u1EDBc', unknown: 'Kh\u00F4ng r\u00F5 \u0111\u1ECBa \u0111i\u1EC3m', tnote: 'L\u01B0\u1EE3t xem = s\u1ED1 trang \u0111\u01B0\u1EE3c m\u1EDF. Kh\u00E1ch = s\u1ED1 ng\u01B0\u1EDDi gh\u00E9. L\u01B0\u1EE3t xem v\u00E0 l\u01B0\u1EE3t xem/kh\u00E1ch ch\u1EC9 c\u00F3 theo t\u1EEBng n\u01B0\u1EDBc.', uniqAll: 'T\u1ED5ng s\u1ED1 kh\u00E1ch', close: '\u0110\u00F3ng', open: 'Chi ti\u1EBFt kh\u00E1ch truy c\u1EADp', country: 'Qu\u1ED1c gia', other: 'Kh\u00F4ng r\u00F5', own: 'Danh s\u00E1ch IP (ch\u1EC9 b\u1EA1n th\u1EA5y)',
+        today: 'H\u00F4m nay', yest: 'H\u00F4m qua', d7: '7 ng\u00E0y qua', d30: '30 ng\u00E0y qua', lands: 'Qu\u1ED1c gia', chart: 'L\u01B0\u1EE3t xem trang m\u1ED7i ng\u00E0y', places: 'Qu\u1ED1c gia v\u00E0 th\u00E0nh ph\u1ED1', pages: 'Trang', browsers: 'Tr\u00ECnh duy\u1EC7t', systems: 'H\u1EC7 \u0111i\u1EC1u h\u00E0nh',
+        note: 'H\u00F4m nay, h\u00F4m qua, 7 v\u00E0 30 ng\u00E0y t\u00EDnh theo l\u01B0\u1EE3t xem trang: m\u1ED9t kh\u00E1ch m\u1EDF hai trang \u0111\u01B0\u1EE3c t\u00EDnh hai l\u01B0\u1EE3t. Danh s\u00E1ch n\u00E0y kh\u00F4ng hi\u1EC3n th\u1ECB \u0111\u1ECBa ch\u1EC9 IP.' },
+      ko: { ip: 'IP \uC8FC\uC18C', ipTip: '\uBCF8\uC778\uC5D0\uAC8C\uB9CC \uD45C\uC2DC\uB429\uB2C8\uB2E4. mapmyvisitors.com\uC758 \uBC29\uBB38\uC790 \uBAA9\uB85D\uC744 \uC5FD\uB2C8\uB2E4', locs: '\uC9C0\uC5ED', many: '\uAC1C \uC9C0\uC5ED', visits: '\uBC29\uBB38 \uC218', uniq: '\uC21C \uBC29\uBB38\uC790', depth: '\uBC29\uBB38 \uAE4A\uC774', trend: '\uCD94\uC774 (14\uC77C)', last: '\uB9C8\uC9C0\uB9C9 \uBC29\uBB38', from: '{t}, {c}', now: '1\uC2DC\uAC04 \uC774\uB0B4', unknown: '\uC54C \uC218 \uC5C6\uB294 \uC9C0\uC5ED', tnote: '\uBC29\uBB38 \uC218 = \uC5F4\uB9B0 \uD398\uC774\uC9C0 \uC218. \uC21C \uBC29\uBB38\uC790 = \uBC29\uBB38\uD55C \uC0AC\uB78C \uC218. \uBC29\uBB38 \uC218\uC640 \uBC29\uBB38 \uAE4A\uC774\uB294 \uAD6D\uAC00 \uB2E8\uC704\uB85C\uB9CC \uC81C\uACF5\uB429\uB2C8\uB2E4.', uniqAll: '\uC21C \uBC29\uBB38\uC790', close: '\uB2EB\uAE30', open: '\uBC29\uBB38\uC790 \uC0C1\uC138', country: '\uAD6D\uAC00', other: '\uBBF8\uD655\uC778', own: 'IP \uBAA9\uB85D (\uBCF8\uC778\uC5D0\uAC8C\uB9CC \uD45C\uC2DC)',
+        today: '\uC624\uB298', yest: '\uC5B4\uC81C', d7: '\uCD5C\uADFC 7\uC77C', d30: '\uCD5C\uADFC 30\uC77C', lands: '\uAD6D\uAC00', chart: '\uC77C\uBCC4 \uD398\uC774\uC9C0 \uBC29\uBB38', places: '\uAD6D\uAC00 \uBC0F \uB3C4\uC2DC', pages: '\uD398\uC774\uC9C0', browsers: '\uBE0C\uB77C\uC6B0\uC800', systems: '\uC6B4\uC601\uCCB4\uC81C',
+        note: '\uC624\uB298, \uC5B4\uC81C, 7\uC77C, 30\uC77C\uC740 \uD398\uC774\uC9C0 \uBC29\uBB38 \uC218\uC785\uB2C8\uB2E4. \uD55C \uBC29\uBB38\uC790\uAC00 \uB450 \uD398\uC774\uC9C0\uB97C \uC5F4\uBA74 \uB450 \uBC88\uC73C\uB85C \uC9D1\uACC4\uB429\uB2C8\uB2E4. \uC774 \uD398\uC774\uC9C0\uC5D0\uB294 IP \uC8FC\uC18C\uAC00 \uD45C\uC2DC\uB418\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.' }
     };
     var PAGES = {
       'index.html': ['Home', 'Trang ch\u1EE7', '\uD648'], 'index_research.html': ['Research', 'Nghi\u00EAn c\u1EE9u', '\uC5F0\uAD6C'], 'index_publications.html': ['Publications', 'C\u00F4ng b\u1ED1', '\uB17C\uBB38'],
@@ -439,15 +439,56 @@
     function lang() { var l = (document.documentElement.lang || 'en').slice(0, 2); return WORDS[l] ? l : 'en'; }
     function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
     var page = mk('div'), links = mk('p', 'pv-vd-links'), openBtn = mk('button', 'pv-vd-open');
-    page.id = 'pv-visitors'; page.hidden = true;
-    openBtn.type = 'button'; openBtn.setAttribute('aria-expanded', 'false'); openBtn.setAttribute('aria-controls', 'pv-visitors');
-    openBtn.addEventListener('click', function () {
-      page.hidden = !page.hidden;
-      openBtn.setAttribute('aria-expanded', page.hidden ? 'false' : 'true');
-      labels();
-    });
+    var dlg = mk('dialog', 'pv-vd'), dlgBox = mk('div', 'pv-vd-box'), dlgTop = mk('div', 'pv-vd-top'), dlgTitle = mk('h2'), dlgX = mk('button', 'pv-vd-x', '\u00D7');
+    page.id = 'pv-visitors'; page.tabIndex = 0;
+    dlgTitle.id = 'pv-vd-title'; dlg.setAttribute('aria-labelledby', 'pv-vd-title');
+    openBtn.type = 'button'; openBtn.setAttribute('aria-haspopup', 'dialog'); dlgX.type = 'button';
+    dlgTop.appendChild(dlgTitle); dlgTop.appendChild(dlgX); dlgBox.appendChild(dlgTop); dlgBox.appendChild(page); dlg.appendChild(dlgBox);
+    document.documentElement.appendChild(dlg);   /* outside <body>, like the search window */
+    openBtn.addEventListener('click', function () { fillPage(); dlg.showModal(); document.documentElement.classList.add('pv-vd-on'); page.scrollTop = 0; });
+    dlgX.addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });   /* click outside the window */
+    dlg.addEventListener('close', function () { document.documentElement.classList.remove('pv-vd-on'); });
     links.appendChild(openBtn);
     main.appendChild(links);
+
+    /* rows of the table: live numbers since the first city event (data.detail) plus the earlier visitors typed in by hand (data.seed).
+       Without data.detail (not written yet) only the visitors per city are known. */
+    var opened = {};
+    function placeRows() {
+      var dt = data.detail || {}, live = dt.cities && dt.countries, by = {};
+      function land(code, name) { return by[code] || (by[code] = { code: code, name: name || (world.countries[code] ? world.countries[code][2] : code), visits: live ? 0 : null, uniq: 0, located: 0, cities: [], last: '', lastCity: '', trend: null }); }
+      function put(code, name, n, last, trend) {
+        var c = land(code), x = c.cities.filter(function (q) { return q.name === name; })[0];
+        if (!x) { x = { name: name, visits: null, uniq: 0, last: '', trend: null }; c.cities.push(x); }
+        x.uniq += n;
+        if (trend) { x.trend = trend; c.trend = trend.map(function (v, i) { return v + (c.trend ? c.trend[i] : 0); }); }
+        if (last && last > x.last) x.last = last;
+        if (last && last > c.last) { c.last = last; c.lastCity = name; }
+      }
+      if (live) {
+        dt.cities.forEach(function (c) { put(c.code, c.city, c.n, c.last, c.trend); land(c.code).located += c.n; });
+        dt.countries.forEach(function (c) { var q = land(c.code); q.visits = c.visits; q.uniq = c.uniques; });
+        /* the city service and GoatCounter sometimes place one visitor in different countries: never fewer visitors than their cities add up to */
+        Object.keys(by).forEach(function (k) {
+          var q = by[k]; q.uniq = Math.max(q.uniq, q.located); q.visits = Math.max(q.visits, q.uniq);
+          if (q.uniq > q.located) q.cities.push({ name: '', visits: null, uniq: q.uniq - q.located, last: '', trend: null });
+        });
+        (data.seed || []).forEach(function (c) {
+          if (c.seen && dt.since && c.seen.slice(0, 10) >= dt.since) return;      /* already in the live numbers */
+          put(c.code, String(c.name).split(',')[0].trim(), c.count, c.seen);
+          by[c.code].uniq += c.count; by[c.code].visits += c.count;
+        });
+      } else {
+        list.forEach(function (c) {
+          var code = codeOf(c), city = c.lat != null && c.lon != null && String(c.name).indexOf(',') > 0;
+          land(code, c.name);
+          if (city) { put(code, String(c.name).split(',')[0].trim(), c.count, c.seen); by[code].uniq += c.count; }
+        });
+      }
+      return Object.keys(by).map(function (k) { by[k].cities.sort(function (a, b) { return (a.name ? 0 : 1) - (b.name ? 0 : 1) || b.uniq - a.uniq || a.name.localeCompare(b.name); }); return by[k]; })
+        .sort(function (a, b) { return (b.visits || 0) - (a.visits || 0) || b.uniq - a.uniq || a.name.localeCompare(b.name); });
+    }
 
     function fillPage() {
       var w = WORDS[lang()], L = lang(), dt = data.detail || null, dn = null;
@@ -462,7 +503,6 @@
         return { box: sc, table: tb, body: body };
       }
       function day(iso, o) { return new Intl.DateTimeFormat(L, Object.assign({ month: 'short', day: 'numeric' }, o)).format(new Date(iso)); }
-      function recentDot() { var d = mk('i', 'pv-vd-dot'); d.title = w.recent; d.setAttribute('role', 'img'); d.setAttribute('aria-label', w.recent); return d; }
       page.textContent = '';
 
       /* numbers at the top */
@@ -472,9 +512,70 @@
         var ds = dt.days.map(function (x) { return x.n; }), sum = function (a) { return a.reduce(function (s, x) { return s + x; }, 0); };
         tile(w.today, ds[ds.length - 1]); tile(w.yest, ds[ds.length - 2]); tile(w.d7, sum(ds.slice(-7))); tile(w.d30, sum(ds));
       }
-      tile(w.people, total); tile(w.lands, names.length);
+      var P = placeRows();
+      tile(w.uniqAll, P.reduce(function (s, c) { return s + c.uniq; }, 0)); tile(w.lands, P.length);
       page.appendChild(tiles);
       if (dt) page.appendChild(mk('p', 'pv-vp-note', w.note));
+
+      /* countries; a click on "5 locations" opens the cities */
+      var sp = section(w.places), T = table([w.country, w.locs, w.visits, w.uniq, w.depth, w.trend, w.last]);
+      T.table.className = 'pv-vp-places';
+      function num(x) { return x == null ? '\u2013' : x.toLocaleString(L); }
+      function ago(iso) {
+        if (!iso) return '';
+        var rt = new Intl.RelativeTimeFormat(L, { numeric: 'always' });
+        if (iso.length > 10) {
+          var h = Math.floor((Date.now() - Date.parse(iso)) / 36e5);
+          return h < 1 ? w.now : h < 24 ? rt.format(-h, 'hour') : rt.format(-Math.floor(h / 24), 'day');
+        }
+        var d = Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 864e5));
+        return d ? rt.format(-d, 'day') : w.today;
+      }
+      function line(v) {
+        var td = mk('td');
+        if (!v) return td;
+        var hi = Math.max.apply(null, v.concat(1)), xy = v.map(function (n, i) { return (2 + i * 66 / (v.length - 1)).toFixed(1) + ',' + (18 - n / hi * 15).toFixed(1); });
+        var g = el('svg', { viewBox: '0 0 70 20', width: 70, height: 20, 'aria-hidden': 'true' });
+        g.appendChild(el('polyline', { points: '2,18 ' + xy.join(' ') + ' 68,18', 'class': 'pv-vp-area' }));
+        g.appendChild(el('polyline', { points: xy.join(' '), 'class': 'pv-vp-line' }));
+        td.title = v.join(', '); td.appendChild(g);
+        return td;
+      }
+      function cells(tr, x) {
+        tr.appendChild(mk('td', '', num(x.visits))); tr.appendChild(mk('td', '', num(x.uniq || null)));
+        tr.appendChild(mk('td', '', x.visits != null && x.uniq ? num(Math.round(x.visits / x.uniq * 100) / 100) : '\u2013'));
+        tr.appendChild(line(x.trend));
+      }
+      P.forEach(function (c) {
+        var tr = mk('tr', 'pv-vp-first'), th = mk('th'), loc = mk('td'), kids = [];
+        th.scope = 'row';
+        if (world.countries[c.code]) th.appendChild(flagImg(c.code));
+        th.appendChild(document.createTextNode(country(c.code, c.name))); tr.appendChild(th);
+        if (c.cities.length > 1) {
+          var bt = mk('button', 'pv-vp-more', c.cities.length + (L === 'ko' ? '' : ' ') + w.many);
+          bt.type = 'button'; bt.setAttribute('aria-expanded', opened[c.code] ? 'true' : 'false');
+          bt.addEventListener('click', function () {
+            opened[c.code] = !opened[c.code];
+            bt.setAttribute('aria-expanded', opened[c.code] ? 'true' : 'false');
+            kids.forEach(function (k) { k.hidden = !opened[c.code]; });
+          });
+          loc.appendChild(bt);
+        } else if (c.cities.length) loc.textContent = c.cities[0].name || w.unknown;
+        tr.appendChild(loc); cells(tr, c);
+        var t0 = ago(c.last); tr.appendChild(mk('td', '', t0 && c.lastCity ? w.from.replace('{t}', t0).replace('{c}', c.lastCity) : t0));
+        T.body.appendChild(tr);
+        if (c.cities.length > 1) c.cities.forEach(function (x, i) {
+          var r = mk('tr', 'pv-vp-city'); r.hidden = !opened[c.code];
+          var first = mk('td');
+          if (!i && more) {      /* owner's browser only (see "Owner only" below); no IP address is ever loaded into this page */
+            var ip = mk('a', 'pv-vp-ip', w.ip + ' \u2197');
+            ip.href = own; ip.target = '_blank'; ip.rel = 'noopener noreferrer'; ip.title = w.ipTip; first.appendChild(ip);
+          }
+          r.appendChild(first); r.appendChild(mk('td', '', x.name || w.unknown)); cells(r, x); r.appendChild(mk('td', '', ago(x.last)));
+          kids.push(r); T.body.appendChild(r);
+        });
+      });
+      sp.appendChild(T.box); sp.appendChild(mk('p', 'pv-vp-note', w.tnote)); page.appendChild(sp);
 
       /* page visits per day */
       if (dt) {
@@ -493,48 +594,6 @@
         bars.setAttribute('aria-hidden', 'true');
         plot.appendChild(bars); sec.appendChild(plot); sec.appendChild(read); page.appendChild(sec);
       }
-
-      var two = mk('div', 'pv-vp-two'); page.appendChild(two);
-      /* latest visits */
-      if (dt && dt.visits.length) {
-        var s1 = section(w.latest), t1 = table([w.time, w.city, w.country]);
-        dt.visits.forEach(function (v) {
-          var tr = mk('tr'), hour = v.t.length > 10, c = mk('td');
-          tr.appendChild(mk('td', '', day(v.t, hour ? { hour: 'numeric' } : { timeZone: 'UTC' })));
-          tr.appendChild(mk('td', '', v.city + (v.n > 1 ? ' \u00D7' + v.n : '')));
-          c.appendChild(flagImg(v.code)); c.appendChild(document.createTextNode(country(v.code, world.countries[v.code] ? world.countries[v.code][2] : v.code)));
-          tr.appendChild(c); t1.body.appendChild(tr);
-        });
-        s1.appendChild(t1.box); two.appendChild(s1);
-      }
-      /* countries and cities */
-      var s2 = section(w.places), t2 = table([w.country, w.city, w.n]);
-      t2.table.className = 'pv-vp-places';
-      names.forEach(function (k) {
-        var rows = {}, order = [];
-        list.forEach(function (c) {
-          if (String(c.code || byName[String(c.name).toLowerCase()] || c.name).toUpperCase() !== k) return;
-          var city = (c.lat != null && c.lon != null && String(c.name).indexOf(',') > 0) ? String(c.name).split(',')[0].trim() : '';
-          if (!rows[city]) { rows[city] = { city: city, n: 0, recent: false }; order.push(city); }
-          rows[city].n += c.count;
-          if (c.recent) rows[city].recent = true;
-        });
-        order.sort(function (a, b) { return (a ? 0 : 1) - (b ? 0 : 1) || rows[b].n - rows[a].n || a.localeCompare(b); });
-        order.forEach(function (c, i) {
-          var r = rows[c], tr = mk('tr', i ? '' : 'pv-vp-first');
-          if (!i) {
-            var td = mk('th'); td.scope = 'row'; td.rowSpan = order.length;
-            if (world.countries[k]) td.appendChild(flagImg(k));
-            td.appendChild(document.createTextNode(country(k, byCountry[k].name) + ' (' + byCountry[k].count + ')')); tr.appendChild(td);
-          }
-          var tc = mk('td', r.city ? '' : 'pv-vp-other', r.city || w.other);
-          if (r.recent) tc.appendChild(recentDot());
-          tr.appendChild(tc); tr.appendChild(mk('td', '', r.n)); t2.body.appendChild(tr);
-        });
-      });
-      s2.appendChild(t2.box);
-      if (list.some(function (c) { return c.recent; })) { var nt = mk('p', 'pv-vp-note'); nt.appendChild(recentDot()); nt.appendChild(document.createTextNode(w.recent)); s2.appendChild(nt); }
-      two.appendChild(s2);
 
       /* pages, browsers, systems */
       if (dt) {
@@ -566,9 +625,9 @@
     }
     function labels() {
       var w = WORDS[lang()];
-      openBtn.textContent = w.open + (page.hidden ? ' \u25BE' : ' \u25B4');
+      openBtn.textContent = w.open; dlgTitle.textContent = w.open; dlgX.setAttribute('aria-label', w.close);
       if (more) more.textContent = w.own + ' \u2197';
-      if (!page.hidden) fillPage();
+      if (dlg.open) fillPage();
     }
     labels();
     new MutationObserver(labels).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
@@ -653,7 +712,6 @@
 
     box.innerHTML = '';
     box.appendChild(wrap);
-    box.appendChild(page);
     setMode(store('pv-vmap-mode') === 'map' || !ctx ? 'map' : 'globe');
   }
 
@@ -711,6 +769,6 @@
       if (c.lat != null && c.lon != null) { if (rcKey[c.lat + ',' + c.lon]) { c.recent = true; c.rcount = rcKey[c.lat + ',' + c.lon]; } }
       else if (c.code && rcCode[c.code]) { c.recent = true; c.rcount = Math.min(c.count, rcCode[c.code]); }
     });
-    if (window.VISITOR_WORLD) build(window.VISITOR_WORLD, { countries: list, total: total, recent: recent, recent_cities: res[1].recent_cities || [], detail: res[1].detail, updated: res[1].updated });
+    if (window.VISITOR_WORLD) build(window.VISITOR_WORLD, { countries: list, total: total, recent: recent, recent_cities: res[1].recent_cities || [], detail: res[1].detail, seed: (res[2].countries || []).filter(function (c) { return c.count > 0 && c.lat != null; }), updated: res[1].updated });
   }).catch(function () { /* the map is optional; the footer simply stays empty */ });
 })();
