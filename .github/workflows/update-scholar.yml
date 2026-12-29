@@ -2,7 +2,7 @@ name: Update Google Scholar numbers
 
 on:
   schedule:
-    - cron: "17 4 * * *"      # every day, 04:17 UTC
+    - cron: "17 */3 * * *"    # every 3 hours: Google often refuses GitHub's computers; after one success the script rests until the next day (UTC)
   workflow_dispatch:           # also runnable by hand from the Actions tab
 
 # The write permission is declared here, so nothing has to be changed in the repository settings.
@@ -25,5 +25,6 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add assets/data/scholar.json
             git commit -m "Update Google Scholar numbers"
+            git pull --rebase        # the visitor map workflow may have saved something in the meantime
             git push
           fi
