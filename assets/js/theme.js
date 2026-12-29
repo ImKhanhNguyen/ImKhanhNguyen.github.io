@@ -54,6 +54,21 @@
     }, true);
 })();
 
+// Owner's browsers: opening any page with #owner at the end of the address stops the visit counter in that browser, whatever the network.
+// It only ever switches the counting off (GoatCounter's own #toggle-goatcounter switches it on again).
+(() => {
+    const off = () => {
+        if (location.hash !== '#owner') return;
+        let done = false;
+        try { localStorage.setItem('skipgc', 't'); done = localStorage.getItem('skipgc') === 't'; } catch (error) { /* storage blocked */ }
+        history.replaceState(null, '', location.pathname + location.search);
+        const tell = () => alert(done ? '\u0110\u00e3 t\u1eaft \u0111\u1ebfm l\u01b0\u1ee3t gh\u00e9 tr\u00ean tr\u00ecnh duy\u1ec7t n\u00e0y.' : 'Tr\u00ecnh duy\u1ec7t n\u00e0y kh\u00f4ng cho l\u01b0u c\u00e0i \u0111\u1eb7t, n\u00ean v\u1eabn b\u1ecb \u0111\u1ebfm.');
+        if (document.readyState === 'complete') tell(); else window.addEventListener('load', () => setTimeout(tell, 300));
+    };
+    off(); // runs in <head>, before the counter is loaded, so this very visit is not counted either
+    window.addEventListener('hashchange', off);
+})();
+
 // Clicks on links to other websites (LinkedIn, ResearchGate, DOI ...): only the name of the website is counted, as a GoatCounter event.
 // The counter runs on the published site only; own browsers with skipgc are left out by GoatCounter itself.
 (() => {
