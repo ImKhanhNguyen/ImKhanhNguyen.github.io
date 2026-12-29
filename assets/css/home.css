@@ -2900,19 +2900,14 @@ html[data-theme="dark"] .pv-vd-note { color: #c6cdd6; }
 html[data-theme="dark"] .pv-vd thead th { background: #364254; }
 html[data-theme="dark"] .pv-vd :is(.pv-vd-first, tfoot tr) > :is(th, td) { border-top-color: #465468; }
 
-/* visitor flags: one row as wide as the page, under the map; the recent visitors stand to the right of the map */
+/* visitor flags: close together, to the right of the map and above the recent visitors */
+.pv-vmap-side .pv-vmap-list { display: flex !important; flex-wrap: wrap; gap: 2px 6px !important; }
 @media (min-width: 701px) {
   .custom-background-end .footer-logos .pv-visit-footer, .pv-visit-footer { flex: 1 1 100% !important; width: 100% !important; max-width: 100% !important; }
-  .pv-vmap-list, .pv-visit-footer .pv-vmap-list { grid-template-columns: repeat(auto-fit, minmax(62px, 1fr)) !important; column-gap: 8px !important; }
   .pv-vmap-main { max-width: 500px; }
 }
 @media (min-width: 1041px) {
-  .pv-vmap { display: grid; grid-template-columns: 500px minmax(0, 1fr); column-gap: 28px; row-gap: 0; }
-  .pv-vmap-side { display: contents; }
-  .pv-vmap-main { grid-column: 1; grid-row: 1; }
-  .pv-vmap-recent { grid-column: 2; grid-row: 1; margin-top: 30px; }
-  .pv-vmap-head, .pv-vmap-side .pv-vmap-list, .pv-vmap-cities { grid-column: 1 / -1; }
-  .pv-vmap-head { margin-top: 14px; }
+  .pv-vmap { display: grid; grid-template-columns: 500px minmax(0, 1fr); column-gap: 28px; }
 }
 /* Contact page: photo above the name, as tall as the seal in the Address column */
 .pv-contact-col .pv-contact-photo { display: block; width: auto; height: 84px; margin: 0 0 12px; border-radius: 4px; }
