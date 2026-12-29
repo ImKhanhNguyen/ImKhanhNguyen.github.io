@@ -24,6 +24,44 @@ DETAIL_DAYS = 30     # "Visitor details": days in the chart
 TABLE_START = "2026-12-01T00:00:00Z"   # "Visitor details": the table looks for city events from here on
 TREND_DAYS = 14      # "Visitor details": length of the small trend lines
 
+OWN_HOSTS = ("naturemobot.com", "imkhanhnguyen.github.io", "localhost", "127.0.0.1")
+# Names shown for the websites visitors come from and for the links they click; the first match counts.
+SITES = [(r"mail\b|android\.gm\b", "Email"), (r"scholar\.google", "Google Scholar"), (r"google", "Google"), (r"linkedin|lnkd\.in", "LinkedIn"),
+         (r"researchgate", "ResearchGate"), (r"orcid\.org", "ORCID"), (r"scopus", "Scopus"), (r"semanticscholar", "Semantic Scholar"),
+         (r"doi\.org|sciencedirect|elsevier|ssrn", "DOI / ScienceDirect"), (r"facebook|\bfb\.", "Facebook"), (r"instagram", "Instagram"),
+         (r"youtube|youtu\.be", "YouTube"), (r"^(www\.)?(t\.co|x\.com|twitter\.com)$|^twitter$", "X (Twitter)"), (r"github", "GitHub"), (r"\bbing\b", "Bing"),
+         (r"naver", "Naver"), (r"daum", "Daum"), (r"kakao", "KakaoTalk"), (r"zalo", "Zalo"), (r"duckduckgo", "DuckDuckGo"), (r"yahoo", "Yahoo"),
+         (r"baidu", "Baidu"), (r"coccoc", "C\u1ed1c C\u1ed1c"), (r"chatgpt|openai", "ChatGPT"), (r"claude\.ai", "Claude"), (r"perplexity", "Perplexity")]
+
+
+def site_name(ref):
+    """(host, name) of a referrer or link; name is None for a website that is not in SITES and is not a university."""
+    host = re.sub(r"^[a-z-]+://", "", str(ref or "").strip().lower()).split("/")[0].split("?")[0].split(":")[0]
+    for pattern, name in SITES:
+        if re.search(pattern, host):
+            return host, name
+    school = re.search(r"[^.]+\.(?:(?:ac|edu)\.[a-z]{2}|edu)$", host)
+    return host, school.group(0) if school else None
+
+
+def ranking(counts, most=8):
+    return [{"name": k, "count": n} for k, n in sorted(counts.items(), key=lambda x: (-x[1], x[0])) if n][:most]
+
+
+def referrers(page_ids, month, token):
+    """Where the visitors of the last DETAIL_DAYS days came from. Only names of websites are written, never full addresses:
+    "" = typed in, QR code or an app that does not say; "*" = websites that are not in SITES."""
+    out = {}
+    for i in range(0, len(page_ids), 80):
+        ids = ",".join(map(str, page_ids[i:i + 80]))
+        for r in get("/api/v0/stats/toprefs?limit=100&%s&include_paths=%s" % (month, ids), token).get("stats") or []:
+            host, name = site_name(r.get("name"))
+            if any(host == h or host.endswith("." + h) for h in OWN_HOSTS):      # from one page of this site to the next
+                continue
+            key = "" if not host else name or "*"
+            out[key] = out.get(key, 0) + int(r.get("count") or 0)
+    return ranking(out)
+
 
 def get(path, token):
     time.sleep(0.3)      # GoatCounter allows 4 requests per second
@@ -137,7 +175,7 @@ def details(end, token):
     fmt = "%Y-%m-%dT%H:00:00Z"
     stop = (end + datetime.timedelta(hours=1)).strftime(fmt)
     month = "start=%s&end=%s" % ((end - datetime.timedelta(days=DETAIL_DAYS)).strftime(fmt), stop)
-    days, pages, cities, seen, page_ids, city_ids, since = dict.fromkeys(dates, 0), {}, {}, [], [], [], None
+    days, pages, cities, seen, page_ids, city_ids, clicks, since = dict.fromkeys(dates, 0), {}, {}, [], [], [], {}, None
     try:
         for _ in range(20):
             data = get("/api/v0/stats/hits?limit=100&start=%s&end=%s" % (TABLE_START, stop) + ("&exclude_paths=" + ",".join(map(str, seen)) if seen else ""), token)
@@ -166,6 +204,10 @@ def details(end, token):
                             when = local.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
                         c["last"] = max(c["last"], when)
                     continue
+                if path.startswith("out:"):      # a click on a link to another website (see assets/js/theme.js)
+                    host, name = site_name(path[4:])
+                    clicks[name or host] = clicks.get(name or host, 0) + sum(int(s["daily"]) for day, s in stats if day in days)
+                    continue
                 page = re.split(r"[?#]", path)[0] or "index.html"
                 if h.get("event") or not re.fullmatch(r"index\w*\.html", page):      # only the pages of this site
                     continue
@@ -188,10 +230,16 @@ def details(end, token):
     except Exception as err:
         print("Details are not readable (%s)." % err)
         return None
+    try:
+        refs = referrers(page_ids, month, token)
+    except Exception as err:      # the rest of the details can do without it
+        print("Referrers are not readable (%s)." % err)
+        refs = []
     return {
         "days": [{"d": d, "n": days[d]} for d in dates],
         "pages": [{"page": k, "count": n} for k, n in sorted(pages.items(), key=lambda x: (-x[1], x[0])) if n],
         "browsers": top["browsers"], "systems": top["systems"],
+        "refs": refs, "clicks": ranking(clicks),
         "since": since,
         "countries": [{"code": k, "visits": visits.get(k, 0), "uniques": uniques.get(k, 0)} for k in sorted(set(visits) | set(uniques)) if k],
         "cities": [dict(city=k[0], code=k[1], **c) for k, c in sorted(cities.items(), key=lambda x: (-x[1]["n"], x[0]))],

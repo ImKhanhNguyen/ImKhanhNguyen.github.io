@@ -54,6 +54,19 @@
     }, true);
 })();
 
+// Clicks on links to other websites (LinkedIn, ResearchGate, DOI ...): only the name of the website is counted, as a GoatCounter event.
+// The counter runs on the published site only; own browsers with skipgc are left out by GoatCounter itself.
+(() => {
+    const count = (event) => {
+        if (event.type === 'auxclick' && event.button !== 1) return; // the middle button opens a new tab, the right one only a menu
+        const link = event.target.closest && event.target.closest('a[href]');
+        if (!link || !/^https?:$/.test(link.protocol) || link.host === location.host || /(^|\.)mapmyvisitors\.com$/.test(link.hostname)) return;
+        if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'out:' + link.hostname.replace(/^www\./, ''), title: 'link', event: true });
+    };
+    document.addEventListener('click', count, true);
+    document.addEventListener('auxclick', count, true);
+})();
+
 // Mark the current page in every menu bar (used for the underline).
 document.addEventListener('DOMContentLoaded', () => {
     const page = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();

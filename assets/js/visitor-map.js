@@ -416,13 +416,13 @@
     /* "Visitor details", a window opened by the button under the map: places, latest visits, visits per day, pages, browsers. Nothing here has IP addresses. */
     var WORDS = {
       en: { ip: 'IP address', ipTip: 'Only you see this. Opens the visitor list on mapmyvisitors.com', locs: 'Locations', many: 'locations', visits: 'Visits', uniq: 'Uniques', depth: 'Visit depth', trend: 'Trend (14 days)', last: 'Last visit', from: '{t} from {c}', now: 'Less than an hour ago', unknown: 'Unknown location', tnote: 'Visits = pages opened. Uniques = visitors. Visit depth = visits per visitor, known for whole countries only.', uniqAll: 'Unique visitors', close: 'Close', open: 'Visitor details', country: 'Country', other: 'Not specified', own: 'IP list (only you see this)',
-        today: 'Today', yest: 'Yesterday', d7: 'Last 7 days', d30: 'Last 30 days', lands: 'Countries', chart: 'Page visits per day', places: 'Countries and cities', pages: 'Pages', browsers: 'Browsers', systems: 'Systems',
+        today: 'Today', yest: 'Yesterday', d7: 'Last 7 days', d30: 'Last 30 days', lands: 'Countries', chart: 'Page visits per day', places: 'Countries and cities', pages: 'Pages', refs: 'Where visitors come from', clicks: 'Links clicked', direct: 'Direct or unknown', sites: 'Other websites', browsers: 'Browsers', systems: 'Systems',
         note: 'Today, yesterday, 7 and 30 days count page visits: a visitor who opens two pages counts twice. This list shows no IP addresses.' },
       vi: { ip: '\u0110\u1ECBa ch\u1EC9 IP', ipTip: 'Ch\u1EC9 b\u1EA1n th\u1EA5y m\u1EE5c n\u00E0y. M\u1EDF danh s\u00E1ch kh\u00E1ch tr\u00EAn mapmyvisitors.com', locs: '\u0110\u1ECBa \u0111i\u1EC3m', many: '\u0111\u1ECBa \u0111i\u1EC3m', visits: 'L\u01B0\u1EE3t xem', uniq: 'Kh\u00E1ch', depth: 'L\u01B0\u1EE3t xem/kh\u00E1ch', trend: 'Xu h\u01B0\u1EDBng (14 ng\u00E0y)', last: 'L\u1EA7n gh\u00E9 cu\u1ED1i', from: '{t}, t\u1EEB {c}', now: 'Ch\u01B0a \u0111\u1EBFn 1 gi\u1EDD tr\u01B0\u1EDBc', unknown: 'Kh\u00F4ng r\u00F5 \u0111\u1ECBa \u0111i\u1EC3m', tnote: 'L\u01B0\u1EE3t xem = s\u1ED1 trang \u0111\u01B0\u1EE3c m\u1EDF. Kh\u00E1ch = s\u1ED1 ng\u01B0\u1EDDi gh\u00E9. L\u01B0\u1EE3t xem v\u00E0 l\u01B0\u1EE3t xem/kh\u00E1ch ch\u1EC9 c\u00F3 theo t\u1EEBng n\u01B0\u1EDBc.', uniqAll: 'T\u1ED5ng s\u1ED1 kh\u00E1ch', close: '\u0110\u00F3ng', open: 'Chi ti\u1EBFt kh\u00E1ch truy c\u1EADp', country: 'Qu\u1ED1c gia', other: 'Kh\u00F4ng r\u00F5', own: 'Danh s\u00E1ch IP (ch\u1EC9 b\u1EA1n th\u1EA5y)',
-        today: 'H\u00F4m nay', yest: 'H\u00F4m qua', d7: '7 ng\u00E0y qua', d30: '30 ng\u00E0y qua', lands: 'Qu\u1ED1c gia', chart: 'L\u01B0\u1EE3t xem trang m\u1ED7i ng\u00E0y', places: 'Qu\u1ED1c gia v\u00E0 th\u00E0nh ph\u1ED1', pages: 'Trang', browsers: 'Tr\u00ECnh duy\u1EC7t', systems: 'H\u1EC7 \u0111i\u1EC1u h\u00E0nh',
+        today: 'H\u00F4m nay', yest: 'H\u00F4m qua', d7: '7 ng\u00E0y qua', d30: '30 ng\u00E0y qua', lands: 'Qu\u1ED1c gia', chart: 'L\u01B0\u1EE3t xem trang m\u1ED7i ng\u00E0y', places: 'Qu\u1ED1c gia v\u00E0 th\u00E0nh ph\u1ED1', pages: 'Trang', refs: 'Kh\u00E1ch \u0111\u1EBFn t\u1EEB \u0111\u00E2u', clicks: 'Link \u0111\u01B0\u1EE3c b\u1EA5m', direct: 'V\u00E0o th\u1EB3ng ho\u1EB7c kh\u00F4ng r\u00F5', sites: 'Web kh\u00E1c', browsers: 'Tr\u00ECnh duy\u1EC7t', systems: 'H\u1EC7 \u0111i\u1EC1u h\u00E0nh',
         note: 'H\u00F4m nay, h\u00F4m qua, 7 v\u00E0 30 ng\u00E0y t\u00EDnh theo l\u01B0\u1EE3t xem trang: m\u1ED9t kh\u00E1ch m\u1EDF hai trang \u0111\u01B0\u1EE3c t\u00EDnh hai l\u01B0\u1EE3t. Danh s\u00E1ch n\u00E0y kh\u00F4ng hi\u1EC3n th\u1ECB \u0111\u1ECBa ch\u1EC9 IP.' },
       ko: { ip: 'IP \uC8FC\uC18C', ipTip: '\uBCF8\uC778\uC5D0\uAC8C\uB9CC \uD45C\uC2DC\uB429\uB2C8\uB2E4. mapmyvisitors.com\uC758 \uBC29\uBB38\uC790 \uBAA9\uB85D\uC744 \uC5FD\uB2C8\uB2E4', locs: '\uC9C0\uC5ED', many: '\uAC1C \uC9C0\uC5ED', visits: '\uBC29\uBB38 \uC218', uniq: '\uC21C \uBC29\uBB38\uC790', depth: '\uBC29\uBB38 \uAE4A\uC774', trend: '\uCD94\uC774 (14\uC77C)', last: '\uB9C8\uC9C0\uB9C9 \uBC29\uBB38', from: '{t}, {c}', now: '1\uC2DC\uAC04 \uC774\uB0B4', unknown: '\uC54C \uC218 \uC5C6\uB294 \uC9C0\uC5ED', tnote: '\uBC29\uBB38 \uC218 = \uC5F4\uB9B0 \uD398\uC774\uC9C0 \uC218. \uC21C \uBC29\uBB38\uC790 = \uBC29\uBB38\uD55C \uC0AC\uB78C \uC218. \uBC29\uBB38 \uC218\uC640 \uBC29\uBB38 \uAE4A\uC774\uB294 \uAD6D\uAC00 \uB2E8\uC704\uB85C\uB9CC \uC81C\uACF5\uB429\uB2C8\uB2E4.', uniqAll: '\uC21C \uBC29\uBB38\uC790', close: '\uB2EB\uAE30', open: '\uBC29\uBB38\uC790 \uC0C1\uC138', country: '\uAD6D\uAC00', other: '\uBBF8\uD655\uC778', own: 'IP \uBAA9\uB85D (\uBCF8\uC778\uC5D0\uAC8C\uB9CC \uD45C\uC2DC)',
-        today: '\uC624\uB298', yest: '\uC5B4\uC81C', d7: '\uCD5C\uADFC 7\uC77C', d30: '\uCD5C\uADFC 30\uC77C', lands: '\uAD6D\uAC00', chart: '\uC77C\uBCC4 \uD398\uC774\uC9C0 \uBC29\uBB38', places: '\uAD6D\uAC00 \uBC0F \uB3C4\uC2DC', pages: '\uD398\uC774\uC9C0', browsers: '\uBE0C\uB77C\uC6B0\uC800', systems: '\uC6B4\uC601\uCCB4\uC81C',
+        today: '\uC624\uB298', yest: '\uC5B4\uC81C', d7: '\uCD5C\uADFC 7\uC77C', d30: '\uCD5C\uADFC 30\uC77C', lands: '\uAD6D\uAC00', chart: '\uC77C\uBCC4 \uD398\uC774\uC9C0 \uBC29\uBB38', places: '\uAD6D\uAC00 \uBC0F \uB3C4\uC2DC', pages: '\uD398\uC774\uC9C0', refs: '\uC720\uC785 \uACBD\uB85C', clicks: '\uD074\uB9AD\uD55C \uB9C1\uD06C', direct: '\uC9C1\uC811 \uBC29\uBB38 \uB610\uB294 \uC54C \uC218 \uC5C6\uC74C', sites: '\uAE30\uD0C0 \uC6F9\uC0AC\uC774\uD2B8', browsers: '\uBE0C\uB77C\uC6B0\uC800', systems: '\uC6B4\uC601\uCCB4\uC81C',
         note: '\uC624\uB298, \uC5B4\uC81C, 7\uC77C, 30\uC77C\uC740 \uD398\uC774\uC9C0 \uBC29\uBB38 \uC218\uC785\uB2C8\uB2E4. \uD55C \uBC29\uBB38\uC790\uAC00 \uB450 \uD398\uC774\uC9C0\uB97C \uC5F4\uBA74 \uB450 \uBC88\uC73C\uB85C \uC9D1\uACC4\uB429\uB2C8\uB2E4. \uC774 \uD398\uC774\uC9C0\uC5D0\uB294 IP \uC8FC\uC18C\uAC00 \uD45C\uC2DC\uB418\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.' }
     };
     var PAGES = {
@@ -498,7 +498,6 @@
       var P = placeRows();
       tile(w.uniqAll, P.reduce(function (s, c) { return s + c.uniq; }, 0)); tile(w.lands, P.length);
       page.appendChild(tiles);
-      if (dt) page.appendChild(mk('p', 'pv-vp-note', w.note));
 
       /* countries; a click on "5 locations" opens the cities */
       var sp = section(w.places), T = table([w.country, w.locs, w.visits, w.uniq, w.depth, w.trend, w.last]);
@@ -578,10 +577,10 @@
         plot.appendChild(bars); sec.appendChild(plot); sec.appendChild(read); page.appendChild(sec);
       }
 
-      /* pages, browsers, systems */
+      /* pages, where visitors come from, links they click, browsers, systems */
       if (dt) {
         var three = mk('div', 'pv-vp-three'); page.appendChild(three);
-        [[w.pages, dt.pages.map(function (x) { var q = PAGES[x.page]; return { name: q ? q[{ en: 0, vi: 1, ko: 2 }[L]] : x.page, count: x.count }; })], [w.browsers, dt.browsers], [w.systems, dt.systems]].forEach(function (it) {
+        [[w.pages, dt.pages.map(function (x) { var q = PAGES[x.page]; return { name: q ? q[{ en: 0, vi: 1, ko: 2 }[L]] : x.page, count: x.count }; })], [w.refs, (dt.refs || []).map(function (x) { return { name: x.name === '*' ? w.sites : x.name || w.direct, count: x.count }; })], [w.clicks, dt.clicks || []], [w.browsers, dt.browsers], [w.systems, dt.systems]].forEach(function (it) {
           if (!it[1].length) return;
           var s = section(it[0]), ul = mk('ul', 'pv-vp-rank'), hi = Math.max.apply(null, it[1].map(function (x) { return x.count; }));
           it[1].forEach(function (x) {
@@ -590,6 +589,7 @@
           });
           s.appendChild(ul); three.appendChild(s);
         });
+        page.appendChild(mk('p', 'pv-vp-note', w.note));      /* last line of the window */
       }
     }
 
