@@ -1,5 +1,5 @@
 {
- "total": 209,
+ "total": 211,
  "countries": [
   {
    "code": "VN",
@@ -27,6 +27,11 @@
    "count": 4
   },
   {
+   "code": "TW",
+   "name": "Taiwan",
+   "count": 4
+  },
+  {
    "code": "GB",
    "name": "United Kingdom",
    "count": 4
@@ -39,11 +44,6 @@
   {
    "code": "NL",
    "name": "Netherlands",
-   "count": 2
-  },
-  {
-   "code": "TW",
-   "name": "Taiwan",
    "count": 2
   },
   {
@@ -69,13 +69,13 @@
    "count": 5
   },
   {
-   "code": "NL",
-   "name": "Netherlands",
-   "count": 2
-  },
-  {
    "code": "TW",
    "name": "Taiwan",
+   "count": 4
+  },
+  {
+   "code": "NL",
+   "name": "Netherlands",
    "count": 2
   },
   {
@@ -156,6 +156,13 @@
    "count": 2
   },
   {
+   "city": "Taipei",
+   "code": "TW",
+   "lat": 25.05,
+   "lon": 121.53,
+   "count": 2
+  },
+  {
    "city": "Ansan-si",
    "code": "KR",
    "lat": 37.32,
@@ -233,13 +240,6 @@
    "count": 1
   },
   {
-   "city": "Taipei",
-   "code": "TW",
-   "lat": 25.05,
-   "lon": 121.53,
-   "count": 1
-  },
-  {
    "city": "Tampa",
    "code": "US",
    "lat": 27.95,
@@ -284,6 +284,13 @@
    "count": 2
   },
   {
+   "city": "Taipei",
+   "code": "TW",
+   "lat": 25.05,
+   "lon": 121.53,
+   "count": 2
+  },
+  {
    "city": "Hanoi",
    "code": "VN",
    "lat": 21.02,
@@ -298,13 +305,6 @@
    "count": 1
   },
   {
-   "city": "Taipei",
-   "code": "TW",
-   "lat": 25.05,
-   "lon": 121.53,
-   "count": 1
-  },
-  {
    "city": "Washington",
    "code": "US",
    "lat": 38.9,
@@ -312,5 +312,5 @@
    "count": 1
   }
  ],
- "updated": "2026-12-29T02:18:00Z"
+ "updated": "2026-12-29T02:23:00Z"
 }
