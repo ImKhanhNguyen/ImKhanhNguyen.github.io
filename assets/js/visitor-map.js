@@ -420,12 +420,12 @@
     key.innerHTML = '<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff8c00;box-shadow:0 0 0 3px rgba(255,140,0,.35);margin:0 7px 0 2px;vertical-align:middle"></span>Recent visitor (24h)';
     main.appendChild(key);
     /* Public "Visitor details": a table of countries and cities. It is made only from the data of the map, which has no IP addresses. */
-    var W = {
+    var WORDS = {
       en: { open: 'Visitor details', country: 'Country', city: 'City', n: 'Visitors', other: 'Not specified', recent: 'Recent visitor (24h)', total: 'Total', close: 'Close', own: 'IP list (only you see this)' },
       vi: { open: 'Chi ti\u1EBFt kh\u00E1ch truy c\u1EADp', country: 'Qu\u1ED1c gia', city: 'Th\u00E0nh ph\u1ED1', n: 'S\u1ED1 kh\u00E1ch', other: 'Kh\u00F4ng r\u00F5', recent: 'Kh\u00E1ch g\u1EA7n \u0111\u00E2y (24 gi\u1EDD)', total: 'T\u1ED5ng', close: '\u0110\u00F3ng', own: 'Danh s\u00E1ch IP (ch\u1EC9 b\u1EA1n th\u1EA5y)' },
       ko: { open: '\uBC29\uBB38\uC790 \uC0C1\uC138', country: '\uAD6D\uAC00', city: '\uB3C4\uC2DC', n: '\uBC29\uBB38\uC790 \uC218', other: '\uBBF8\uD655\uC778', recent: '\uCD5C\uADFC \uBC29\uBB38\uC790 (24\uC2DC\uAC04)', total: '\uD569\uACC4', close: '\uB2EB\uAE30', own: 'IP \uBAA9\uB85D (\uBCF8\uC778\uC5D0\uAC8C\uB9CC \uD45C\uC2DC)' }
     };
-    function lang() { var l = (document.documentElement.lang || 'en').slice(0, 2); return W[l] ? l : 'en'; }
+    function lang() { var l = (document.documentElement.lang || 'en').slice(0, 2); return WORDS[l] ? l : 'en'; }
     function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
     var links = mk('p', 'pv-vd-links'), openBtn = mk('button', 'pv-vd-open'), dlg = mk('dialog', 'pv-vd');
     openBtn.type = 'button';
@@ -435,7 +435,7 @@
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });   /* click outside the table */
     document.body.appendChild(dlg);
     function fillDetails() {
-      var w = W[lang()], dn = null;
+      var w = WORDS[lang()], dn = null;
       try { dn = new Intl.DisplayNames([lang()], { type: 'region' }); } catch (e) { /* English names */ }
       dlg.textContent = '';
       var inner = mk('div', 'pv-vd-box'), top = mk('div', 'pv-vd-top'), h = mk('h2', '', w.open), x = mk('button', 'pv-vd-x', '\u00D7');
@@ -489,7 +489,7 @@
       more.href = own; more.target = '_blank'; more.rel = 'noopener noreferrer';
       links.appendChild(more);
     }
-    function labels() { var w = W[lang()]; openBtn.textContent = w.open; if (more) more.textContent = w.own + ' \u2197'; if (dlg.open) fillDetails(); }
+    function labels() { var w = WORDS[lang()]; openBtn.textContent = w.open; if (more) more.textContent = w.own + ' \u2197'; if (dlg.open) fillDetails(); }
     labels();
     new MutationObserver(labels).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     wrap.appendChild(main);
