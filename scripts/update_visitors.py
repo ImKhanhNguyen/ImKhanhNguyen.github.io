@@ -8,18 +8,24 @@ It is only rewritten when the numbers change, so the workflow does not make empt
 import datetime
 import json
 import os
+import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zoneinfo
 
 SITE = "https://imkhanhnguyen.goatcounter.com"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "data", "visitors.json")
 START = "2020-01-01T00:00:00Z"
 RECENT_DAYS = 1      # "recent" = the last 24 hours (shown as orange dots)
+DETAIL_DAYS = 30     # "Visitor details": days in the chart
+DETAIL_VISITS = 40   # "Visitor details": length of the "latest visits" list
 
 
 def get(path, token):
+    time.sleep(0.3)      # GoatCounter allows 4 requests per second
     req = urllib.request.Request(SITE + path, headers={"Authorization": "Bearer " + token, "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=30) as resp:
         return json.loads(resp.read().decode("utf-8"))
@@ -91,6 +97,80 @@ def city_events(start, end, token):
     out.sort(key=lambda c: (-c["count"], c["city"]))
     return out
 
+def site_zone(token):
+    """Time zone of the GoatCounter account (its hours are in that zone), or None when it is not known."""
+    try:
+        me = get("/api/v0/me", token)
+        name = str((((me.get("user") or {}).get("settings")) or {}).get("timezone") or "")
+        return zoneinfo.ZoneInfo(name.split(".")[-1]) if name else None
+    except Exception as err:
+        print("Time zone is not readable (%s); visits are shown by day only." % err)
+        return None
+
+
+def details(end, token):
+    """Numbers for "Visitor details" on the home page, last DETAIL_DAYS days: page visits per day, pages, browsers, systems and
+    the latest visits (hour and city). GoatCounter has no IP addresses, so there are none here.
+    Returns None when something cannot be read."""
+    zone = site_zone(token)
+    today = end.astimezone(zone or datetime.timezone.utc).date()
+    dates = [(today - datetime.timedelta(days=i)).isoformat() for i in range(DETAIL_DAYS - 1, -1, -1)]
+    fmt = "%Y-%m-%dT%H:00:00Z"
+    span = "start=%s&end=%s" % ((end - datetime.timedelta(days=DETAIL_DAYS + 1)).strftime(fmt), (end + datetime.timedelta(hours=1)).strftime(fmt))
+    days, pages, visits, seen = dict.fromkeys(dates, 0), {}, [], []
+    try:
+        for _ in range(20):
+            data = get("/api/v0/stats/hits?limit=100&" + span + ("&exclude_paths=" + ",".join(map(str, seen)) if seen else ""), token)
+            hits = data.get("hits") or []
+            for h in hits:
+                if h.get("path_id") is not None:
+                    seen.append(h["path_id"])
+                path = str(h.get("path") or "").lstrip("/")
+                stats = [s for s in (h.get("stats") or []) if str(s.get("day"))[:10] in days]
+                if path.startswith("city:"):
+                    parts = path[5:].split("|")
+                    if len(parts) != 4 or not parts[0].strip():
+                        continue
+                    for s in stats:
+                        day = str(s["day"])[:10]
+                        for hour, n in enumerate(s.get("hourly") or []):
+                            if not n:
+                                continue
+                            when = day
+                            if zone:
+                                local = datetime.datetime.fromisoformat(day).replace(hour=hour, tzinfo=zone)
+                                when = local.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                            visits.append({"t": when, "city": parts[0].strip(), "code": parts[1].strip().upper(), "n": int(n)})
+                    continue
+                page = re.split(r"[?#]", path)[0] or "index.html"
+                if h.get("event") or not re.fullmatch(r"index\w*\.html", page):      # only the pages of this site
+                    continue
+                for s in stats:
+                    n = int(s.get("daily") or 0)
+                    days[str(s["day"])[:10]] += n
+                    pages[page] = pages.get(page, 0) + n
+            if not data.get("more") or not hits:
+                break
+        top = {}
+        for kind in ("browsers", "systems"):
+            rows = get("/api/v0/stats/%s?limit=6&%s" % (kind, span), token).get("stats") or []
+            top[kind] = [{"name": r.get("name") or "", "count": int(r.get("count") or 0)} for r in rows if r.get("count")]
+    except Exception as err:
+        print("Details are not readable (%s)." % err)
+        return None
+    merged = {}
+    for v in visits:      # without hours the same city can come twice on one day
+        k = (v["t"], v["city"], v["code"])
+        merged[k] = merged.get(k, 0) + v["n"]
+    latest = sorted(({"t": k[0], "city": k[1], "code": k[2], "n": n} for k, n in merged.items()), key=lambda v: (v["t"], v["city"]), reverse=True)
+    return {
+        "days": [{"d": d, "n": days[d]} for d in dates],
+        "pages": [{"page": k, "count": n} for k, n in sorted(pages.items(), key=lambda x: (-x[1], x[0])) if n],
+        "browsers": top["browsers"], "systems": top["systems"],
+        "visits": latest[:DETAIL_VISITS],
+    }
+
+
 def main():
     token = os.environ.get("GOATCOUNTER_TOKEN", "").strip()
     if not token:
@@ -123,8 +203,11 @@ def main():
     if recent_cities is None:
         recent_cities = (old or {}).get("recent_cities") or []
     result = {"total": sum(c["count"] for c in countries), "countries": countries, "recent": recent, "cities": cities, "recent_cities": recent_cities}
+    detail = details(end, token) or (old or {}).get("detail")
+    if detail:
+        result["detail"] = detail
 
-    if old is not None and old.get("countries") == countries and old.get("recent") == recent and old.get("cities") == cities and old.get("recent_cities") == recent_cities:
+    if old is not None and old.get("countries") == countries and old.get("recent") == recent and old.get("cities") == cities and old.get("recent_cities") == recent_cities and old.get("detail") == detail:
         print("No change.")
         return 0
     result["updated"] = end_s
