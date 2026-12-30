@@ -293,45 +293,10 @@
  ],
  "recent_cities": [
   {
-   "city": "Seoul",
-   "code": "KR",
-   "lat": 37.57,
-   "lon": 126.98,
-   "count": 2
-  },
-  {
    "city": "Burnaby",
    "code": "CA",
    "lat": 49.27,
    "lon": -122.95,
-   "count": 1
-  },
-  {
-   "city": "Charleston",
-   "code": "US",
-   "lat": 32.78,
-   "lon": -79.93,
-   "count": 1
-  },
-  {
-   "city": "Hanoi",
-   "code": "VN",
-   "lat": 21.02,
-   "lon": 105.84,
-   "count": 1
-  },
-  {
-   "city": "Los Angeles",
-   "code": "US",
-   "lat": 34.05,
-   "lon": -118.24,
-   "count": 1
-  },
-  {
-   "city": "Morganton",
-   "code": "US",
-   "lat": 35.75,
-   "lon": -81.68,
    "count": 1
   },
   {
@@ -342,17 +307,10 @@
    "count": 1
   },
   {
-   "city": "San Jose",
-   "code": "US",
-   "lat": 37.34,
-   "lon": -121.89,
-   "count": 1
-  },
-  {
-   "city": "Taipei",
-   "code": "TW",
-   "lat": 25.05,
-   "lon": 121.53,
+   "city": "Seoul",
+   "code": "KR",
+   "lat": 37.57,
+   "lon": 126.98,
    "count": 1
   },
   {
@@ -1300,5 +1258,5 @@
    }
   ]
  },
- "updated": "2026-12-29T18:43:00Z"
+ "updated": "2026-12-30T07:49:00Z"
 }
