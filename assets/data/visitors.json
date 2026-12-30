@@ -285,24 +285,10 @@
  ],
  "recent_cities": [
   {
-   "city": "Burnaby",
-   "code": "CA",
-   "lat": 49.27,
-   "lon": -122.95,
-   "count": 1
-  },
-  {
    "city": "Poitiers",
    "code": "FR",
    "lat": 46.58,
    "lon": 0.34,
-   "count": 1
-  },
-  {
-   "city": "Seoul",
-   "code": "KR",
-   "lat": 37.57,
-   "lon": 126.98,
    "count": 1
   }
  ],
@@ -1265,5 +1251,5 @@
    }
   ]
  },
- "updated": "2026-12-30T15:58:00Z"
+ "updated": "2026-12-30T22:00:00Z"
 }
