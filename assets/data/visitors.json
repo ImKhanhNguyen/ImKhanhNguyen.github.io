@@ -283,15 +283,7 @@
    "count": 1
   }
  ],
- "recent_cities": [
-  {
-   "city": "Poitiers",
-   "code": "FR",
-   "lat": 46.58,
-   "lon": 0.34,
-   "count": 1
-  }
- ],
+ "recent_cities": [],
  "detail": {
   "days": [
    {
@@ -1251,5 +1243,5 @@
    }
   ]
  },
- "updated": "2026-12-30T22:00:00Z"
+ "updated": "2026-12-31T10:34:00Z"
 }
