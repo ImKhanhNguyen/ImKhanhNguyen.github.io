@@ -1003,3 +1003,75 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', (event) => { if (event.key === 'Escape') show(false); });
     new MutationObserver(write).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 });
+
+// Message button at the bottom right of every page: visitors write to the owner without an account; name and e-mail are optional.
+// Web3Forms passes the message on by e-mail. The access key is meant to be public and does not show the address.
+document.addEventListener('DOMContentLoaded', () => {
+    const KEY = '38ddc629-c9ec-4ce2-9889-fc9ebb9887cc';
+    const words = {
+        en: { open: 'Send me a message', close: 'Close', hint: 'No account needed. Leave name and email empty to stay anonymous.', message: 'Your message', name: 'Name (optional)', email: 'Email (optional, if you want a reply)', send: 'Send', sending: 'Sending\u2026', done: 'Message sent. Thank you!', again: 'Write another message', empty: 'Please write a message first.', address: 'Please check the email address, or leave it empty.', fail: 'The message could not be sent. Please try again later, or use the Contact page.' },
+        vi: { open: 'G\u1eedi tin nh\u1eafn cho m\u00ecnh', close: '\u0110\u00f3ng', hint: 'Kh\u00f4ng c\u1ea7n t\u00e0i kho\u1ea3n. \u0110\u1ec3 tr\u1ed1ng t\u00ean v\u00e0 email n\u1ebfu mu\u1ed1n g\u1eedi \u1ea9n danh.', message: 'Tin nh\u1eafn c\u1ee7a b\u1ea1n', name: 'T\u00ean (kh\u00f4ng b\u1eaft bu\u1ed9c)', email: 'Email (kh\u00f4ng b\u1eaft bu\u1ed9c, \u0111i\u1ec1n n\u1ebfu mu\u1ed1n \u0111\u01b0\u1ee3c tr\u1ea3 l\u1eddi)', send: 'G\u1eedi', sending: '\u0110ang g\u1eedi\u2026', done: '\u0110\u00e3 g\u1eedi tin nh\u1eafn. C\u1ea3m \u01a1n b\u1ea1n!', again: 'Vi\u1ebft tin nh\u1eafn kh\u00e1c', empty: 'B\u1ea1n ch\u01b0a vi\u1ebft tin nh\u1eafn.', address: 'B\u1ea1n ki\u1ec3m tra l\u1ea1i email, ho\u1eb7c \u0111\u1ec3 tr\u1ed1ng.', fail: 'Ch\u01b0a g\u1eedi \u0111\u01b0\u1ee3c tin nh\u1eafn. B\u1ea1n th\u1eed l\u1ea1i sau, ho\u1eb7c xem trang Li\u00ean h\u1ec7.' },
+        ko: { open: '\uba54\uc2dc\uc9c0 \ubcf4\ub0b4\uae30', close: '\ub2eb\uae30', hint: '\uacc4\uc815\uc774 \ud544\uc694 \uc5c6\uc2b5\ub2c8\ub2e4. \uc775\uba85\uc73c\ub85c \ubcf4\ub0b4\ub824\uba74 \uc774\ub984\uacfc \uc774\uba54\uc77c\uc744 \ube44\uc6cc \ub450\uc138\uc694.', message: '\uba54\uc2dc\uc9c0', name: '\uc774\ub984 (\uc120\ud0dd)', email: '\uc774\uba54\uc77c (\uc120\ud0dd, \ub2f5\uc7a5\uc744 \uc6d0\ud558\uc2dc\uba74 \uc785\ub825)', send: '\ubcf4\ub0b4\uae30', sending: '\ubcf4\ub0b4\ub294 \uc911\u2026', done: '\uba54\uc2dc\uc9c0\ub97c \ubcf4\ub0c8\uc2b5\ub2c8\ub2e4. \uac10\uc0ac\ud569\ub2c8\ub2e4!', again: '\uc0c8 \uba54\uc2dc\uc9c0 \uc4f0\uae30', empty: '\uba54\uc2dc\uc9c0\ub97c \uc785\ub825\ud574 \uc8fc\uc138\uc694.', address: '\uc774\uba54\uc77c \uc8fc\uc18c\ub97c \ud655\uc778\ud558\uc2dc\uac70\ub098 \ube44\uc6cc \ub450\uc138\uc694.', fail: '\uba54\uc2dc\uc9c0\ub97c \ubcf4\ub0b4\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4. \ub098\uc911\uc5d0 \ub2e4\uc2dc \uc2dc\ub3c4\ud558\uc2dc\uac70\ub098 \uc5f0\ub77d\ucc98 \ud398\uc774\uc9c0\ub97c \uc774\uc6a9\ud574 \uc8fc\uc138\uc694.' }
+    };
+    const say = (key) => (words[document.documentElement.lang] || words.en)[key];
+
+    const box = document.createElement('div');
+    box.className = 'pv-msg';
+    box.innerHTML = '<div class="pv-msg-panel" id="pv-msg-panel" role="dialog" aria-labelledby="pv-msg-title" hidden>'
+        + '<div class="pv-msg-head"><strong id="pv-msg-title" data-say="open"></strong><button type="button" class="pv-msg-x">\u00d7</button></div>'
+        + '<form novalidate><p data-say="hint"></p>'
+        + '<label><span data-say="message"></span><textarea name="message" rows="5" maxlength="5000"></textarea></label>'
+        + '<label><span data-say="name"></span><input name="name" type="text" maxlength="100" autocomplete="name"></label>'
+        + '<label><span data-say="email"></span><input name="email" type="email" maxlength="200" autocomplete="email"></label>'
+        + '<input class="pv-msg-trap" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true">'
+        + '<button type="submit" class="pv-msg-send" data-say="send"></button><p class="pv-msg-note" role="status"></p></form>'
+        + '<div class="pv-msg-done" hidden><p data-say="done" tabindex="-1"></p><button type="button" class="pv-msg-send" data-say="again"></button></div></div>'
+        + '<button type="button" class="pv-msg-btn" aria-expanded="false" aria-controls="pv-msg-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 4.5v1.800h10V7.500zm0 4v1.800h7v-1.800z"/></svg></button>';
+    document.documentElement.appendChild(box); // outside <body>, which is transformed
+    const find = (selector) => box.querySelector(selector);
+    const button = find('.pv-msg-btn'), panel = find('.pv-msg-panel'), form = find('form'), done = find('.pv-msg-done'), send = find('form .pv-msg-send'), note = find('.pv-msg-note');
+    let state = '', busy = false; // state: which note is shown, so that it follows the language of the page
+
+    const write = () => {
+        box.querySelectorAll('[data-say]').forEach((element) => { element.textContent = say(element.dataset.say); });
+        if (busy) send.textContent = say('sending');
+        note.textContent = state ? say(state) : '';
+        button.title = say('open');
+        button.setAttribute('aria-label', say('open'));
+        find('.pv-msg-x').setAttribute('aria-label', say('close'));
+    };
+    write();
+    new MutationObserver(write).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+    const show = (open) => {
+        panel.hidden = !open;
+        button.setAttribute('aria-expanded', String(open));
+        if (open) (form.hidden ? done.querySelector('p') : form.elements.message).focus();
+        else button.focus();
+    };
+    button.addEventListener('click', () => show(panel.hidden));
+    find('.pv-msg-x').addEventListener('click', () => show(false));
+    box.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !panel.hidden) show(false); });
+    const swap = (sent) => { form.hidden = sent; done.hidden = !sent; };
+    done.querySelector('button').addEventListener('click', () => { swap(false); form.elements.message.focus(); });
+
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (busy) return;
+        const field = form.elements;
+        const message = field.message.value.trim(), name = field.name.value.trim(), email = field.email.value.trim();
+        state = !message ? 'empty' : (email && !field.email.checkValidity() ? 'address' : '');
+        write();
+        if (state) { (message ? field.email : field.message).focus(); return; }
+        const data = { access_key: KEY, subject: 'NaRoM website: message from ' + (name || email || 'an anonymous visitor'), from_name: 'NaRoM website', name: name || 'Anonymous', message };
+        if (email) data.email = email; // becomes the reply address
+        if (field.botcheck.checked) data.botcheck = true; // only robots tick the hidden box
+        busy = send.disabled = true;
+        write();
+        fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+            .then((response) => response.json().then((answer) => { if (!response.ok || !answer.success) throw new Error(answer.message || response.status); }))
+            .then(() => { form.reset(); swap(true); if (!panel.hidden) done.querySelector('p').focus(); })
+            .catch(() => { state = 'fail'; }) // the text stays in the form
+            .then(() => { busy = send.disabled = false; write(); });
+    });
+});
