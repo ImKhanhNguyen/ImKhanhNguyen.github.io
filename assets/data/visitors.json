@@ -1,5 +1,5 @@
 {
- "total": 237,
+ "total": 239,
  "countries": [
   {
    "code": "VN",
@@ -27,6 +27,11 @@
    "count": 6
   },
   {
+   "code": "NL",
+   "name": "Netherlands",
+   "count": 4
+  },
+  {
    "code": "TW",
    "name": "Taiwan",
    "count": 4
@@ -39,11 +44,6 @@
   {
    "code": "AT",
    "name": "Austria",
-   "count": 2
-  },
-  {
-   "code": "NL",
-   "name": "Netherlands",
    "count": 2
   },
   {
@@ -61,6 +61,11 @@
   {
    "code": "CA",
    "name": "Canada",
+   "count": 2
+  },
+  {
+   "code": "NL",
+   "name": "Netherlands",
    "count": 2
   }
  ],
@@ -199,6 +204,13 @@
    "count": 1
   },
   {
+   "city": "Haarlem",
+   "code": "NL",
+   "lat": 52.38,
+   "lon": 4.64,
+   "count": 1
+  },
+  {
    "city": "London",
    "code": "GB",
    "lat": 51.51,
@@ -289,6 +301,13 @@
    "code": "CA",
    "lat": 49.27,
    "lon": -122.95,
+   "count": 1
+  },
+  {
+   "city": "Haarlem",
+   "code": "NL",
+   "lat": 52.38,
+   "lon": 4.64,
    "count": 1
   }
  ],
@@ -412,13 +431,13 @@
    },
    {
     "d": "2027-01-01",
-    "n": 1
+    "n": 2
    }
   ],
   "pages": [
    {
     "page": "index.html",
-    "count": 116
+    "count": 117
    },
    {
     "page": "index_research.html",
@@ -452,7 +471,7 @@
   "browsers": [
    {
     "name": "Chrome",
-    "count": 120
+    "count": 121
    },
    {
     "name": "Safari",
@@ -478,7 +497,7 @@
    },
    {
     "name": "Linux",
-    "count": 14
+    "count": 15
    },
    {
     "name": "macOS",
@@ -488,7 +507,7 @@
   "refs": [
    {
     "name": "",
-    "count": 53
+    "count": 54
    },
    {
     "name": "Zalo",
@@ -542,8 +561,8 @@
    },
    {
     "code": "NL",
-    "visits": 1,
-    "uniques": 1
+    "visits": 2,
+    "uniques": 2
    },
    {
     "code": "SG",
@@ -986,6 +1005,28 @@
     ]
    },
    {
+    "city": "Haarlem",
+    "code": "NL",
+    "n": 1,
+    "last": "2027-01-01T07:00:00Z",
+    "trend": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   {
     "city": "London",
     "code": "GB",
     "n": 1,
@@ -1251,5 +1292,5 @@
    }
   ]
  },
- "updated": "2026-12-31T18:36:00Z"
+ "updated": "2027-01-01T08:03:00Z"
 }
