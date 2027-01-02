@@ -1,5 +1,5 @@
 {
- "total": 239,
+ "total": 240,
  "countries": [
   {
    "code": "VN",
@@ -14,7 +14,7 @@
   {
    "code": "US",
    "name": "United States",
-   "count": 56
+   "count": 57
   },
   {
    "code": "CA",
@@ -62,6 +62,11 @@
    "code": "NL",
    "name": "Netherlands",
    "count": 2
+  },
+  {
+   "code": "US",
+   "name": "United States",
+   "count": 1
   }
  ],
  "cities": [
@@ -419,13 +424,13 @@
    },
    {
     "d": "2027-01-02",
-    "n": 0
+    "n": 1
    }
   ],
   "pages": [
    {
     "page": "index.html",
-    "count": 117
+    "count": 118
    },
    {
     "page": "index_research.html",
@@ -459,7 +464,7 @@
   "browsers": [
    {
     "name": "Chrome",
-    "count": 121
+    "count": 122
    },
    {
     "name": "Safari",
@@ -477,7 +482,7 @@
    },
    {
     "name": "Windows",
-    "count": 38
+    "count": 39
    },
    {
     "name": "iOS",
@@ -495,7 +500,7 @@
   "refs": [
    {
     "name": "",
-    "count": 54
+    "count": 55
    },
    {
     "name": "Zalo",
@@ -564,7 +569,7 @@
    },
    {
     "code": "US",
-    "visits": 30,
+    "visits": 31,
     "uniques": 26
    },
    {
@@ -1280,5 +1285,5 @@
    }
   ]
  },
- "updated": "2027-01-01T17:16:00Z"
+ "updated": "2027-01-02T06:36:00Z"
 }
