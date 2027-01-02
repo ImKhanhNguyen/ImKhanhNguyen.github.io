@@ -448,6 +448,8 @@
 
     /* rows of the table: the visitors are those of the map (list); data.detail adds page visits, trend and last visit once it is written */
     var opened = {};
+    /* latest visit first; rows without a known date come last, by number of visitors */
+    function latest(a, b) { return (a.last < b.last) - (a.last > b.last) || b.uniq - a.uniq || (a.name ? 0 : 1) - (b.name ? 0 : 1) || a.name.localeCompare(b.name); }
     function placeRows() {
       var dt = data.detail || {}, live = dt.cities && dt.countries, by = {};
       list.forEach(function (c) {
@@ -468,9 +470,9 @@
         var q = by[k];
         if (live) q.visits = Math.max(q.uniq, (data.pages[k] || 0));
         q.cities.forEach(function (x) { if (x.last > q.last) { q.last = x.last; q.lastCity = x.name; } });
-        q.cities.sort(function (a, b) { return (a.name ? 0 : 1) - (b.name ? 0 : 1) || b.uniq - a.uniq || a.name.localeCompare(b.name); });
+        q.cities.sort(latest);
         return q;
-      }).sort(function (a, b) { return b.uniq - a.uniq || a.name.localeCompare(b.name); });
+      }).sort(latest);
     }
 
     function fillPage() {
