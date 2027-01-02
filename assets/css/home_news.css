@@ -127,7 +127,7 @@ html[lang="vi"] .nv-vi, html[lang="ko"] .nv-ko { display: inline; }
 .dv .dv-paper.pv-story .dv-text h3::before { position: absolute; left: -44px; top: .02rem; /* top of the digit = top of the capitals */ font-size: 2.6rem; line-height: 1; font-weight: 300; opacity: .7; }
 .dv .dv-globe .dv-text { --hot: #8a5a00; }
 .dv.dv-orbit .dv-aerial .dv-text { --hot: #fff0a8; }
-.dv .dv-air .dv-text:hover :is(.dv-name, .dv-note, .dv-name span, .dv-note span) { color: #d10a1f !important; }
+.dv .dv-air .dv-text:is(:hover, .dv-lit) :is(.dv-name, .dv-note, .dv-name span, .dv-note span) { color: #d10a1f !important; }
 .dv .dv-text a:hover h3::before { opacity: 1; }
 .dv .dv-aerial .dv-text h3::before { content: "1"; }
 .dv .dv-surface .dv-text h3::before { content: "2"; }
@@ -205,50 +205,50 @@ html[lang="vi"] .nv-vi, html[lang="ko"] .nv-ko { display: inline; }
 .dv-orbit :is(.dv-surface, .dv-water)::before { content: none; }
 .dv.dv-orbit .dv-zone { --on-ink: #fff; } .dv.dv-orbit :is(.dv-aerial, .dv-mars) { --ink: #2b0f05; }
 /* everything of one planet, drawn on a sheet of fixed size that moves and grows together with the planet */
-.dv.dv-orbit :is(.dv-group, .dv-globe) { position: absolute; left: 0; top: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; }
-.dv.dv-orbit .dv-group { width: 660px; height: 660px; margin: -330px 0 0 -330px; justify-content: center; }
-.dv.dv-orbit .dv-globe { width: 1060px; height: 1060px; margin: -530px 0 0 -530px; padding-top: 104px; }
-.dv.dv-orbit .dv-zone .dv-text, .dv.dv-orbit .dv-speed { box-sizing: border-box; margin: 0; padding: 0; text-align: center; }
-.dv.dv-orbit .dv-text :is(p, .dv-note) { max-width: none; font-size: 1rem; line-height: 1.45; text-wrap: balance; }
-.dv.dv-orbit .dv-text > a:first-child:not(.dv-more) { display: block; width: fit-content; margin: 0; padding: 0; line-height: 0; }
-.dv.dv-orbit .dv-paper.pv-story .dv-text h3 { display: flex; align-items: center; gap: 12px; margin: 0; }
-.dv.dv-orbit .dv-paper.pv-story .dv-text h3::before { position: static; font-size: 2.2rem; }
-.dv.dv-orbit .dv-text .dv-place { width: fit-content; margin: 0 0 6px; }
-.dv.dv-orbit .dv-name { margin-bottom: 3px; }
-.dv.dv-orbit .dv-src { margin-top: 4px; }
-.dv.dv-orbit .dv-more { width: fit-content; margin-top: 8px; padding: 8px 18px; }
-.dv.dv-orbit .dv-zone .nv-pic { max-width: none; margin: 0; padding: 0; }
+.dv.dv-wide :is(.dv-group, .dv-globe) { position: absolute; left: 0; top: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; }
+.dv.dv-wide .dv-group { width: 660px; height: 660px; margin: -330px 0 0 -330px; justify-content: center; }
+.dv.dv-wide .dv-globe { width: 1060px; height: 1060px; margin: -530px 0 0 -530px; padding-top: 104px; }
+.dv.dv-wide .dv-zone .dv-text, .dv.dv-wide .dv-speed { box-sizing: border-box; margin: 0; padding: 0; text-align: center; }
+.dv.dv-wide .dv-text :is(p, .dv-note) { max-width: none; font-size: 1rem; line-height: 1.45; text-wrap: balance; }
+.dv.dv-wide .dv-text > a:first-child:not(.dv-more) { display: block; width: fit-content; margin: 0; padding: 0; line-height: 0; }
+.dv.dv-wide .dv-paper.pv-story .dv-text h3 { display: flex; align-items: center; gap: 12px; margin: 0; }
+.dv.dv-wide .dv-paper.pv-story .dv-text h3::before { position: static; font-size: 2.2rem; }
+.dv.dv-wide .dv-text .dv-place { width: fit-content; margin: 0 0 6px; }
+.dv.dv-wide .dv-name { margin-bottom: 3px; }
+.dv.dv-wide .dv-src { margin-top: 4px; }
+.dv.dv-wide .dv-more { width: fit-content; margin-top: 8px; padding: 8px 18px; }
+.dv.dv-wide .dv-zone .nv-pic { max-width: none; margin: 0; padding: 0; }
 /* Mars: title, words, the two flights, words, button */
-.dv.dv-orbit .dv-group :is(.dv-zone, .dv-paper.pv-story, .dv-text) { display: contents; }
-.dv.dv-orbit .dv-group :is(h3, p, .dv-name, .dv-note) { text-align: center !important; }
-.dv.dv-orbit .dv-group p { width: 470px; margin: 2px 0 10px; }
-.dv.dv-orbit .dv-group .nv-pic { width: 430px; margin-bottom: 6px; }
-.dv.dv-orbit .dv-group .dv-note { width: 510px; }
-.dv.dv-orbit .dv-group .dv-more { order: 9; }
+.dv.dv-wide .dv-group :is(.dv-zone, .dv-paper.pv-story, .dv-text) { display: contents; }
+.dv.dv-wide .dv-group :is(h3, p, .dv-name, .dv-note) { text-align: center !important; }
+.dv.dv-wide .dv-group p { width: 470px; margin: 2px 0 10px; }
+.dv.dv-wide .dv-group .nv-pic { width: 430px; margin-bottom: 6px; }
+.dv.dv-wide .dv-group .dv-note { width: 510px; }
+.dv.dv-wide .dv-group .dv-more { order: 9; }
 /* the Earth: thin air and sky side by side, the flying fish on the water line, the fish below it */
-.dv.dv-orbit .dv-air { display: grid; grid-template-columns: 450px 290px; column-gap: 20px; }
-.dv.dv-orbit .dv-air .dv-paper.pv-story { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 214px auto; row-gap: 8px; width: auto; margin: 0; }
-.dv.dv-orbit .dv-air .nv-pic { order: 0; align-self: end; justify-self: center; }
-.dv.dv-orbit .dv-air :is(.dv-name, .dv-note, .dv-src) { text-align: center !important; }
-.dv.dv-orbit .dv-lift { width: 380px; }
-.dv.dv-orbit .dv-lift video { mix-blend-mode: normal; filter: url(#dv-nowhite); }
-.dv.dv-orbit .dv-wake { width: 222px; }
-.dv.dv-orbit .dv-sky { transform: translate(-42px, 20px); } /* keeps the whole wake inside the round edge */
-.dv.dv-orbit .dv-wake video { max-width: none; }
-.dv.dv-orbit .dv-surface .dv-paper.pv-story { display: flex; flex-direction: column; gap: 0; width: auto; margin: 0; }
-.dv.dv-orbit .dv-surface { width: 880px; margin-top: 12px; }
-.dv.dv-orbit .dv-surface .dv-text { display: grid; grid-template-columns: 240px 1fr; grid-template-rows: auto auto 1fr; column-gap: 30px; justify-items: start; text-align: left; }
-.dv.dv-orbit .dv-surface .dv-text p { grid-column: 2; grid-row: 1 / span 3; padding-top: 8px; text-wrap: pretty; }
-.dv.dv-orbit .dv-surface .dv-text .dv-more { grid-column: 1; grid-row: 3; margin-top: 2px; }
-.dv.dv-orbit :is(.dv-surface, .dv-water) .dv-place { margin-left: 32px; }
-.dv.dv-orbit :is(.dv-surface, .dv-water) .dv-more { margin-left: 32px; }
-.dv.dv-orbit .dv-surface .dv-leap { width: 590px; margin: -10px auto 0; overflow: visible; } .dv.dv-orbit .dv-leapbox { width: 100%; }
-.dv.dv-orbit .dv-water { margin-top: 8px; }
-.dv.dv-orbit .dv-water .dv-paper.pv-story { width: auto; margin: 0; display: grid; grid-template-columns: 340px 350px; grid-template-rows: auto 1fr; gap: 0 16px; transform: translateX(-10px); align-items: start; }
-.dv.dv-orbit .dv-water .dv-text { display: block; grid-column: 1; grid-row: 1 / span 2; text-align: left; }
-.dv.dv-orbit .dv-water .dv-note { margin-left: 32px; text-wrap: pretty; }
-.dv.dv-orbit .dv-water .dv-swim { grid-column: 2; grid-row: 1; width: 350px; }
-.dv.dv-orbit .dv-water .dv-speed { grid-column: 2; grid-row: 2; width: auto; margin-top: 6px; }
+.dv.dv-wide .dv-air { display: grid; grid-template-columns: 450px 290px; column-gap: 20px; }
+.dv.dv-wide .dv-air .dv-paper.pv-story { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 214px auto; row-gap: 8px; width: auto; margin: 0; }
+.dv.dv-wide .dv-air .nv-pic { order: 0; align-self: end; justify-self: center; }
+.dv.dv-wide .dv-air :is(.dv-name, .dv-note, .dv-src) { text-align: center !important; }
+.dv.dv-wide .dv-lift { width: 380px; }
+.dv.dv-wide .dv-lift video { mix-blend-mode: normal; filter: url(#dv-nowhite); }
+.dv.dv-wide .dv-wake { width: 222px; }
+.dv.dv-wide .dv-sky { transform: translate(-42px, 20px); } /* keeps the whole wake inside the round edge */
+.dv.dv-wide .dv-wake video { max-width: none; }
+.dv.dv-wide .dv-surface .dv-paper.pv-story { display: flex; flex-direction: column; gap: 0; width: auto; margin: 0; }
+.dv.dv-wide .dv-surface { width: 880px; margin-top: 12px; }
+.dv.dv-wide .dv-surface .dv-text { display: grid; grid-template-columns: 240px 1fr; grid-template-rows: auto auto 1fr; column-gap: 30px; justify-items: start; text-align: left; }
+.dv.dv-wide .dv-surface .dv-text p { grid-column: 2; grid-row: 1 / span 3; padding-top: 8px; text-wrap: pretty; }
+.dv.dv-wide .dv-surface .dv-text .dv-more { grid-column: 1; grid-row: 3; margin-top: 2px; }
+.dv.dv-wide :is(.dv-surface, .dv-water) .dv-place { margin-left: 32px; }
+.dv.dv-wide :is(.dv-surface, .dv-water) .dv-more { margin-left: 32px; }
+.dv.dv-wide .dv-surface .dv-leap { width: 590px; margin: -10px auto 0; overflow: visible; } .dv.dv-wide .dv-leapbox { width: 100%; }
+.dv.dv-wide .dv-water { margin-top: 8px; }
+.dv.dv-wide .dv-water .dv-paper.pv-story { width: auto; margin: 0; display: grid; grid-template-columns: 340px 350px; grid-template-rows: auto 1fr; gap: 0 16px; transform: translateX(-10px); align-items: start; }
+.dv.dv-wide .dv-water .dv-text { display: block; grid-column: 1; grid-row: 1 / span 2; text-align: left; }
+.dv.dv-wide .dv-water .dv-note { margin-left: 32px; text-wrap: pretty; }
+.dv.dv-wide .dv-water .dv-swim { grid-column: 2; grid-row: 1; width: 350px; }
+.dv.dv-wide .dv-water .dv-speed { grid-column: 2; grid-row: 2; width: auto; margin-top: 6px; }
 .dv-ball { display: none; }
 .dv-orbit .dv-ball { display: block; position: absolute; left: 0; top: 0; border-radius: 50%; overflow: clip; will-change: transform; }
 .dv-ball-mars { width: 480px; height: 480px; margin: -240px 0 0 -240px; background: url("../images/mars_globe.webp?v=1") 0 0 / 100% 100%; box-shadow: 0 0 46px 2px rgba(226, 150, 90, .4); }
@@ -262,8 +262,45 @@ html[lang="vi"] .nv-vi, html[lang="ko"] .nv-ko { display: inline; }
 .dv-orbit .dv-sea { transform: translateY(var(--half, -280px)); }
 /* Thin air, Sky, Mars: name and words light up together */
 .dv.dv-orbit :is(.dv-thin, .dv-sky, .dv-mars) .dv-text :is(.dv-name, .dv-note, .dv-src), .dv.dv-orbit :is(.dv-thin, .dv-sky, .dv-mars) .dv-text :is(span, a, i) { transition: color .15s; }
-.dv.dv-orbit :is(.dv-thin, .dv-sky, .dv-mars) .dv-text:hover :is(.dv-name, .dv-note, .dv-src, span, a, i) { color: #d10a1f !important; }
-.dv.dv-orbit .dv-mars .dv-text:hover :is(.dv-name, .dv-note, span) { color: #a30012 !important; }
+.dv.dv-orbit :is(.dv-thin, .dv-sky, .dv-mars) .dv-text:is(:hover, .dv-lit) :is(.dv-name, .dv-note, .dv-src, span, a, i) { color: #d10a1f !important; }
+.dv.dv-orbit .dv-mars .dv-text:is(:hover, .dv-lit) :is(.dv-name, .dv-note, span) { color: #a30012 !important; }
+
+/* Topics 2 and 3 light up in the same way: words red, title gold */
+.dv :is(.dv-surface, .dv-water) .dv-text :is(.dv-place, .dv-note, p, span) { transition: color .15s; }
+.dv .dv-zone.dv-surface .dv-text:is(:hover, .dv-lit) :is(.dv-place, .dv-note, p), .dv .dv-zone.dv-surface .dv-text:is(:hover, .dv-lit) :is(.dv-place, .dv-note, p) span { color: #d10a1f !important; }
+.dv .dv-zone.dv-water .dv-text:is(:hover, .dv-lit) :is(.dv-place, .dv-note, p), .dv .dv-zone.dv-water .dv-text:is(:hover, .dv-lit) :is(.dv-place, .dv-note, p) span { color: #a30012 !important; }
+.dv .dv-zone:is(.dv-surface, .dv-water) .dv-paper.pv-story .dv-text:is(:hover, .dv-lit) h3, .dv .dv-zone:is(.dv-surface, .dv-water) .dv-paper.pv-story .dv-text:is(:hover, .dv-lit) h3 span { color: var(--hot) !important; }
+
+/* Phones and tablets: the same turn. The planet in front fills the screen and its words and videos travel inside it;
+   the other planet stays in sight above it. The script sets --cw (width of the column). */
+.dv.dv-small .dv-trail { display: none; }
+.dv.dv-small :is(.dv-group, .dv-globe) { position: absolute; left: 0; top: 0; width: var(--cw); transform-origin: 0 0; will-change: transform; }
+.dv.dv-small .dv-paper.pv-story { display: flex; flex-direction: column; align-items: center; gap: 12px; width: auto; margin: 0; }
+.dv.dv-small .dv-zone.dv-zone .dv-paper.dv-paper .dv-text { display: block; justify-items: normal; order: 1; box-sizing: border-box; width: 100%; margin: 0; padding: 0; text-align: center; }
+.dv.dv-small .dv-text :is(p, .dv-note, .dv-place, .dv-name, .dv-src) { max-width: none; text-align: center !important; line-height: 1.45; text-wrap: pretty; }
+.dv.dv-small .dv-text > a:first-child:not(.dv-more) { display: block; margin: 0; padding: 0; line-height: 0; }
+.dv.dv-small .dv-paper.pv-story .dv-text h3 { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0; text-align: center; }
+.dv.dv-small .dv-paper.pv-story .dv-text h3::before { position: static; font-size: 2.3rem; }
+.dv.dv-small .dv-name { margin-bottom: 4px; }
+.dv.dv-small .dv-more { width: fit-content; margin: 12px auto 0; }
+.dv.dv-small .dv-zone .nv-pic { order: 0; width: 100%; max-width: 480px; margin: 0; padding: 0; }
+.dv.dv-small .dv-mars { margin-top: 16px; }
+.dv.dv-small .dv-lift video { mix-blend-mode: normal; filter: url(#dv-nowhite); }
+.dv.dv-small .dv-zone .nv-pic.dv-wake { width: 72%; max-width: 320px; }
+.dv.dv-small .dv-sky { margin-top: 30px; }
+.dv.dv-small .dv-surface { margin-top: 44px; }
+.dv.dv-small .dv-surface .nv-pic.dv-leap { order: 2; width: calc(100% + 28px); max-width: none; margin: 4px -14px 0; overflow: visible; }
+.dv.dv-small .dv-water { margin-top: 34px; }
+.dv.dv-small .dv-zone .nv-pic.dv-swim { order: 2; }
+.dv.dv-small .dv-speed { max-width: 250px; margin: 0; text-wrap: balance; }
+.dv.dv-small .dv-surface .dv-text .dv-place { width: auto; }
+.dv.dv-small .dv-sea { height: 130%; background: linear-gradient(rgba(122, 216, 222, .94), rgba(92, 196, 210, .95) 45%, rgba(48, 148, 178, .96)); }
+/* iPhone and iPad: the films are multiplied with a plain colour close to the planet behind them */
+@supports (-webkit-touch-callout: none) {
+  .dv.dv-small :is(.dv-lift video, .dv-wake video, .nv-pic.duo video) { filter: none; mix-blend-mode: multiply; }
+  .dv.dv-small :is(.dv-lift, .dv-wake) { isolation: isolate; background: #cde5fb; border-radius: 10px; }
+  .dv.dv-small .duo-one i { isolation: isolate; background: #e9cfa4; }
+}
 
 /* ---------- Papers: a news front page. A wide lead story and seven stories with pictures of one size. ---------- */
 .nw { --line: #d3d7dc; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 30px 32px; margin: 8px 0 56px; }

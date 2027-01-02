@@ -39,16 +39,20 @@
     spots = []; // the path changed: place every robot again
     move();
   }
+  function mark(now) {
+    tabs.forEach(function (tab, i) { tab.classList.toggle('dv-on', i === now); if (i === now) { tab.setAttribute('aria-current', 'true'); } else { tab.removeAttribute('aria-current'); } });
+  }
   function move() {
     waiting = false;
     var q = orbit ? planets() : 0;
+    if (small) { mark(topic); return; }
     if (!shown) { return; }
     var goal = orbit ? Math.max(110, Math.min(height - 24, q * height)) : Math.max(40, Math.min(height - 50, innerHeight * .55 - dv.getBoundingClientRect().top));
     reveal.style.strokeDashoffset = height - Math.max(0, goal - 30);
     // Only the robot of the part being read is bright. The flying robot is yellow on Mars and dark in the air of the Earth.
     var now = goal < surfaceY ? 0 : goal < waterY ? 1 : 2;
     robots.forEach(function (robot, i) { robot.classList.toggle('dv-rest', i !== now); });
-    tabs.forEach(function (tab, i) { tab.classList.toggle('dv-on', i === now); if (i === now) { tab.setAttribute('aria-current', 'true'); } else { tab.removeAttribute('aria-current'); } });
+    mark(now);
     robots[0].classList.toggle('dv-earth', goal > airY);
     // Flying robot, flying fish, fish: each follows the reader inside its own part and waits at the edge of it.
     [[40, surfaceY - 50], [surfaceY + 50, waterY - 50], orbit ? [waterY + 40, floorY - 30] : [waterY + 55, floorY - 50]].forEach(function (part, i) {
@@ -60,7 +64,7 @@
     });
   }
   var still = matchMedia('(prefers-reduced-motion: reduce)');
-  /* Wide screens: one fixed picture. Mars carries everything about Mars, the Earth everything about the Earth. Scrolling turns
+  /* One fixed picture (sizes below: wide screens). Mars carries everything about Mars, the Earth everything about the Earth. Scrolling turns
      them around each other; both stay in sight. If the Earth is taller than the window it then slides up under the reader.
      Real proportion: Mars is 0.53 times as wide as the Earth. The one in front is nearer and therefore drawn larger. */
   var pin = document.createElement('div'); pin.className = 'dv-pin';
@@ -70,8 +74,12 @@
   var mars = ball('mars', ''), earth = ball('earth', '<div class="dv-sea"></div>'), wide = matchMedia('(min-width: 1180px) and (min-height: 540px)');
   var orbit = false, BAR = 56, H = 0, step = 0, L = 0, cx = 0, size = {}, faceMars = dv.querySelector('.dv-group'), faceEarth = dv.querySelector('.dv-globe');
   function stage() {
-    orbit = wide.matches; dv.classList.toggle('dv-orbit', orbit);
+    var root = document.documentElement; VH = root.clientHeight; // does not change when a phone hides its address bar
+    small = !wide.matches && root.clientWidth < 1180 && VH >= 520; orbit = wide.matches || small;
+    dv.classList.toggle('dv-orbit', orbit); dv.classList.toggle('dv-wide', orbit && !small); dv.classList.toggle('dv-small', small);
     if (!orbit) { dv.style.height = pin.style.cssText = faceMars.style.cssText = faceEarth.style.cssText = ''; return; }
+    if (small) { stageSmall(); return; }
+    BAR = 56; faceMars.style.clipPath = faceEarth.style.clipPath = '';
     var w = document.documentElement.clientWidth, left = Math.max(96, Math.min(150, (w - 1080) / 2)), room = w - 62 - left;
     H = innerHeight - BAR; step = innerHeight * .8; cx = left + room / 2;
     var u = Math.min(room / 1200, Math.max(.86, Math.min(1.15, (H - 40) / 1060))), um = Math.min(u * 1.2, (H - 40) / 660);
@@ -83,8 +91,48 @@
     var leap = dv.querySelector('.dv-leap').getBoundingClientRect(), globe = faceEarth.getBoundingClientRect();
     earth.style.setProperty('--half', -680 * (1 - (leap.top + .85 * leap.height - globe.top) / globe.height) - 24 + 'px');
   }
+  /* Phones and tablets: the planet in front is a circle about as tall as the screen. Its contents travel inside it at the speed
+     of the finger and are cut at its round edge; on the Earth the sea rises with them. Between the two, both planets are seen whole. */
+  var small = false, VH = 0, topic = 0, S = {}, PAD = 50;
+  function stageSmall() {
+    var w = document.documentElement.clientWidth, top = Math.round(Math.min(104, w * .24));
+    var bar = document.querySelector('header.site-header'), row = bar && bar.querySelector('.pv-jump'); // the section row closes while reading on
+    BAR = bar ? Math.round(row ? row.getBoundingClientRect().top - bar.getBoundingClientRect().top : bar.offsetHeight) : 0; H = VH - BAR;
+    var D = Math.max(H - top - 12, Math.min(1.5 * w, 700)), cw = Math.min(w - 44, .68 * D, 560);
+    pin.style.top = BAR + 'px'; pin.style.height = H + 'px'; pin.style.setProperty('--cw', cw + 'px');
+    var room = Math.min(D, H - top) - PAD - 72;
+    var far = function (face) { return face.offsetHeight - room; }, at = function (face, name, part) { // place on the sheet, without the scaling
+      var f = face.getBoundingClientRect(), r = dv.querySelector(name).getBoundingClientRect(); return (r.top + part * r.height - f.top) * cw / f.width; };
+    var m = far(faceMars), e = far(faceEarth);
+    S = { w: w, top: top, D: D, cw: cw, m: Math.max(0, m), e: Math.max(0, e), m0: Math.min(0, m) / 2, e0: Math.min(0, e) / 2, line: at(faceEarth, '.dv-leap', .85) };
+    S.t0 = S.m + VH * .15; S.t1 = S.t0 + VH * .9;
+    S.multi = Math.min(S.e, at(faceEarth, '.dv-surface', 0)); S.aqua = Math.min(S.e, at(faceEarth, '.dv-water', 0));
+    dv.style.height = H + S.t1 + S.e + VH * .12 + 'px';
+  }
+  function planetsSmall() {
+    var y = Math.max(0, BAR - dv.getBoundingClientRect().top), w = S.w, D = S.D, R = D / 2, m = ease((y - S.t0) / (S.t1 - S.t0)), f = m * Math.PI, side = Math.sin(f); m = (1 - Math.cos(f)) / 2;
+    var sm = Math.min(S.m, y) + S.m0, se = Math.max(0, Math.min(S.e, y - S.t1)) + S.e0, mid = S.top + R;
+    var way = function (a, half, b) { return a + (b - a) * m + (half - (a + b) / 2) * side; }; // from a to b, passing by half
+    var size = function (a, half, b) { return Math.exp(way(Math.log(a), Math.log(half), Math.log(b))); };
+    var u = Math.min(w, 620);
+    var put = function (b, face, base, x, y, d, s, front) {
+      var k = d / D, c = R - PAD + s; // c: the place on the sheet that lies at the centre of the planet
+      b.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + d / base + ')'; b.style.zIndex = front ? 3 : 1;
+      var seen = Math.max(0, Math.min(1, (front ? Math.abs(m - .5) : 0) * 5 - 1.4));
+      face.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + k + ') translate(' + -S.cw / 2 + 'px,' + -c + 'px)';
+      face.style.clipPath = 'circle(' + (R - 3) + 'px at ' + S.cw / 2 + 'px ' + c + 'px)';
+      face.style.zIndex = front ? 4 : 2; face.style.opacity = seen; face.style.visibility = seen ? 'visible' : 'hidden';
+    };
+    put(mars, faceMars, 480, way(w / 2, w / 2 - .31 * u, w / 2 - .31 * u), way(mid, H * .56, S.top * .72), size(D, .3 * u, .27 * u), sm, m < .5);
+    put(earth, faceEarth, 680, way(w / 2 + .27 * u, w / 2 + .18 * u, w / 2), way(S.top * 1.02, H * .44, mid), size(.46 * u, .56 * u, D), se, m >= .5);
+    mars.firstChild.style.opacity = m; earth.firstChild.style.opacity = 1 - m; earth.lastChild.style.opacity = m;
+    earth.style.setProperty('--half', Math.max(-30, Math.min(700, (PAD - se + S.line) * 680 / D)) - 704 + 'px');
+    topic = m < .5 || se < S.multi - VH * .3 ? 0 : se < (S.multi + S.aqua) / 2 ? 1 : 2;
+    return 0;
+  }
   function ease(v) { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); }
   function planets() { // returns how far the reader is, from 0 to 1
+    if (small) { return planetsSmall(); }
     var y = Math.max(0, BAR - dv.getBoundingClientRect().top), m = ease((y / step - .5) / .9), e = Math.max(0, Math.min(1, (y - 1.5 * step) / L)), slide = ease((e - .05) / .75);
     var f = m * Math.PI, side = Math.sin(f); m = (1 - Math.cos(f)) / 2;
     var mix = function (a, b) { return a + (b - a) * m; };
@@ -100,22 +148,28 @@
     earth.lastChild.style.opacity = m;
     return e > 0 ? .45 + .55 * e : .45 * Math.min(1, y / (1.5 * step));
   }
-  function go(e, smooth) { scrollTo({ top: dv.getBoundingClientRect().top + scrollY - BAR + (e < 0 ? 0 : 1.5 * step + e * L), behavior: smooth && !still.matches ? 'smooth' : 'auto' }); }
+  function go(e, smooth) { scrollTo({ top: dv.getBoundingClientRect().top + scrollY - BAR + (e < 0 ? 0 : small ? S.t1 + (e < .5 ? S.multi : S.aqua) : 1.5 * step + e * L), behavior: smooth && !still.matches ? 'smooth' : 'auto' }); }
   function hash() { var i = { '#topic-aerial': -1, '#topic-multimodal': .45, '#topic-aquatic': .9 }[location.hash]; if (orbit && i !== undefined) { go(i); } }
   // A tab brings the middle of its topic to the robot's height (the first one: its beginning).
   tabs.forEach(function (tab, i) {
     tab.addEventListener('click', function (e) {
+      if (orbit) { e.preventDefault(); go([-1, .45, .9][i], true); return; }
       if (!shown) { return; }
       e.preventDefault();
-      if (orbit) { go([-1, .45, .9][i], true); return; }
       var middle = [innerHeight * .55 - 95, (surfaceY + waterY) / 2, (waterY + floorY) / 2][i];
       scrollTo({ top: dv.getBoundingClientRect().top + scrollY + middle - innerHeight * .55, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     });
   });
+  // A finger lights up the words it touches, as the pointer does.
+  addEventListener('touchstart', function (e) {
+    var text = e.target.closest && e.target.closest('.dv-text');
+    dv.querySelectorAll('.dv-lit').forEach(function (x) { if (x !== text) { x.classList.remove('dv-lit'); } });
+    if (text && dv.contains(text)) { text.classList.add('dv-lit'); }
+  }, { passive: true });
   function queue() { if (!waiting) { waiting = true; requestAnimationFrame(move); } }
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', build); addEventListener('load', function () { build(); hash(); }); addEventListener('hashchange', hash);
-  new ResizeObserver(build).observe(dv);
+  var watch = new ResizeObserver(build); [dv, faceMars, faceEarth].forEach(function (x) { watch.observe(x); });
   new MutationObserver(function () { setTimeout(build, 50); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   build();
 })();
