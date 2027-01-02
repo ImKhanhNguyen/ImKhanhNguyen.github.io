@@ -1,42 +1,12 @@
-// Light/dark theme toggle. Loaded in <head> so the saved theme applies before the page paints.
+// The website has one (light) look. Forget a dark choice saved by an earlier version, and make the box for the top buttons.
 (() => {
-    const root = document.documentElement;
-    const key = 'narom-theme';
-
-    try {
-        if (localStorage.getItem(key) === 'dark') root.setAttribute('data-theme', 'dark');
-    } catch (error) { /* storage blocked: stay in light mode */ }
+    try { localStorage.removeItem('narom-theme'); } catch (error) { /* storage blocked */ }
 
     document.addEventListener('DOMContentLoaded', () => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'theme-toggle';
-
-        const render = () => {
-            const dark = root.getAttribute('data-theme') === 'dark';
-            // drawn icons: a filled crescent for dark mode, a sun with rays for light mode
-            button.innerHTML = dark
-                ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1"/></g></svg>'
-                : '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 14.8A9.5 9.5 0 0 1 9.2 3a9.5 9.5 0 1 0 11.8 11.8z"/></svg>';
-            button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
-            button.setAttribute('aria-label', button.title);
-        };
-
-        button.addEventListener('click', () => {
-            const dark = root.getAttribute('data-theme') !== 'dark';
-            if (dark) root.setAttribute('data-theme', 'dark');
-            else root.removeAttribute('data-theme');
-            try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (error) { /* ignore */ }
-            render();
-        });
-
-        render();
-        (document.querySelector('.header-tools') || (() => {
-            const box = document.createElement('div');
-            box.className = 'header-tools';
-            (document.querySelector('.custom-background > nav') || document.querySelector('.custom-background .bottom-meta') || document.body).appendChild(box);
-            return box;
-        })()).appendChild(button);
+        if (document.querySelector('.header-tools')) return;
+        const box = document.createElement('div');
+        box.className = 'header-tools';
+        (document.querySelector('.custom-background > nav') || document.querySelector('.custom-background .bottom-meta') || document.body).appendChild(box);
     });
 })();
 
@@ -208,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
     new MutationObserver(later).observe(bio, { childList: true, subtree: true }); // language change
 });
 
-// Keep the language and theme buttons at the top, in the banner, on every screen size.
+// Keep the language and search buttons at the top, in the banner, on every screen size.
 document.addEventListener('DOMContentLoaded', () => {
     const banner = document.querySelector('.custom-background');
     const tools = banner && banner.querySelector('.header-tools');
@@ -221,7 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const banner = document.querySelector('.custom-background');
     if (!banner) return;
     const menu = [
-        ['HOME', 'index.html', [['About', '#about'], ['Publication statistics', '#statistics'], ['Biography', '#biography'], ['Research', '#research'], ['Papers', '#papers'], ['Awards', '#awards'], ['This year\u2019s news', '#more']]],
+        ['HOME', 'index.html', [['About', '#about'], ['Publication statistics', '#statistics'], ['Biography', '#biography'], ['Research', '#research'], ['Papers', '#papers'], ['Awards', '#awards'], ['Milestones', '#more']]],
         ['RESEARCH', 'index_research.html', [['Aerial Robotics', '#aerial'], ['Aquatic Robotics', '#aquatic'], ['Multi-modal Robots', '#multimodal'], ['Research projects', '#projects']]],
         ['PUBLICATIONS', 'index_publications.html', [['Journals', '#journal-publications-list'], ['Conferences', '#conference-publications-list']]],
         ['NEWS', 'index_news.html', [['Papers', '#papers'], ['Awards', '#awards'], ['More news', '#more']]],

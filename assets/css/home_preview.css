@@ -1,0 +1,107 @@
+/* Preview of calmer Papers and Awards sections (index_preview.html only). */
+.nv-papers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 48px 36px; margin: 8px 0 56px; }
+.nv-card { grid-column: span 2; min-width: 0; }
+.nv-card .pv-meta, .nv-card .pv-meta span, .nv-card summary { font-family: 'Roboto', Arial, sans-serif; }
+.nv-card.nv-lead { grid-column: span 3; }
+
+/* Every picture sits in the same frame. --x/--y: top-left corner of the crop, --w: its width (fractions of the image). */
+.nv-pic { display: block; position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; padding: 0; margin: 0; border: 1px solid #e6e8eb; border-radius: 6px; background: #fff; cursor: zoom-in; }
+.nv-pic:focus-visible { outline: 2px solid #750014; outline-offset: 3px; }
+.nv-pic img, .nv-pic video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; background: #fff; }
+.nv-pic img.nv-crop { inset: 0 auto auto 0; width: calc(100% / var(--w)); height: auto; transform: translate(calc(var(--x) * -100%), calc(var(--y) * -100%)); }
+
+.nv-card h3 { margin: 14px 0 6px; font-size: 1rem; line-height: 1.35; font-weight: 700; color: #111; }
+.nv-lead h3 { font-size: 1.2rem; }
+.nv-papers a, .nv-awards a { color: inherit; text-decoration: none; }
+.nv-papers a:hover h3, .nv-awards a:hover h3 { color: #dc0f31; }
+.nv-card .pv-meta { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 0; font-size: .78rem; color: #6b7280; }
+.nv-card .pv-meta .pv-date, .nv-card .pv-meta .pv-cat { color: inherit; border: 0; margin: 0; padding: 0; }
+.nv-card .pv-meta .pv-rk { flex-basis: 100%; margin: 0; padding: 0; border: 0; color: #750014; font-weight: 700; }
+.nv-card details { margin-top: 8px; font-size: .88rem; }
+.nv-card summary { width: max-content; cursor: pointer; color: #4b5563; font-size: .82rem; }
+.nv-card summary:hover { color: #dc0f31; }
+.nv-card details p { margin: 6px 0 0; line-height: 1.5; color: #444; }
+.nv-vi, .nv-ko, html[lang="vi"] .nv-en, html[lang="ko"] .nv-en { display: none; }
+html[lang="vi"] .nv-vi, html[lang="ko"] .nv-ko { display: inline; }
+
+.nv-awards { margin: 4px 0 0; padding: 0; list-style: none; }
+.nv-awards li { display: grid; grid-template-columns: 120px minmax(0, 1fr) 90px; gap: 24px; align-items: center; margin: 0; padding: 16px 0; }
+.nv-awards li + li { border-top: 1px solid #d5dbe3; }
+.nv-awards .nv-pic { aspect-ratio: 4 / 3; border: 0; border-radius: 4px; background: transparent; }
+.nv-awards .nv-pic img { background: transparent; }
+.nv-awards h3 { margin: 0; font-size: 1.02rem; line-height: 1.35; font-weight: 700; color: #111; }
+.nv-awards p { margin: 4px 0 0; font-size: .86rem; line-height: 1.45; color: #555; }
+.nv-awards .pv-date { font-size: .8rem; color: #6b7280; text-align: right; white-space: nowrap; }
+
+.nv-zoom { max-width: 94vw; max-height: 96vh; padding: 0; border: 0; border-radius: 6px; background: #fff; overflow: hidden; }
+.nv-zoom::backdrop { background: rgba(0, 0, 0, .75); }
+.nv-zoom img, .nv-zoom video { display: block; margin: 0 auto; max-width: 94vw; max-height: calc(96vh - 104px); width: auto; height: auto; }
+.nv-top { display: flex; justify-content: flex-end; height: 48px; }
+.nv-zoom button { font-family: Roboto, Arial, sans-serif; cursor: pointer; }
+.nv-x { width: 48px; height: 48px; padding: 0; border: 0; background: transparent; color: #111; font-size: 30px; line-height: 1; }
+.nv-x:hover { background: #dc0f31; color: #fff; }
+.nv-pick { display: flex; justify-content: center; gap: 8px; padding: 8px; }
+.nv-pick[hidden] { display: none; }
+.nv-pick button { min-height: 40px; padding: 0 16px; border: 1px solid #c5ccd6; border-radius: 4px; background: #fff; color: #333; font-size: 14px; }
+.nv-pick button[aria-pressed="true"] { border-color: #111; background: #111; color: #fff; }
+
+html[data-theme="dark"] .nv-pic { border-color: #3a4656; }
+html[data-theme="dark"] .nv-card h3, html[data-theme="dark"] .nv-awards h3 { color: #f1f1f1; }
+html[data-theme="dark"] .nv-card details p, html[data-theme="dark"] .nv-awards p, html[data-theme="dark"] .nv-card summary { color: #b7c0cb; }
+html[data-theme="dark"] .nv-card .pv-meta, html[data-theme="dark"] .nv-awards .pv-date { color: #9aa5b1; }
+html[data-theme="dark"] .nv-card .pv-meta .pv-rk, html[data-theme="dark"] .nv-papers a:hover h3, html[data-theme="dark"] .nv-awards a:hover h3 { color: #5fd0c5; }
+html[data-theme="dark"] .nv-awards li + li { border-color: #45536a; }
+
+@media (max-width: 800px) { .nv-papers { gap: 36px 24px; } .nv-card, .nv-card.nv-lead { grid-column: span 3; } }
+@media (max-width: 560px) {
+  .nv-card, .nv-card.nv-lead { grid-column: 1 / -1; }
+  .nv-awards li { grid-template-columns: 84px minmax(0, 1fr); gap: 4px 16px; align-items: start; }
+  .nv-awards .nv-pic { grid-row: span 2; }
+  .nv-awards .pv-date { text-align: left; }
+}
+
+/* Papers as a quiet list: small picture on the left, text on the right. */
+.nv-papers { display: block; margin: 4px 0 48px; }
+.nv-card, .nv-card.nv-lead { display: grid; grid-template-columns: 208px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 28px; padding: 22px 0; }
+.nv-card + .nv-card { border-top: 1px solid #e6e8eb; }
+.nv-card > .nv-pic { grid-row: 1 / span 3; align-self: start; }
+.nv-card > :not(.nv-pic) { grid-column: 2; }
+.nv-card h3, .nv-lead h3 { margin: 2px 0 6px; font-size: 1.08rem; }
+.nv-card .pv-meta { font-size: .82rem; gap: 2px 14px; }
+.nv-card .pv-meta .pv-rk { flex-basis: auto; }
+.nv-card details p { max-width: 75ch; }
+html[data-theme="dark"] .nv-card + .nv-card { border-color: #3a4656; }
+@media (max-width: 560px) {
+  .nv-card, .nv-card.nv-lead { grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; padding: 18px 0; }
+  .nv-card h3, .nv-lead h3 { font-size: .98rem; }
+}
+/* The picture sits outside the text flow, so its height never stretches the lines of text. */
+.nv-card, .nv-card.nv-lead { display: block; position: relative; box-sizing: border-box; min-height: 174px; padding: 22px 0 22px 236px; }
+.nv-card > .nv-pic { position: absolute; left: 0; top: 22px; width: 208px; }
+.nv-card > a { display: block; margin: 0; padding: 0; }
+@media (max-width: 560px) {
+  .nv-card, .nv-card.nv-lead { min-height: 106px; padding: 18px 0 18px 128px; }
+  .nv-card > .nv-pic { top: 18px; width: 112px; }
+}
+/* Abstract always visible. */
+.nv-card > p { margin: 8px 0 0; max-width: 80ch; font-size: .9rem; line-height: 1.5; color: #444; }
+html[data-theme="dark"] .nv-card > p { color: #b7c0cb; }
+.nv-card .nv-pic img { object-fit: cover; }
+
+/* Larger pictures; a card may hold a looping video instead of an image. */
+.nv-card .nv-pic video { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 801px) {
+  .nv-card, .nv-card.nv-lead { min-height: 236px; padding-left: 332px; }
+  .nv-card > .nv-pic { width: 300px; }
+}
+/* A long, slim picture (KUFish-II) gets a wider frame. */
+.nv-wide > .nv-pic { aspect-ratio: 400 / 188; }
+@media (min-width: 801px) {
+  .nv-card.nv-lead.nv-wide { padding-left: 432px; }
+  .nv-wide > .nv-pic { width: 400px; }
+}
+/* Keep the viewer open at a steady size while a large picture loads. */
+.nv-stage { display: grid; place-items: center; min-width: min(80vw, 480px); min-height: 40vh; }
+/* Side-by-side Earth/Mars video: show only the Mars half, without its title bar. */
+.nv-card > .nv-pic { overflow: hidden; }
+.nv-card .nv-pic video.nv-right { position: absolute; left: -100%; top: -39.5%; width: 200%; max-width: none; height: auto; }

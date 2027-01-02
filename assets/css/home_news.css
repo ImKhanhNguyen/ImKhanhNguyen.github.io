@@ -1,0 +1,350 @@
+/* Main page: Research (one descent from Mars to under water), Papers (a news front page), Awards, and the picture viewer. */
+.nv-pic { display: block; position: relative; width: 100%; padding: 0; margin: 0; border: 0; background: transparent; cursor: zoom-in; }
+.nv-pic:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+.nv-vi, .nv-ko, html[lang="vi"] .nv-en, html[lang="ko"] .nv-en { display: none; }
+html[lang="vi"] .nv-vi, html[lang="ko"] .nv-ko { display: inline; }
+
+/* ---------- Research: the scene. It keeps its own colours in the light and dark themes. ---------- */
+.dv { position: relative; padding-bottom: 56px; margin: 14px calc(50% - 50vw) 64px; overflow: clip; background: #060b16; --ink: #0c2036; --pw: 410px; --sea: 62px; color: var(--ink); }
+.dv-zone { position: relative; padding: 84px 0; }
+/* Aerial Robotics is the parent of three places of equal rank: Mars, thin air, sky. */
+.dv-group { position: relative; }
+.dv-aerial { --ink: #eef4ff; --on-ink: #0b1426; color: var(--ink); padding: 36px 0 40px; }
+.dv-paper.dv-intro.pv-story { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.dv-mars { --ink: #2b0f05; color: var(--ink); padding: 62px 0 66px; border-radius: 50% / 84px; /* colours of NASA photo PIA25970 */ background: url("../images/mars_hills.svg?v=1") 50% 100% / 100% 62% no-repeat, linear-gradient(#dcbd8d, #ebd4aa 45%, #f1e0bd 80%, #9a7751 80%); box-shadow: 0 0 60px 4px rgba(226, 186, 130, .45); }
+.dv::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(1.5px 1.5px at 12% 30%, #fff, transparent), radial-gradient(1px 1px at 27% 74%, #fff, transparent), radial-gradient(1.5px 1.5px at 44% 22%, #cfe0ff, transparent),
+  radial-gradient(1px 1px at 58% 84%, #fff, transparent), radial-gradient(2px 2px at 71% 26%, #fff, transparent), radial-gradient(1px 1px at 83% 58%, #ffe3c8, transparent),
+  radial-gradient(1.5px 1.5px at 94% 36%, #fff, transparent), radial-gradient(1px 1px at 5% 66%, #fff, transparent); background-size: 100% 620px; }
+/* The Earth: thin air and sky, then the surface, then the water. Round at the top and at the bottom like Mars, with space between the two planets. */
+.dv-air { position: relative; margin-top: 84px; border-radius: 50% 50% 0 0 / 84px 84px 0 0; background: linear-gradient(#f4fbff, #fbfeff 20%, #e4f3fe 50%, #b7dbfa 75%); box-shadow: 0 0 60px 6px rgba(150, 210, 255, .6); }
+.dv-thin { padding: 62px 0 20px; }
+.dv-sky { padding: 24px 0 36px; }
+.dv-surface { padding: 20px 0 0; background: #b7dbfa; }
+.dv-surface::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--sea); background: linear-gradient(#86c0e5 24px, #92c8ea); }
+/* One row of low breaking waves with foam. */
+.dv-water::before { content: ""; position: absolute; left: -155px; right: 0; top: calc(-15px - var(--sea)); height: 22px; background: url("../images/wave_front.svg?v=1") 0 0 / 155px 22px repeat-x; pointer-events: none; animation: dv-wave 6s linear infinite; }
+@keyframes dv-wave { 25% { transform: translate(39px, -1px); } 50% { transform: translate(77px, 0); } 75% { transform: translate(116px, -1px); } to { transform: translate(155px, 0); } }
+.dv-water { padding: 6px 0 72px; border-radius: 0 0 50% 50% / 0 0 84px 84px; background: linear-gradient(#92c8ea, #79bbdf 45%, #5aa5cf calc(100% - 90px), #2a72a0); box-shadow: 0 24px 50px -14px rgba(110, 185, 240, .6); }
+
+.dv-paper.pv-story { display: grid; grid-template-columns: var(--pw) minmax(0, 1fr); gap: 0 72px; align-items: center; width: min(1080px, calc(100% - 40px)); margin: 0 auto; color: inherit !important; }
+.dv-paper + .dv-paper { margin-top: 76px; }
+.dv-paper.dv-flip { grid-template-columns: minmax(0, 1fr) var(--pw); }
+.dv-flip > .nv-pic { order: 2; }
+.dv-name { margin: 0 0 8px; font: 700 1.1rem/1.32 Roboto, Arial, sans-serif; }
+.dv .dv-paper.pv-story .dv-text a { color: inherit; text-decoration: none; }
+/* Topic titles look like "Milestones": a big light number, then a small bold title; both change colour under the pointer. */
+.dv .dv-text { --hot: #b3001f; position: relative; padding-left: 44px; }
+.dv .dv-aerial .dv-text { --hot: #f0c75e; }
+.dv .dv-paper.pv-story .dv-text h3 { position: relative; margin: 0 0 6px; font: 700 1.25rem/1.32 Roboto, Arial, sans-serif; text-decoration: none; transition: color .15s ease; }
+.dv-place { margin: 0 0 10px; font: 400 1rem/1.4 Roboto, Arial, sans-serif; }
+.dv-note { text-wrap: pretty; max-width: 62ch; font: 400 1rem/1.55 Roboto, Arial, sans-serif; }
+.dv .dv-more { display: inline-block; margin-top: 16px; padding: 11px 22px; border-radius: 99px; background: var(--ink); }
+.dv .dv-zone .dv-more .pv-feature-btn { all: unset; cursor: pointer; font: 700 .9rem/1.2 Roboto, Arial, sans-serif; color: var(--on-ink, #fff) !important; }
+.dv .dv-more:hover { background: #750014; }
+.dv .dv-zone .dv-more:hover .pv-feature-btn { color: #fff !important; }
+.dv .dv-zone .dv-paper.pv-story .dv-text a:hover h3, .dv .dv-zone .dv-paper.pv-story .dv-text a:focus-visible h3 { color: var(--hot) !important; }
+.dv .dv-paper.pv-story .dv-text p { margin: 0; max-width: 58ch; font-size: 1rem; line-height: 1.55; color: inherit; }
+
+.dv .dv-zone .dv-name, .dv .dv-zone .dv-text, .dv .dv-zone .dv-text :is(h3, p, a, div, span) { color: var(--ink) !important; }
+
+/* Pictures: no frames. Cut-outs float; photographs dissolve at their edges. */
+.dv .nv-pic img, .dv .nv-pic video { position: static; display: block; width: 100%; max-width: none; height: auto; aspect-ratio: auto; border: 0; background: transparent; }
+/* The robots of the illustration stand on the moving water line, across the whole column. */
+.dv-surface .dv-paper.pv-story { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+.dv-surface .dv-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; column-gap: 72px; justify-items: start; }
+.dv-surface .dv-text > a:first-child, .dv-water .dv-text > a:first-child { display: block; margin: 0; padding: 0; line-height: 0; }
+.dv-surface .dv-text > p, .dv-surface .dv-text > .dv-more { grid-column: 2; }
+.dv-surface .dv-text > p { grid-row: 1 / span 2; }
+.dv-surface .dv-text > .dv-place { grid-column: 1; grid-row: 2; }
+.dv-surface .nv-pic { order: 2; width: 100%; z-index: 1; overflow: hidden; margin: -14px 0 0; padding-bottom: calc(var(--sea) - 3px); }
+
+/* Earth and Mars flights: each half of the video is cut close to its plot box; the whole video opens on click. */
+.nv-pic.duo { display: flex; gap: 8px; align-items: center; box-sizing: border-box; padding: 12px 10px 14px; border-radius: 8px; background: #fff; }
+.duo-one { flex: 1; min-width: 0; }
+.duo-one b { display: block; margin: 0 0 4px; text-align: center; font: 700 15px/1.2 Roboto, Arial, sans-serif; color: #222; }
+.duo-one i { display: block; position: relative; overflow: hidden; aspect-ratio: 556 / 448; }
+.nv-pic.duo video { position: absolute; left: -15.1%; top: -37.05%; width: 251.8%; height: auto; max-width: none; aspect-ratio: auto; object-fit: fill; background: transparent; filter: brightness(1.02); }
+.nv-pic.duo .duo-mars video { left: -141%; }
+/* On Mars each plot stands on a plain rectangle a little lighter than the sand behind it. */
+.dv .nv-pic.duo { gap: 14px; padding: 0; border-radius: 0; background: transparent; }
+.dv .duo-one b { margin-bottom: 6px; }
+.dv .duo-one i { background: none; -webkit-mask: linear-gradient(transparent, #000 22%); mask: linear-gradient(transparent, #000 22%); }
+.dv .dv-wake video { filter: url(#dv-nowhite); } /* white removed, colours untouched (filters are in index.html) */
+.dv .nv-pic.duo video { filter: url(#dv-nowhite2); }
+.dv .duo-one b { color: #2b0f05; }
+
+/* Swimming test: the video's own top strip is cut off. */
+.dv-swim { overflow: hidden; aspect-ratio: 948 / 428; border-radius: 6px; }
+.dv .dv-swim video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dv-speed { order: 3; text-align: center; font: 400 .85rem/1.4 Roboto, Arial, sans-serif; color: var(--ink); }
+/* flying fish: the tails turn about their joints as in "Video-Body angle = 60deg.mp4" */
+.dv-leapbox { position: relative; display: block; }
+.dv .dv-leap .dv-beat { position: absolute; height: auto; max-width: none; animation: 1s linear infinite; }
+.dv .dv-leap .dv-beat1 { left: 6.942%; top: 72.924%; width: 7.190%; transform-origin: 94.3% 10.0%; animation-name: dv-beat1; }
+@keyframes dv-beat1 { 0.00% { transform: matrix(1.000, -0.000, -0.000, 1.000, 0, 0); } 8.33% { transform: matrix(0.789, -0.030, 0.154, 1.022, 0, 0); } 16.67% { transform: matrix(0.614, -0.031, 0.281, 1.023, 0, 0); } 25.00% { transform: matrix(0.547, -0.027, 0.330, 1.020, 0, 0); } 33.33% { transform: matrix(0.614, -0.031, 0.281, 1.023, 0, 0); } 41.67% { transform: matrix(0.789, -0.030, 0.154, 1.022, 0, 0); } 50.00% { transform: matrix(1.000, -0.000, 0.000, 1.000, 0, 0); } 58.33% { transform: matrix(1.166, 0.062, -0.121, 0.955, 0, 0); } 66.67% { transform: matrix(1.252, 0.125, -0.184, 0.909, 0, 0); } 75.00% { transform: matrix(1.275, 0.151, -0.201, 0.890, 0, 0); } 83.33% { transform: matrix(1.252, 0.125, -0.184, 0.909, 0, 0); } 91.67% { transform: matrix(1.166, 0.062, -0.121, 0.955, 0, 0); } 100.00% { transform: matrix(1.000, -0.000, -0.000, 1.000, 0, 0); } }
+.dv .dv-leap .dv-beat2 { left: 39.174%; top: 67.870%; width: 6.860%; transform-origin: 94.0% 8.3%; animation-name: dv-beat2; }
+@keyframes dv-beat2 { 0.00% { transform: matrix(1.000, -0.000, -0.000, 1.000, 0, 0); } 8.33% { transform: matrix(0.786, -0.029, 0.149, 1.020, 0, 0); } 16.67% { transform: matrix(0.611, -0.025, 0.270, 1.017, 0, 0); } 25.00% { transform: matrix(0.545, -0.018, 0.317, 1.012, 0, 0); } 33.33% { transform: matrix(0.611, -0.025, 0.270, 1.017, 0, 0); } 41.67% { transform: matrix(0.786, -0.029, 0.149, 1.020, 0, 0); } 50.00% { transform: matrix(1.000, -0.000, 0.000, 1.000, 0, 0); } 58.33% { transform: matrix(1.172, 0.066, -0.119, 0.954, 0, 0); } 66.67% { transform: matrix(1.263, 0.135, -0.183, 0.906, 0, 0); } 75.00% { transform: matrix(1.289, 0.164, -0.201, 0.886, 0, 0); } 83.33% { transform: matrix(1.263, 0.135, -0.183, 0.906, 0, 0); } 91.67% { transform: matrix(1.172, 0.066, -0.119, 0.954, 0, 0); } 100.00% { transform: matrix(1.000, -0.000, -0.000, 1.000, 0, 0); } }
+.dv .dv-leap .dv-beat3 { left: 69.752%; top: 63.177%; width: 6.529%; transform-origin: 96.2% 80.3%; animation-name: dv-beat3; }
+@keyframes dv-beat3 { 0.00% { transform: matrix(1.000, 0.000, 0.000, 1.000, 0, 0); } 8.33% { transform: matrix(0.829, 0.192, -0.041, 1.046, 0, 0); } 16.67% { transform: matrix(0.670, 0.311, -0.078, 1.074, 0, 0); } 25.00% { transform: matrix(0.606, 0.349, -0.093, 1.083, 0, 0); } 33.33% { transform: matrix(0.670, 0.311, -0.078, 1.074, 0, 0); } 41.67% { transform: matrix(0.829, 0.192, -0.041, 1.046, 0, 0); } 50.00% { transform: matrix(1.000, 0.000, 0.000, 1.000, 0, 0); } 58.33% { transform: matrix(1.108, -0.214, 0.026, 0.949, 0, 0); } 66.67% { transform: matrix(1.143, -0.377, 0.034, 0.911, 0, 0); } 75.00% { transform: matrix(1.146, -0.436, 0.035, 0.897, 0, 0); } 83.33% { transform: matrix(1.143, -0.377, 0.034, 0.911, 0, 0); } 91.67% { transform: matrix(1.108, -0.214, 0.026, 0.949, 0, 0); } 100.00% { transform: matrix(1.000, -0.000, 0.000, 1.000, 0, 0); } }
+
+/* Takeoff at three air densities: the white wall of the film becomes the pale air of the page. */
+@media (min-width: 761px) {
+  .dv-mars .dv-paper.pv-story { --pw: min(480px, 40vw); }
+  .dv-thin .dv-paper.pv-story { --pw: min(540px, 40vw); }
+  .dv-water .dv-paper.pv-story { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+  .dv-water .dv-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); grid-template-rows: auto auto 1fr; column-gap: 48px; justify-items: start; }
+  .dv .dv-water .dv-text h3 { margin-bottom: 0; }
+  .dv-water .dv-text > .dv-note { grid-column: 2; grid-row: 1 / span 3; }
+  .dv-water .dv-text > .dv-more { grid-column: 1; margin-top: 4px; }
+  .dv-water .dv-paper > .nv-pic { order: 2; width: min(620px, 100%); margin: 0 auto; }
+  .dv-surface .dv-text { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+  .dv .dv-surface .dv-text > p { max-width: none; grid-row: 1 / span 3; }
+  .dv-surface .dv-text > .dv-more { grid-column: 1; grid-row: 3; margin-top: 4px; }
+  .dv-surface .nv-pic { width: 66%; margin: -8px 0 0 28%; }
+}
+/* Thin air and sky side by side: picture above, words below. */
+@media (min-width: 1000px) {
+  .dv-air { background: linear-gradient(rgba(183, 219, 250, 0) 55%, #b7dbfa), linear-gradient(90deg, #fbfeff 38%, #b4dcfa 78%); display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; padding: 0 max(20px, 50% - 540px); }
+  .dv-air .dv-zone { padding: 46px 0 14px; }
+  .dv-air .dv-thin { padding-left: 44px; }
+  .dv-air .dv-paper.pv-story { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 250px auto; row-gap: 14px; align-items: start; width: auto; margin: 0; }
+  .dv-air .dv-paper > .nv-pic { order: 0; align-self: end; max-width: 460px; }
+  .dv-air .dv-sky .dv-paper > .nv-pic { max-width: 392px; }
+  .dv .dv-air .dv-text { padding-left: 0; }
+}
+@media (min-width: 1000px) and (max-width: 1320px) { .dv-air { padding: 0 30px 0 120px; } }
+.dv-lift { color: var(--ink); text-align: center; font: 400 .9rem/1.3 Roboto, Arial, sans-serif; }
+.dv-lift-h { display: block; margin-bottom: 2px; font-size: .75rem; }
+.dv-lift-l { display: grid; grid-template-columns: repeat(3, 1fr); }
+.dv-lift-l { font-size: .75rem; }
+.dv-lift-l b { font-weight: 700; }
+.dv .dv-lift video { mix-blend-mode: multiply; }
+.dv .dv-wake video { max-width: 340px; -webkit-mask: linear-gradient(#000 88%, transparent); mask: linear-gradient(#000 88%, transparent); }
+.dv-src { margin-top: 10px; font: 400 .85rem/1.4 Roboto, Arial, sans-serif; }
+.dv .dv-thin .dv-paper .dv-src a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Topics are numbered like "Milestones". */
+.dv .dv-paper.pv-story .dv-text h3::before { position: absolute; left: -44px; top: .02rem; /* top of the digit = top of the capitals */ font-size: 2.6rem; line-height: 1; font-weight: 300; opacity: .7; }
+.dv .dv-globe .dv-text { --hot: #8a5a00; }
+.dv.dv-orbit .dv-aerial .dv-text { --hot: #fff0a8; }
+.dv .dv-air .dv-text:hover :is(.dv-name, .dv-note, .dv-name span, .dv-note span) { color: #d10a1f !important; }
+.dv .dv-text a:hover h3::before { opacity: 1; }
+.dv .dv-aerial .dv-text h3::before { content: "1"; }
+.dv .dv-surface .dv-text h3::before { content: "2"; }
+.dv .dv-water .dv-text h3::before { content: "3"; }
+
+/* Three tabs, one behind the other, at the right edge. The tab of the topic being read comes to the front. */
+.dv-tabs { position: absolute; z-index: 3; right: 0; top: 0; bottom: 0; pointer-events: none; }
+.dv-tabs > div { position: sticky; top: max(110px, 50vh - 130px); display: flex; flex-direction: column; align-items: flex-end; padding: 24px 0; }
+.dv-tabs a { --tab: #10182b; --on: #fff; position: relative; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; width: 38px; margin: 0 !important; padding: 13px 0 23px; border-radius: 12px 0 0 12px; background: var(--tab); color: var(--on) !important; font: 700 .86rem/1.1 Roboto, Arial, sans-serif; text-decoration: none; pointer-events: auto; box-shadow: -2px 2px 8px rgba(5, 15, 35, .35); transition: width .4s ease-out; }
+.dv-tabs a + a { margin-top: -14px !important; }
+.dv-tabs a:nth-child(1) { z-index: 3; } .dv-tabs a:nth-child(2) { --tab: #ffd92e; --on: #14233a; z-index: 2; } .dv-tabs a:nth-child(3) { --tab: #0b5d86; z-index: 1; }
+.dv-tabs a:nth-child(n+2) { padding-top: 25px; }
+.dv-tabs b { font: 300 1.35rem/1 Roboto, Arial, sans-serif; }
+/* a closed tab shows its number only; the open one (or the one under the pointer) shows its name */
+.dv-tabs a > span { writing-mode: vertical-rl; white-space: nowrap; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .4s ease-out, opacity .3s; }
+.dv-tabs a.dv-on > span, .dv-tabs a:hover > span, .dv-tabs a:focus-visible > span { max-height: 200px; padding-top: 10px; opacity: 1; }
+.dv-tabs a:hover { width: 46px; }
+.dv-tabs a.dv-on { z-index: 4; width: 54px; }
+.dv-tabs a.dv-on b { font-size: 2rem; }
+.dv-tabs a.dv-on > span { font-size: 1rem; }
+.dv-tabs a:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+@media (max-width: 1320px) { .dv-tabs a { width: 26px; } .dv-tabs a > span { display: none; } .dv-tabs a.dv-on { width: 30px; } .dv-tabs a.dv-on b { font-size: 1.5rem; } }
+@media (max-width: 760px) { .dv-tabs { display: none; } }
+
+/* Flight path and the robot that follows the reader down the page. */
+.dv-trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.dv-trail .dv-dots { fill: none; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0 13; }
+.dv-trail .dv-ahead { opacity: .22; }
+.dv-wing { transform-box: fill-box; animation: dv-flap .16s ease-in-out infinite alternate; }
+.dv-wing-l { transform-origin: 100% 60%; }
+.dv-wing-r { transform-origin: 0 60%; }
+@keyframes dv-flap { from { transform: scaleY(1.15) rotate(0); } to { transform: scaleY(.3) rotate(0); } }
+.dv-tail { transform-box: fill-box; transform-origin: 100% 50%; animation: dv-beat .35s ease-in-out infinite alternate; }
+@keyframes dv-beat { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+/* Three robots, one for each topic. Each waits in its own part of the scene, still flapping or beating its tail. */
+.dv-robot > g { transition: transform .35s ease-out; }
+.dv-up > g { transform: rotate(180deg); }
+.dv-robot { transition: opacity .5s; }
+.dv-rest { opacity: .28; }
+.dv-bug * { transition: fill .5s, stroke .5s; }
+.dv-earth .dv-bug [fill="#ffd92e"], .dv-earth .dv-bug [fill="#e0452b"] { fill: #18222e; }
+.dv-earth .dv-bug [stroke="#ffd92e"] { stroke: #18222e; }
+.dv-earth .dv-bug [stroke="#e0452b"] { stroke: #8fd0ff; }
+.dv-fin { transform-box: fill-box; transform-origin: 50% 100%; animation: dv-fin .24s ease-in-out infinite alternate; }
+@keyframes dv-fin { from { transform: scaleY(1.05); } to { transform: scaleY(.35); } }
+
+@media (min-width: 761px) and (max-width: 1320px) { .dv-paper.pv-story { width: calc(100% - 150px); margin-left: 120px; } }
+@media (min-width: 761px) and (max-width: 1179px) { .dv .dv-surface .nv-pic.dv-leap { margin-top: 14px; } }
+/* iPhone and iPad: Safari may ignore the filter on a film, so white is removed by multiplying with the background */
+@supports (-webkit-touch-callout: none) { @media (max-width: 1179px) { .dv .dv-wake video, .dv .nv-pic.duo video { filter: none; mix-blend-mode: multiply; } } }
+@media (max-width: 1100px) { .dv { --pw: 36vw; } .dv-paper.pv-story { column-gap: 44px; } }
+@media (max-width: 760px) {
+  .dv { --pw: min(calc(100vw - 40px), 460px); }
+  .dv-paper.pv-story, .dv-paper.dv-flip, .dv-paper.dv-intro.pv-story { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
+  .dv-paper > .nv-pic { order: 2; width: var(--pw); margin: 0 auto; }
+  .dv-paper + .dv-paper { margin-top: 64px; }
+  .dv-aerial { padding: 36px 0 40px; }
+  .dv-mars { padding: 56px 0 62px; border-radius: 50% / 54px; }
+  .dv-air { margin-top: 64px; border-radius: 50% 50% 0 0 / 54px 54px 0 0; }
+  .dv-thin { padding: 56px 0 20px; }
+  .dv-sky { padding: 24px 0 44px; }
+  .dv-surface .dv-text { display: block; }
+  .dv-surface .nv-pic { width: 100%; }
+  .dv .dv-surface .nv-pic.dv-leap { width: calc(100% + 32px); margin: 18px -16px 0; }
+  .dv-water { padding: 24px 0 72px; border-radius: 0 0 50% 50% / 0 0 54px 54px; }
+  .dv-trail { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .dv-wing, .dv-fin, .dv-tail, .dv-beat, .dv-water::before, .dv-sea::before { animation: none !important; } .dv-sea { transition: none; } .dv-tabs a, .dv-tabs a > span { transition: none; } }
+
+/* On computers Mars and the Earth share one fixed picture. Scrolling turns them around each other: the one being read comes
+   to the front, the other stays visible behind it. Words and videos stand inside the planets. Script: paper-dive.js */
+.dv.dv-orbit { padding: 0; }
+.dv-orbit .dv-pin { position: sticky; overflow: clip; }
+.dv-orbit :is(.dv-group, .dv-globe, .dv-air, .dv-zone) { display: block; position: static; margin: 0; padding: 0; background: none; box-shadow: none; }
+.dv-orbit :is(.dv-surface, .dv-water)::before { content: none; }
+.dv.dv-orbit .dv-zone { --on-ink: #fff; } .dv.dv-orbit :is(.dv-aerial, .dv-mars) { --ink: #2b0f05; }
+/* everything of one planet, drawn on a sheet of fixed size that moves and grows together with the planet */
+.dv.dv-orbit :is(.dv-group, .dv-globe) { position: absolute; left: 0; top: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; }
+.dv.dv-orbit .dv-group { width: 660px; height: 660px; margin: -330px 0 0 -330px; justify-content: center; }
+.dv.dv-orbit .dv-globe { width: 1060px; height: 1060px; margin: -530px 0 0 -530px; padding-top: 104px; }
+.dv.dv-orbit .dv-zone .dv-text, .dv.dv-orbit .dv-speed { box-sizing: border-box; margin: 0; padding: 0; text-align: center; }
+.dv.dv-orbit .dv-text :is(p, .dv-note) { max-width: none; font-size: 1rem; line-height: 1.45; text-wrap: balance; }
+.dv.dv-orbit .dv-text > a:first-child:not(.dv-more) { display: block; width: fit-content; margin: 0; padding: 0; line-height: 0; }
+.dv.dv-orbit .dv-paper.pv-story .dv-text h3 { display: flex; align-items: center; gap: 12px; margin: 0; }
+.dv.dv-orbit .dv-paper.pv-story .dv-text h3::before { position: static; font-size: 2.2rem; }
+.dv.dv-orbit .dv-text .dv-place { width: fit-content; margin: 0 0 6px; }
+.dv.dv-orbit .dv-name { margin-bottom: 3px; }
+.dv.dv-orbit .dv-src { margin-top: 4px; }
+.dv.dv-orbit .dv-more { width: fit-content; margin-top: 8px; padding: 8px 18px; }
+.dv.dv-orbit .dv-zone .nv-pic { max-width: none; margin: 0; padding: 0; }
+/* Mars: title, words, the two flights, words, button */
+.dv.dv-orbit .dv-group :is(.dv-zone, .dv-paper.pv-story, .dv-text) { display: contents; }
+.dv.dv-orbit .dv-group :is(h3, p, .dv-name, .dv-note) { text-align: center !important; }
+.dv.dv-orbit .dv-group p { width: 470px; margin: 2px 0 10px; }
+.dv.dv-orbit .dv-group .nv-pic { width: 430px; margin-bottom: 6px; }
+.dv.dv-orbit .dv-group .dv-note { width: 510px; }
+.dv.dv-orbit .dv-group .dv-more { order: 9; }
+/* the Earth: thin air and sky side by side, the flying fish on the water line, the fish below it */
+.dv.dv-orbit .dv-air { display: grid; grid-template-columns: 450px 290px; column-gap: 20px; }
+.dv.dv-orbit .dv-air .dv-paper.pv-story { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 214px auto; row-gap: 8px; width: auto; margin: 0; }
+.dv.dv-orbit .dv-air .nv-pic { order: 0; align-self: end; justify-self: center; }
+.dv.dv-orbit .dv-air :is(.dv-name, .dv-note, .dv-src) { text-align: center !important; }
+.dv.dv-orbit .dv-lift { width: 380px; }
+.dv.dv-orbit .dv-lift video { mix-blend-mode: normal; filter: url(#dv-nowhite); }
+.dv.dv-orbit .dv-wake { width: 222px; }
+.dv.dv-orbit .dv-sky { transform: translate(-42px, 20px); } /* keeps the whole wake inside the round edge */
+.dv.dv-orbit .dv-wake video { max-width: none; }
+.dv.dv-orbit .dv-surface .dv-paper.pv-story { display: flex; flex-direction: column; gap: 0; width: auto; margin: 0; }
+.dv.dv-orbit .dv-surface { width: 880px; margin-top: 12px; }
+.dv.dv-orbit .dv-surface .dv-text { display: grid; grid-template-columns: 240px 1fr; grid-template-rows: auto auto 1fr; column-gap: 30px; justify-items: start; text-align: left; }
+.dv.dv-orbit .dv-surface .dv-text p { grid-column: 2; grid-row: 1 / span 3; padding-top: 8px; text-wrap: pretty; }
+.dv.dv-orbit .dv-surface .dv-text .dv-more { grid-column: 1; grid-row: 3; margin-top: 2px; }
+.dv.dv-orbit :is(.dv-surface, .dv-water) .dv-place { margin-left: 32px; }
+.dv.dv-orbit :is(.dv-surface, .dv-water) .dv-more { margin-left: 32px; }
+.dv.dv-orbit .dv-surface .dv-leap { width: 590px; margin: -10px auto 0; overflow: visible; } .dv.dv-orbit .dv-leapbox { width: 100%; }
+.dv.dv-orbit .dv-water { margin-top: 8px; }
+.dv.dv-orbit .dv-water .dv-paper.pv-story { width: auto; margin: 0; display: grid; grid-template-columns: 340px 350px; grid-template-rows: auto 1fr; gap: 0 16px; transform: translateX(-10px); align-items: start; }
+.dv.dv-orbit .dv-water .dv-text { display: block; grid-column: 1; grid-row: 1 / span 2; text-align: left; }
+.dv.dv-orbit .dv-water .dv-note { margin-left: 32px; text-wrap: pretty; }
+.dv.dv-orbit .dv-water .dv-swim { grid-column: 2; grid-row: 1; width: 350px; }
+.dv.dv-orbit .dv-water .dv-speed { grid-column: 2; grid-row: 2; width: auto; margin-top: 6px; }
+.dv-ball { display: none; }
+.dv-orbit .dv-ball { display: block; position: absolute; left: 0; top: 0; border-radius: 50%; overflow: clip; will-change: transform; }
+.dv-ball-mars { width: 480px; height: 480px; margin: -240px 0 0 -240px; background: url("../images/mars_globe.webp?v=1") 0 0 / 100% 100%; box-shadow: 0 0 46px 2px rgba(226, 150, 90, .4); }
+.dv-ball-earth { width: 680px; height: 680px; margin: -340px 0 0 -340px; background: radial-gradient(rgba(196, 225, 252, .86) 48%, rgba(190, 221, 252, .66) 60%, rgba(180, 215, 252, 0) 70.5%), url("../images/earth_near.webp?v=1") 0 0 / 100% 100%, linear-gradient(#d9eeff, #cfe9ff 60%, #b5dcfb); box-shadow: 0 0 56px 4px rgba(90, 165, 255, .55); }
+.dv-ball i { position: absolute; inset: 0; background: url("../images/earth_far.webp?v=1") 0 0 / 100% 100%; }
+.dv-ball-mars i { background-image: url("../images/mars_far.webp?v=1"); }
+/* the sea inside the Earth, up to the water line of the flying fish */
+.dv-sea { position: absolute; left: -155px; right: 0; top: 100%; height: 100%; margin-top: 24px; background: linear-gradient(rgba(112, 212, 218, .93), rgba(66, 176, 196, .95) 22%, rgba(18, 112, 146, .97) 48%); }
+.dv-sea::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 2px); height: 22px; background: url("../images/wave_line.svg?v=1") 0 0 / 155px 22px repeat-x; animation: dv-wave 6s linear infinite; }
+.dv-ball-earth::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 34px 6px rgba(40, 120, 225, .55); } /* blue rim of the globe over air and water */
+.dv-orbit .dv-sea { transform: translateY(var(--half, -280px)); }
+/* Thin air, Sky, Mars: name and words light up together */
+.dv.dv-orbit :is(.dv-thin, .dv-sky, .dv-mars) .dv-text :is(.dv-name, .dv-note, .dv-src), .dv.dv-orbit :is(.dv-thin, .dv-sky, .dv-mars) .dv-text :is(span, a, i) { transition: color .15s; }
+.dv.dv-orbit :is(.dv-thin, .dv-sky, .dv-mars) .dv-text:hover :is(.dv-name, .dv-note, .dv-src, span, a, i) { color: #d10a1f !important; }
+.dv.dv-orbit .dv-mars .dv-text:hover :is(.dv-name, .dv-note, span) { color: #a30012 !important; }
+
+/* ---------- Papers: a news front page. A wide lead story and seven stories with pictures of one size. ---------- */
+.nw { --line: #d3d7dc; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 30px 32px; margin: 8px 0 56px; }
+.nw-item.pv-story { position: relative; grid-column: span 4; color: #111 !important; }
+.nw-item.pv-story:nth-child(1) { grid-column: span 8; }
+.nw-item:nth-child(n+2)::before { content: ""; position: absolute; left: -17px; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.nw-item:nth-child(3)::before, .nw-item:nth-child(6)::before { display: none; }
+.nw .nv-pic { aspect-ratio: 16 / 10; overflow: hidden; background: #fff; }
+.nw-item:nth-child(1) .nv-pic { aspect-ratio: 709.3 / 211.7; } /* as tall as the picture beside it */
+.nw .nw-item:nth-child(1) .nw-whole img { padding: 1%; }
+@media (min-width: 901px) { .nw .nw-item:nth-child(1) .nw-whole img { position: absolute; left: 50%; top: -20.1%; width: auto; height: 140.5%; max-width: none; padding: 0; transform: translateX(-50%) scale(.78); } } /* the white margins of the picture stay outside */
+.nw .nv-pic.duo { padding: 4px 0; border-radius: 0; }
+.nw .nv-pic img { display: block; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; background: transparent; }
+.nw .nw-whole img { box-sizing: border-box; padding: 5%; object-fit: contain; }
+.nw-fig { display: block; width: 100%; height: 100%; }
+.nw-fig text { font: 42px "Times New Roman", Times, serif; fill: #000; }
+.nw-fig .nw-b { font-weight: 700; } .nw-fig .nw-i { font-style: italic; }
+.nw .nw-item.pv-story .nw-text a { display: block; margin: 0; color: inherit; text-decoration: none; }
+.nw .nw-item.pv-story .nw-text h3 { margin: 12px 0 6px; font: 700 1.08rem/1.28 Roboto, Arial, sans-serif; color: #111 !important; text-decoration: none; }
+.nw .nw-item.pv-story .nw-text a:hover h3, .nw .nw-item.pv-story .nw-text a:focus-visible h3 { color: #dc0f31 !important; }
+.nw .nw-item.pv-story .nw-text p { margin: 0; font-size: .9rem; line-height: 1.5; color: #444; }
+.nw .nw-item:nth-child(1) .nw-text h3 { margin-top: 14px; font-size: 1.9rem; line-height: 1.16; letter-spacing: -.01em; }
+.nw .nw-item:nth-child(1) .nw-text p { font-size: 1.02rem; }
+.nw .nw-item .pv-meta { display: flex; flex-wrap: wrap; gap: 0 12px; margin: 10px 0 0; font: 400 .78rem/1.55 Roboto, Arial, sans-serif; color: #5f6873; }
+.nw .nw-item .pv-meta span { margin: 0 !important; padding: 0; border: 0; font-family: inherit; }
+.nw .nw-item .pv-meta .pv-date, .nw .nw-item .pv-meta .pv-cat { color: inherit; }
+.nw .nw-item .pv-meta .pv-rk { flex-basis: 100%; font-weight: 700; color: #750014; }
+html[data-theme="dark"] .nw { --line: #465264; }
+html[data-theme="dark"] .nw .nw-item.pv-story .nw-text h3 { color: #f1f1f1 !important; }
+html[data-theme="dark"] .nw .nw-item.pv-story .nw-text p { color: #c3cbd5; }
+html[data-theme="dark"] .nw .nw-item .pv-meta { color: #a9b3bf; }
+html[data-theme="dark"] .nw .nw-item .pv-meta .pv-rk { color: #5fd0c5; }
+@media (max-width: 900px) {
+  .nw-item.pv-story:nth-child(1) { grid-column: 1 / -1; }
+  .nw-item:nth-child(1) .nv-pic { aspect-ratio: 2.7 / 1; }
+  .nw .nw-item:nth-child(1) .nw-whole img { padding: 0 8%; object-fit: contain; }
+  .nw-item.pv-story:nth-child(n+2) { grid-column: span 6; }
+  .nw-item:nth-child(n)::before { display: none; }
+  .nw-item:nth-child(8) { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .nw { gap: 26px 0; }
+  .nw-item.pv-story:nth-child(n+2) { grid-column: 1 / -1; padding-top: 26px; border-top: 1px solid var(--line); }
+  .nw .nw-item:nth-child(1) .nw-text h3 { margin-top: 14px; font-size: 1.55rem; }
+}
+
+/* ---------- Awards ---------- */
+.nv-awards { margin: 4px 0 0; padding: 0; list-style: none; }
+.nv-awards a { color: inherit; text-decoration: none; }
+.nv-awards a:hover h3 { color: #dc0f31; }
+.nv-awards li { display: grid; grid-template-columns: 120px minmax(0, 1fr) 90px; gap: 24px; align-items: center; margin: 0; padding: 16px 0; }
+.nv-awards li + li { border-top: 1px solid #d5dbe3; }
+.nv-awards .nv-pic { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; }
+.nv-awards .nv-pic img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; background: transparent; }
+.nv-awards h3 { margin: 0; font-size: 1.02rem; line-height: 1.35; font-weight: 700; color: #111; }
+.nv-awards p { margin: 4px 0 0; font-size: .86rem; line-height: 1.45; color: #555; }
+.nv-awards .pv-date { font-size: .8rem; color: #6b7280; text-align: right; white-space: nowrap; }
+html[data-theme="dark"] .nv-awards h3 { color: #f1f1f1; }
+html[data-theme="dark"] .nv-awards p { color: #b7c0cb; }
+html[data-theme="dark"] .nv-awards .pv-date { color: #9aa5b1; }
+html[data-theme="dark"] .nv-awards a:hover h3 { color: #5fd0c5; }
+html[data-theme="dark"] .nv-awards li + li { border-color: #45536a; }
+@media (max-width: 560px) {
+  .nv-awards li { grid-template-columns: 84px minmax(0, 1fr); gap: 4px 16px; align-items: start; }
+  .nv-awards .nv-pic { grid-row: span 2; }
+  .nv-awards .pv-date { text-align: left; }
+}
+
+/* ---------- Viewer ---------- */
+.nv-zoom { max-width: 94vw; max-height: 96vh; padding: 0; border: 0; border-radius: 6px; background: #fff; overflow: hidden; }
+.nv-zoom::backdrop { background: rgba(0, 0, 0, .75); }
+.nv-zoom img, .nv-zoom video { display: block; margin: 0 auto; max-width: 94vw; max-height: calc(96vh - 104px); width: auto; height: auto; }
+.nv-stage { display: grid; place-items: center; min-width: min(80vw, 480px); min-height: 40vh; }
+.nv-top { display: flex; justify-content: flex-end; height: 48px; }
+.nv-zoom button { font-family: Roboto, Arial, sans-serif; cursor: pointer; }
+.nv-x { width: 48px; height: 48px; padding: 0; border: 0; background: transparent; color: #111; font-size: 30px; line-height: 1; }
+.nv-x:hover { background: #dc0f31; color: #fff; }
+.nv-pick { display: flex; justify-content: center; gap: 8px; padding: 8px; }
+.nv-pick[hidden] { display: none; }
+.nv-pick button { min-height: 40px; padding: 0 16px; border: 1px solid #c5ccd6; border-radius: 4px; background: #fff; color: #333; font-size: 14px; }
+.nv-pick button[aria-pressed="true"] { border-color: #111; background: #111; color: #fff; }
+
+/* Footer: a clear break between the visitor map and the supporters. */
+body .custom-background-end .funders { margin-top: 44px !important; padding-top: 26px; border-top: 1px solid rgba(34, 48, 58, .28); }

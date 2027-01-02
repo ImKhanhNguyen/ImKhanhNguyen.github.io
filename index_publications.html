@@ -18,8 +18,8 @@
     <link rel="stylesheet" href="assets/css/styles.css?v=20270106r">
     <link rel="stylesheet" href="assets/css/home.css?v=20270110b">
     <script src="https://kit.fontawesome.com/a49fc1e5bf.js" crossorigin="anonymous"></script>
-    <script src="assets/js/theme.js?v=20270110a"></script>
-    <script src="assets/js/i18n.js?v=20270107w"></script>
+    <script src="assets/js/theme.js?v=20270112a"></script>
+    <script src="assets/js/i18n.js?v=20270112b"></script>
 </head>
 
 
@@ -296,6 +296,13 @@
         lastY = e.clientY;
         if (!pending) { pending = true; requestAnimationFrame(update); }
     });
+    // Phones and tablets have no mouse: follow the finger instead. The last paper touched stays lit.
+    function touch(e) {
+        lastY = e.touches[0].clientY;
+        if (!pending) { pending = true; requestAnimationFrame(update); }
+    }
+    document.addEventListener('touchstart', touch, { passive: true });
+    document.addEventListener('touchmove', touch, { passive: true });
     document.addEventListener('mouseleave', function () { lastY = -9999; update(); });
     window.addEventListener('scroll', function () { if (!pending) { pending = true; requestAnimationFrame(update); } }, { passive: true });
 })();

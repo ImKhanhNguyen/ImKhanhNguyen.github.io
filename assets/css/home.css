@@ -2996,3 +2996,13 @@ html[data-theme="dark"] .pv-msg { --ms-bg: #2b3544; --ms-ink: #f1f1f1; --ms-soft
 @media print { .pv-msg { display: none; } }
 /* Footer logos on phones: larger than on computers */
 @media (max-width: 600px) { .custom-background-end .funders-row { zoom: 0.95; gap: 8px 10px; } }
+/* News page: one line per paper and award (date, title, rank) */
+body:has(.pv-oneline) main .pv { max-width: 1080px; }
+body:has(.pv-oneline) .pv-news-row > div > p { max-width: 90ch; }
+body:has(.pv-oneline) .pv-news-year { font-family: 'Roboto', system-ui, sans-serif; font-size: 0.95rem; }
+.pv-oneline .pv-news-row { padding: 9px 0; align-items: baseline; }
+.pv-oneline .pv-news-row > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 20px; }
+.pv-oneline h3, .pv-oneline a { margin: 0 !important; padding: 0 !important; }
+.pv-oneline h3 { font-weight: 400 !important; }
+.pv-oneline .pv-rk { white-space: nowrap; }
+@media (min-width: 601px) { body:has(.pv-oneline) .pv-news-row { grid-template-columns: 92px minmax(0, 1fr); } html[lang="vi"] body:has(.pv-oneline) .pv-news-row { grid-template-columns: 110px minmax(0, 1fr); } .pv-oneline .pv-news-row > div { flex-wrap: nowrap; } }
